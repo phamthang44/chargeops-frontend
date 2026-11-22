@@ -207,4 +207,4 @@ npx gitnexus analyze
 **Pham Duc Thang**  
 *BSc (Hons) Computing — Final Year Project*  
 ID: 001407356  
-Hanoi, Vietnam
+Ho Chi Minh, Vietnam

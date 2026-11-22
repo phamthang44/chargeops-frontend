@@ -2380,3 +2380,28 @@ export interface ProhibitedTermFilterParams {
   size?: number;
 }
 
+
+
+/** Tools and prompts the owner MCP server registers. Names only: copy is localized by the console. */
+export interface OwnerAiAgentArgument {
+  name: string;
+  required: boolean;
+}
+export interface OwnerAiAgentTool {
+  name: string;
+  readOnly: boolean;
+  arguments: OwnerAiAgentArgument[];
+}
+export interface OwnerAiAgentPrompt {
+  name: string;
+  arguments: OwnerAiAgentArgument[];
+}
+export interface OwnerAiAgentCatalog {
+  tools: OwnerAiAgentTool[];
+  prompts: OwnerAiAgentPrompt[];
+}
+
+/** Latest successful authenticated MCP initialize for the signed-in owner (null if never). */
+export interface OwnerAiAgentConnection {
+  lastInitializedAt: string | null;
+}

@@ -79,49 +79,162 @@
   },
   "agents": {
     "title": "Connect AI Agents",
-    "subtitle": "Use your existing Codex or Claude Code subscription to ask about your charging stations.",
-    "readyTitle": "Connection instructions are available for this environment",
-    "readyDescription": "Copy the commands below. They open ChargeOps sign-in in your browser; use your Owner account.",
+    "subtitle": "Use the Claude Code or Codex subscription you already have to ask about your stations in plain language.",
+    "status": {
+      "connectedTitle": "Connected",
+      "connectedAt": "Last connected: {{time}}",
+      "connectedNote": "Agents connect per request, so this is the latest successful connection, not an open session.",
+      "pendingTitle": "No connection confirmed yet",
+      "pendingNote": "Finish the 3 steps below and this updates once your agent connects successfully.",
+      "loadError": "Could not load the connection status."
+    },
     "notReadyTitle": "Connection is not enabled in this environment",
-    "notReadyDescription": "An administrator must enable MCP on the backend, configure the OAuth client in Keycloak, and add the endpoint to the console. Connection commands will appear here after setup.",
-    "howItWorksTitle": "How it works",
-    "howItWorksDescription": "The agent runs in Codex or Claude Code on your computer. ChargeOps returns operational data after you sign in and Owner access is verified; model usage comes from your agent subscription.",
-    "steps": {
-      "step1": "Use a terminal for the one-time setup on a computer with Codex or Claude Code installed.",
-      "step2": "Run the provider commands below in order.",
-      "step3": "Sign in to ChargeOps in the browser when prompted.",
-      "step4": "Return to the agent and ask about your station status."
+    "notReadyDescription": "An administrator must enable MCP on the backend, configure the OAuth client in Keycloak and declare the endpoint for the console. The connection commands will appear here once that is done.",
+    "connect": {
+      "title": "Connect in 3 steps",
+      "subtitle": "Do this once, on the machine where your agent is installed.",
+      "providerLabel": "Your agent",
+      "steps": {
+        "add": {
+          "title": "Add ChargeOps to your agent",
+          "body": "Open a terminal and run this command. It only registers the server address and grants no access."
+        },
+        "login": {
+          "title": "Sign in with your Owner account",
+          "body": "Your browser opens the ChargeOps sign-in page. Sign in as an Owner, then choose Allow."
+        },
+        "verify": {
+          "title": "Check the connection",
+          "body": "The output should show chargeops as connected. Then move on to the questions below."
+        }
+      },
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Automatic copy failed. You can still select and copy the command in the box.",
+      "placeholder": "Connection commands appear once this environment is enabled.",
+      "docs": {
+        "claude": "Claude Code docs",
+        "codex": "Codex docs"
+      },
+      "providerNote": {
+        "claude": "Works with your Claude Pro or Max plan; no Anthropic API key needed.",
+        "codex": "The setup is shared by Codex desktop, CLI and IDE."
+      }
     },
-    "codex": {
-      "title": "Codex",
-      "description": "Run the command once; MCP configuration is shared across Codex desktop, CLI, and IDE. Sign in with your ChargeOps Owner account.",
-      "docs": "Codex docs"
-    },
-    "claude": {
-      "title": "Claude Code",
-      "description": "Use Claude Code with your Claude Pro/Max plan and sign in with your ChargeOps Owner account; no Anthropic API key is needed.",
-      "docs": "Claude Code docs"
-    },
-    "placeholderCommands": "Connection commands will appear when this environment is enabled.",
-    "runCommandsInOrder": "Run each line in order in your terminal.",
-    "copyCommands": "Copy commands",
-    "copied": "Copied",
-    "copyFailed": "Automatic copy failed. You can still select and copy the commands in this panel.",
-    "tryTitle": "Try asking the agent",
-    "tryDescription": "After chargeops shows as connected in Codex or Claude Code:",
-    "prompts": {
-      "prompt1": "Summarize the status of my stations and equipment.",
-      "prompt2": "Which stations have equipment that needs attention? Include status and update time.",
-      "prompt3": "List my stations and the number of available connectors."
-    },
-    "scopeTitle": "Permissions and data",
     "scope": {
-      "scope1": "Read-only summary, station list, and equipment alerts for the signed-in Owner.",
-      "scope2": "No charger control, station status changes, pricing, bookings, or finance actions.",
-      "scope3": "Customer data, ticket contents, booking IDs, transactions, and payment details are not sent.",
-      "scope4": "Status reflects data stored in ChargeOps, not a live device heartbeat."
+      "title": "What the agent can see",
+      "readOnly": "Read-only",
+      "canTitle": "The agent can read",
+      "can": {
+        "c1": "Overview of stations, connectors and today's charging sessions",
+        "c2": "Your station list and usage over 7 or 30 days",
+        "c3": "Open equipment alerts for each station",
+        "c4": "Daily trends in sessions and bookings"
+      },
+      "cannotTitle": "The agent cannot",
+      "cannot": {
+        "n1": "Control chargers, change prices, station status or bookings",
+        "n2": "See customer details, tickets, transactions or payments",
+        "n3": "See another Owner's stations",
+        "n4": "Read live heartbeats; status is the data stored in ChargeOps"
+      }
     },
-    "connectionNote": "The ChargeOps console cannot read the token or connection state stored in Codex/Claude on your computer. Disconnect or revoke access in the agent app's MCP settings or in Keycloak."
+    "ask": {
+      "title": "Try asking your agent",
+      "subtitle": "Pick a question and paste it into your agent. The station code is filled in for the station you choose.",
+      "stationLabel": "Station used in questions",
+      "stationPlaceholder": "station-code",
+      "categories": {
+        "briefing": "Start of day",
+        "equipment": "Equipment",
+        "station": "One station",
+        "trend": "Trends",
+        "maintenance": "Maintenance"
+      },
+      "questions": {
+        "q1": "Summarize the status of my stations and equipment today.",
+        "q2": "Which stations have equipment that needs attention? Include status and last update time.",
+        "q3": "Analyze station {{code}} over the last 30 days: sessions, bookings and equipment alerts.",
+        "q4": "Compare charging sessions over the last 7 days across my stations.",
+        "q5": "Draft a maintenance plan for station {{code}} based on its open alerts."
+      }
+    },
+    "tools": {
+      "title": "Which tools the agent uses",
+      "subtitle": "Read directly from the ChargeOps server. All of them are read-only.",
+      "arguments": "Arguments",
+      "required": "required",
+      "optional": "optional",
+      "none": "No arguments",
+      "writes": "Can change data",
+      "loadError": "Could not load the tool list.",
+      "retry": "Retry",
+      "items": {
+        "get_owner_operations_summary": {
+          "title": "Operations overview",
+          "description": "Station count, connectors by status, today's sessions and average utilization.",
+          "limit": "One summary across all your stations."
+        },
+        "list_owner_stations": {
+          "title": "Station list",
+          "description": "Status, available, charging and needs-check connectors, and sessions in the period.",
+          "limit": "20 stations per page, 7 or 30 day period."
+        },
+        "list_owner_equipment_attention": {
+          "title": "Equipment alerts",
+          "description": "Open equipment alerts, optionally filtered to one station.",
+          "limit": "20 alerts per page."
+        },
+        "get_owner_station_detail": {
+          "title": "Station detail",
+          "description": "Connectors, daily sessions, bookings by status and open alerts for one station.",
+          "limit": "Needs a station code; up to 20 alerts."
+        },
+        "get_owner_activity": {
+          "title": "Charging and booking activity",
+          "description": "Total sessions, bookings and daily trend, for all stations or one.",
+          "limit": "7 or 30 day period."
+        }
+      },
+      "promptsTitle": "Built-in prompts",
+      "promptsHint": "In Claude Code, type the command shown to use a prompt. Other agents may list them in their MCP command menu.",
+      "prompts": {
+        "daily_operations_briefing": {
+          "title": "Daily operations briefing",
+          "description": "Summarizes station health, alerts and trends, ending with at most 5 suggested actions."
+        },
+        "station_maintenance_review": {
+          "title": "Station maintenance review",
+          "description": "Explains each open alert and suggests what to inspect first."
+        }
+      }
+    },
+    "help": {
+      "title": "Trouble connecting?",
+      "items": {
+        "auth": {
+          "q": "The agent asks me to sign in again or shows a 401 error",
+          "a": "Your session expired. Run the step 2 command again and sign in with your Owner account."
+        },
+        "forbidden": {
+          "q": "A 403 error or no permission",
+          "a": "The account you used does not have the Owner role. Sign in with your station owner account."
+        },
+        "rate": {
+          "q": "The agent says there are too many requests",
+          "a": "The agent is requesting data too fast. Wait about a minute and ask again."
+        },
+        "stale": {
+          "q": "The numbers differ from what I see at the station",
+          "a": "The data is the status stored in ChargeOps, not a live heartbeat from the charger. Compare against the update time in the answer."
+        },
+        "unknownStation": {
+          "q": "The agent says it cannot find a station",
+          "a": "Use the exact station code from your station list. Codes are not case-sensitive."
+        }
+      }
+    },
+    "connectionNote": "The ChargeOps console cannot read tokens or connection state stored in the Claude Code or Codex app on your machine. To disconnect, remove the chargeops server in your agent or revoke access in Keycloak."
   },
   "notifications": {
     "empty": "No new notifications.",

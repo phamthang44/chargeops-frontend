@@ -79,49 +79,162 @@
   },
   "agents": {
     "title": "Kết nối AI Agents",
-    "subtitle": "Dùng Codex hoặc Claude Code bạn đã đăng ký để hỏi về tình hình trạm sạc.",
-    "readyTitle": "Đã có hướng dẫn kết nối cho môi trường này",
-    "readyDescription": "Bạn có thể sao chép lệnh bên dưới. Lệnh sẽ mở đăng nhập ChargeOps trên trình duyệt; hãy dùng tài khoản Owner.",
+    "subtitle": "Dùng Claude Code hoặc Codex bạn đang có để hỏi về trạm sạc bằng câu hỏi thường ngày.",
+    "status": {
+      "connectedTitle": "Đã kết nối",
+      "connectedAt": "Lần gần nhất: {{time}}",
+      "connectedNote": "Agent kết nối theo từng yêu cầu nên đây là mốc kết nối thành công gần nhất, không phải phiên đang mở.",
+      "pendingTitle": "Chưa xác nhận kết nối nào",
+      "pendingNote": "Làm xong 3 bước bên dưới, trạng thái này tự cập nhật khi agent kết nối thành công.",
+      "loadError": "Không tải được trạng thái kết nối."
+    },
     "notReadyTitle": "Kết nối chưa được bật ở môi trường này",
     "notReadyDescription": "Quản trị viên cần bật MCP ở backend, cấu hình client OAuth trong Keycloak và khai báo endpoint cho console. Khi hoàn tất, các lệnh kết nối sẽ xuất hiện tại đây.",
-    "howItWorksTitle": "Cách sử dụng",
-    "howItWorksDescription": "Agent chạy trong Codex hoặc Claude Code trên máy của bạn. ChargeOps chỉ trả dữ liệu vận hành sau khi bạn đăng nhập và xác thực quyền Owner; model dùng hạn mức subscription của tài khoản agent.",
-    "steps": {
-      "step1": "Mở terminal để cấu hình lần đầu trên máy đã cài Codex hoặc Claude Code.",
-      "step2": "Chạy các lệnh của nhà cung cấp bên dưới theo thứ tự.",
-      "step3": "Đăng nhập ChargeOps trong cửa sổ trình duyệt khi được yêu cầu.",
-      "step4": "Quay lại agent và hỏi về trạng thái các trạm của bạn."
+    "connect": {
+      "title": "Kết nối trong 3 bước",
+      "subtitle": "Chỉ cần làm một lần, trên máy đã cài agent.",
+      "providerLabel": "Agent bạn đang dùng",
+      "steps": {
+        "add": {
+          "title": "Thêm ChargeOps vào agent",
+          "body": "Mở terminal và chạy lệnh này. Lệnh chỉ đăng ký địa chỉ máy chủ, chưa cấp quyền gì."
+        },
+        "login": {
+          "title": "Đăng nhập tài khoản Owner",
+          "body": "Trình duyệt sẽ mở trang đăng nhập ChargeOps. Đăng nhập bằng tài khoản Owner rồi bấm Cho phép."
+        },
+        "verify": {
+          "title": "Kiểm tra kết nối",
+          "body": "Kết quả cần hiện chargeops ở trạng thái đã kết nối. Xong thì sang phần câu hỏi bên dưới."
+        }
+      },
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "copyFailed": "Không thể sao chép tự động. Bạn vẫn có thể chọn và sao chép lệnh trong khung.",
+      "placeholder": "Lệnh kết nối sẽ xuất hiện sau khi môi trường được bật.",
+      "docs": {
+        "claude": "Tài liệu Claude Code",
+        "codex": "Tài liệu Codex"
+      },
+      "providerNote": {
+        "claude": "Dùng gói Claude Pro hoặc Max của bạn; không cần API key Anthropic.",
+        "codex": "Cấu hình dùng chung cho Codex desktop, CLI và IDE."
+      }
     },
-    "codex": {
-      "title": "Codex",
-      "description": "Chạy lệnh một lần; cấu hình MCP được dùng chung với Codex desktop, CLI và IDE. Đăng nhập bằng tài khoản ChargeOps Owner.",
-      "docs": "Tài liệu Codex"
-    },
-    "claude": {
-      "title": "Claude Code",
-      "description": "Dùng Claude Code với gói Claude Pro/Max, đăng nhập bằng tài khoản ChargeOps Owner; không cần API key Anthropic.",
-      "docs": "Tài liệu Claude Code"
-    },
-    "placeholderCommands": "Lệnh kết nối sẽ xuất hiện sau khi môi trường được bật.",
-    "runCommandsInOrder": "Chạy lần lượt từng dòng trong terminal.",
-    "copyCommands": "Sao chép lệnh",
-    "copied": "Đã sao chép",
-    "copyFailed": "Không thể sao chép tự động. Bạn vẫn có thể chọn và sao chép lệnh trong khung.",
-    "tryTitle": "Thử hỏi agent",
-    "tryDescription": "Sau khi thấy server chargeops đã kết nối trong Codex hoặc Claude Code:",
-    "prompts": {
-      "prompt1": "Tóm tắt tình hình các trạm và thiết bị của tôi.",
-      "prompt2": "Trạm nào có thiết bị cần chú ý? Nêu trạng thái và thời điểm cập nhật.",
-      "prompt3": "Liệt kê trạm của tôi và số connector khả dụng."
-    },
-    "scopeTitle": "Quyền và dữ liệu",
     "scope": {
-      "scope1": "Chỉ đọc tổng quan, danh sách trạm và cảnh báo thiết bị trong phạm vi Owner đang đăng nhập.",
-      "scope2": "Không điều khiển trụ sạc, thay đổi trạng thái trạm, giá, đặt chỗ hay tài chính.",
-      "scope3": "Không gửi dữ liệu khách hàng, nội dung ticket, booking ID, giao dịch hoặc thanh toán.",
-      "scope4": "Trạng thái phản ánh dữ liệu đang lưu trong ChargeOps, không phải heartbeat thiết bị trực tiếp."
+      "title": "Agent được xem gì",
+      "readOnly": "Chỉ đọc",
+      "canTitle": "Agent xem được",
+      "can": {
+        "c1": "Tổng quan số trạm, connector và phiên sạc hôm nay",
+        "c2": "Danh sách trạm của bạn và mức sử dụng trong 7 hoặc 30 ngày",
+        "c3": "Cảnh báo thiết bị đang mở của từng trạm",
+        "c4": "Xu hướng phiên sạc và booking theo ngày"
+      },
+      "cannotTitle": "Agent không làm được",
+      "cannot": {
+        "n1": "Điều khiển trụ sạc, đổi giá, đổi trạng thái trạm hay đặt chỗ",
+        "n2": "Xem thông tin khách hàng, ticket, giao dịch hoặc thanh toán",
+        "n3": "Xem dữ liệu trạm của Owner khác",
+        "n4": "Đọc heartbeat trực tiếp; trạng thái là dữ liệu đã lưu trong ChargeOps"
+      }
     },
-    "connectionNote": "ChargeOps console không đọc token hoặc trạng thái kết nối được lưu trong ứng dụng Codex/Claude trên máy bạn. Ngắt kết nối hoặc thu hồi quyền trong phần quản lý MCP của ứng dụng agent hoặc trong Keycloak."
+    "ask": {
+      "title": "Thử hỏi agent",
+      "subtitle": "Chọn câu hỏi rồi dán vào agent. Mã trạm được điền sẵn theo trạm bạn chọn.",
+      "stationLabel": "Trạm dùng trong câu hỏi",
+      "stationPlaceholder": "mã-trạm",
+      "categories": {
+        "briefing": "Đầu ngày",
+        "equipment": "Thiết bị",
+        "station": "Một trạm",
+        "trend": "Xu hướng",
+        "maintenance": "Bảo trì"
+      },
+      "questions": {
+        "q1": "Tóm tắt tình hình các trạm và thiết bị của tôi hôm nay.",
+        "q2": "Trạm nào có thiết bị cần chú ý? Nêu trạng thái và thời điểm cập nhật.",
+        "q3": "Phân tích trạm {{code}} trong 30 ngày qua: phiên sạc, booking và cảnh báo thiết bị.",
+        "q4": "So sánh số phiên sạc 7 ngày qua giữa các trạm của tôi.",
+        "q5": "Lập kế hoạch bảo trì cho trạm {{code}} dựa trên các cảnh báo đang mở."
+      }
+    },
+    "tools": {
+      "title": "Agent dùng những công cụ nào",
+      "subtitle": "Danh sách lấy trực tiếp từ máy chủ ChargeOps. Tất cả đều chỉ đọc.",
+      "arguments": "Tham số",
+      "required": "bắt buộc",
+      "optional": "tùy chọn",
+      "none": "Không có tham số",
+      "writes": "Có thể thay đổi dữ liệu",
+      "loadError": "Không tải được danh sách công cụ.",
+      "retry": "Thử lại",
+      "items": {
+        "get_owner_operations_summary": {
+          "title": "Tổng quan vận hành",
+          "description": "Số trạm, connector theo trạng thái, phiên sạc hôm nay và mức sử dụng trung bình.",
+          "limit": "Một bản tổng hợp cho toàn bộ trạm của bạn."
+        },
+        "list_owner_stations": {
+          "title": "Danh sách trạm",
+          "description": "Trạng thái, số connector khả dụng, đang sạc, cần kiểm tra và số phiên trong kỳ.",
+          "limit": "20 trạm mỗi trang, kỳ 7 hoặc 30 ngày."
+        },
+        "list_owner_equipment_attention": {
+          "title": "Cảnh báo thiết bị",
+          "description": "Cảnh báo thiết bị đang mở, có thể lọc theo một trạm.",
+          "limit": "20 cảnh báo mỗi trang."
+        },
+        "get_owner_station_detail": {
+          "title": "Chi tiết một trạm",
+          "description": "Connector, phiên sạc theo ngày, booking theo trạng thái và cảnh báo đang mở của một trạm.",
+          "limit": "Cần mã trạm; tối đa 20 cảnh báo."
+        },
+        "get_owner_activity": {
+          "title": "Hoạt động sạc và booking",
+          "description": "Tổng phiên sạc, booking và xu hướng theo ngày, cho toàn bộ trạm hoặc một trạm.",
+          "limit": "Kỳ 7 hoặc 30 ngày."
+        }
+      },
+      "promptsTitle": "Mẫu hỏi có sẵn",
+      "promptsHint": "Trong Claude Code, gõ lệnh bên cạnh để dùng mẫu. Agent khác có thể hiển thị mẫu trong menu lệnh MCP.",
+      "prompts": {
+        "daily_operations_briefing": {
+          "title": "Báo cáo vận hành đầu ngày",
+          "description": "Tổng hợp tình trạng trạm, cảnh báo và xu hướng, kết thúc bằng tối đa 5 việc nên làm."
+        },
+        "station_maintenance_review": {
+          "title": "Rà soát bảo trì một trạm",
+          "description": "Giải thích từng cảnh báo đang mở và gợi ý nên kiểm tra gì trước."
+        }
+      }
+    },
+    "help": {
+      "title": "Gặp lỗi khi kết nối?",
+      "items": {
+        "auth": {
+          "q": "Agent báo cần đăng nhập lại hoặc lỗi 401",
+          "a": "Phiên đã hết hạn. Chạy lại lệnh ở bước 2 và đăng nhập bằng tài khoản Owner."
+        },
+        "forbidden": {
+          "q": "Lỗi 403 hoặc không có quyền",
+          "a": "Tài khoản đang dùng không có vai trò Owner. Đăng nhập bằng tài khoản chủ trạm."
+        },
+        "rate": {
+          "q": "Agent báo quá nhiều yêu cầu",
+          "a": "Agent gọi dữ liệu quá nhanh. Chờ khoảng một phút rồi hỏi lại."
+        },
+        "stale": {
+          "q": "Số liệu khác với những gì tôi thấy ở trạm",
+          "a": "Dữ liệu là trạng thái đã lưu trong ChargeOps, không phải heartbeat trực tiếp từ trụ sạc. Hãy đối chiếu thời điểm cập nhật trong câu trả lời."
+        },
+        "unknownStation": {
+          "q": "Agent nói không tìm thấy trạm",
+          "a": "Dùng đúng mã trạm như trong danh sách trạm của bạn. Mã không phân biệt hoa thường."
+        }
+      }
+    },
+    "connectionNote": "ChargeOps console không đọc token hay trạng thái kết nối lưu trong ứng dụng Claude Code/Codex trên máy bạn. Để ngắt kết nối, gỡ máy chủ chargeops trong agent hoặc thu hồi quyền trong Keycloak."
   },
   "notifications": {
     "empty": "Không có thông báo mới.",

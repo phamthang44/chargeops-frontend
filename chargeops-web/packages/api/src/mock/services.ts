@@ -111,6 +111,8 @@ import type {
   ProhibitedTermCheckResult,
   ProhibitedTermFilterParams,
   StationAmenitiesResponse,
+  OwnerAiAgentCatalog,
+  OwnerAiAgentConnection,
 } from '../types';
 import { STATION_SCOPED_CATEGORIES, AMENITY_CATALOG } from '../types';
 import { buildMockDb } from './seed';
@@ -534,6 +536,33 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         await delay();
         const lang = currentLang();
         return (MOCK_WARDS[provinceCode] ?? []).map((w) => localizedWard(w, lang));
+      },
+    },
+
+    aiAgents: {
+      async connection(): Promise<OwnerAiAgentConnection> {
+        await delay();
+        return { lastInitializedAt: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString() };
+      },
+      async catalog(): Promise<OwnerAiAgentCatalog> {
+        await delay();
+        const stationCode = { name: 'stationCode', required: true };
+        const optionalStationCode = { name: 'stationCode', required: false };
+        const period = { name: 'period', required: false };
+        const page = { name: 'page', required: false };
+        return {
+          tools: [
+            { name: 'get_owner_activity', readOnly: true, arguments: [optionalStationCode, period] },
+            { name: 'get_owner_operations_summary', readOnly: true, arguments: [] },
+            { name: 'get_owner_station_detail', readOnly: true, arguments: [stationCode, period] },
+            { name: 'list_owner_equipment_attention', readOnly: true, arguments: [optionalStationCode, page] },
+            { name: 'list_owner_stations', readOnly: true, arguments: [period, page] },
+          ],
+          prompts: [
+            { name: 'daily_operations_briefing', arguments: [] },
+            { name: 'station_maintenance_review', arguments: [stationCode] },
+          ],
+        };
       },
     },
 

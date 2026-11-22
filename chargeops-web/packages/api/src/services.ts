@@ -148,11 +148,18 @@ import type {
   ProhibitedTermCheckRequest,
   ProhibitedTermCheckResult,
   ProhibitedTermFilterParams,
+  OwnerAiAgentCatalog,
+  OwnerAiAgentConnection,
 } from './types';
 
 export interface LocationService {
   getProvinces(): Promise<AdministrativeProvince[]>;
   getWards(provinceCode: string): Promise<AdministrativeWard[]>;
+}
+
+export interface OwnerAiAgentService {
+  catalog(): Promise<OwnerAiAgentCatalog>;
+  connection(): Promise<OwnerAiAgentConnection>;
 }
 
 export interface DashboardService {
@@ -710,6 +717,7 @@ export interface Services {
   profile: ProfileService;
   location: LocationService;
   dashboard: DashboardService;
+  aiAgents: OwnerAiAgentService;
   analytics: AnalyticsService;
   bookings: BookingService;
   ownerBookings: OwnerBookingService;

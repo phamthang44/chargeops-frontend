@@ -30,6 +30,8 @@ import type {
   AdminDashboardQueuePage,
   DashboardSort,
   OwnerOperationsSummary,
+  OwnerAiAgentCatalog,
+  OwnerAiAgentConnection,
   ChargePoint,
   ChargePointStatusEvent,
   Connector,
@@ -516,6 +518,11 @@ export function createRestServices(http: HttpClient): Services {
     location: {
       getProvinces: () => http.get('/administrative-units/provinces'),
       getWards: (provinceCode: string) => http.get(`/administrative-units/provinces/${provinceCode}/wards`),
+    },
+
+    aiAgents: {
+      catalog: () => http.get<OwnerAiAgentCatalog>('/owner/ai-agents/catalog'),
+      connection: () => http.get<OwnerAiAgentConnection>('/owner/ai-agents/connection'),
     },
 
     dashboard: {

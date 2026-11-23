@@ -74,6 +74,20 @@ export type HomeCopy = {
     handAlt: string;
   };
   partner: { title: string; body: string; cta: string; mail: string };
+  agents: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    points: { title: string; text: string }[];
+    cta: string;
+    ctaNote: string;
+    windowTitle: string;
+    readOnly: string;
+    toolsLabel: string;
+    demoNote: string;
+    scenariosLabel: string;
+    scenarios: { chip: string; question: string; tools: string[]; answer: string; items: string[] }[];
+  };
   gallery: { title: string; prev: string; next: string; alts: string[] };
   faq: { title: string; items: { q: string; a: string }[] };
   strip: { text: string; cta: string };
@@ -112,6 +126,7 @@ const vi: HomeCopy = {
         label: "Dành cho chủ trạm",
         links: [
           { label: "Gói License vận hành", href: "#goi-license", desc: "Từ 500.000đ / tháng / trạm" },
+          { label: "Trợ lý AI cho chủ trạm", href: "#ai-agents", desc: "Hỏi số liệu trạm bằng Claude Code hoặc Codex" },
           { label: "Đăng ký kết nối trạm", href: "#doi-tac", desc: "Gửi hồ sơ, Admin duyệt" },
           { label: "Web Console", href: CONSOLE_URL, desc: "Quản trị trạm và biểu giá", external: true },
         ],
@@ -242,6 +257,46 @@ const vi: HomeCopy = {
     cta: "Đăng ký kết nối trạm",
     mail: "Hoặc email cho chúng tôi",
   },
+  agents: {
+    eyebrow: "Dành cho chủ trạm",
+    title: "Hỏi trạm sạc của bạn bằng một câu.",
+    body: "Kết nối ChargeOps với Claude Code hoặc Codex bạn đang dùng. Agent đọc số liệu vận hành của riêng bạn và trả lời bằng tiếng Việt, không cần mở từng bảng điều khiển.",
+    points: [
+      { title: "Năm công cụ chỉ đọc", text: "Tổng quan, danh sách trạm, chi tiết một trạm, cảnh báo thiết bị và hoạt động theo ngày." },
+      { title: "Chỉ dữ liệu của bạn", text: "Đăng nhập bằng tài khoản Owner. Agent không điều khiển trụ sạc, không đổi giá, không xem dữ liệu khách hàng." },
+      { title: "Ba bước, làm một lần", text: "Thêm máy chủ, đăng nhập, rồi hỏi. Hướng dẫn từng bước nằm trong Web Console." },
+    ],
+    cta: "Xem hướng dẫn kết nối",
+    ctaNote: "Cần tài khoản chủ trạm đã đăng nhập Web Console.",
+    windowTitle: "Claude Code · chargeops",
+    readOnly: "Chỉ đọc",
+    toolsLabel: "Công cụ đã gọi",
+    demoNote: "Số liệu minh hoạ. Trạng thái thiết bị là dữ liệu đã lưu trong ChargeOps, không phải heartbeat trực tiếp.",
+    scenariosLabel: "Thử một câu hỏi",
+    scenarios: [
+      {
+        chip: "Đầu ngày",
+        question: "Tóm tắt tình hình các trạm và thiết bị của tôi hôm nay.",
+        tools: ["get_owner_operations_summary", "list_owner_equipment_attention"],
+        answer: "8 trên 11 trạm đang hoạt động, 141 cổng sạc với 138 cổng sẵn sàng. Có 3 cảnh báo thiết bị đang mở, tập trung ở một trạm.",
+        items: ["ST-1001 · Cổng B2 mất kết nối", "ST-1001 · Cổng B3 mất kết nối", "ST-1004 · Cổng A1 cần kiểm tra"],
+      },
+      {
+        chip: "Một trạm",
+        question: "Phân tích trạm ST-1001 trong 30 ngày qua.",
+        tools: ["get_owner_station_detail", "get_owner_activity"],
+        answer: "ST-1001 có 212 phiên sạc trong 30 ngày, cao nhất vào cuối tuần. Số phiên giảm từ 18/11, cùng lúc có hai cổng mất kết nối.",
+        items: ["Phiên sạc 7 ngày gần nhất: 41", "Cổng khả dụng: 2 trên 4", "Cảnh báo đang mở: 2"],
+      },
+      {
+        chip: "Bảo trì",
+        question: "Lập kế hoạch bảo trì cho trạm ST-1001.",
+        tools: ["get_owner_station_detail", "list_owner_equipment_attention"],
+        answer: "Nên kiểm tra theo thứ tự dưới đây. Agent chỉ đọc dữ liệu; việc xử lý do bạn hoặc nhân viên trạm thực hiện.",
+        items: ["1. Cổng B2, cảnh báo mở lâu nhất", "2. Cổng B3, mất kết nối cùng thời điểm", "3. Các cổng còn lại chưa có cảnh báo"],
+      },
+    ],
+  },
   gallery: {
     title: "Khám phá thế giới ChargeOps",
     prev: "Ảnh trước",
@@ -363,6 +418,7 @@ const en: HomeCopy = {
         label: "For station owners",
         links: [
           { label: "Operating licenses", href: "#goi-license", desc: "From 500,000 VND / month / station" },
+          { label: "AI agents for owners", href: "#ai-agents", desc: "Ask about your stations in Claude Code or Codex" },
           { label: "Connect your station", href: "#doi-tac", desc: "Submit, then admin approval" },
           { label: "Web Console", href: CONSOLE_URL, desc: "Manage stations and pricing", external: true },
         ],
@@ -492,6 +548,46 @@ const en: HomeCopy = {
     body: "Connect your charging station to ChargeOps so drivers can find it and book ahead. Apply in the Web Console; an admin verifies and approves it.",
     cta: "Connect your station",
     mail: "Or email us",
+  },
+  agents: {
+    eyebrow: "For station owners",
+    title: "Ask your charging stations a question.",
+    body: "Connect ChargeOps to the Claude Code or Codex you already use. The agent reads your own operating data and answers in plain language, with no need to open every dashboard.",
+    points: [
+      { title: "Five read-only tools", text: "Overview, station list, one-station detail, equipment alerts and daily activity." },
+      { title: "Only your data", text: "Sign in with your Owner account. The agent cannot control chargers, change prices or see customer data." },
+      { title: "Three steps, once", text: "Add the server, sign in, then ask. The step-by-step guide lives in the Web Console." },
+    ],
+    cta: "See the connection guide",
+    ctaNote: "Needs a station owner account signed in to the Web Console.",
+    windowTitle: "Claude Code · chargeops",
+    readOnly: "Read-only",
+    toolsLabel: "Tools called",
+    demoNote: "Illustrative figures. Equipment status is data stored in ChargeOps, not a live heartbeat.",
+    scenariosLabel: "Try a question",
+    scenarios: [
+      {
+        chip: "Start of day",
+        question: "Summarize the status of my stations and equipment today.",
+        tools: ["get_owner_operations_summary", "list_owner_equipment_attention"],
+        answer: "8 of 11 stations are active, with 138 of 141 connectors available. There are 3 open equipment alerts, concentrated at one station.",
+        items: ["ST-1001 · Connector B2 offline", "ST-1001 · Connector B3 offline", "ST-1004 · Connector A1 needs a check"],
+      },
+      {
+        chip: "One station",
+        question: "Analyze station ST-1001 over the last 30 days.",
+        tools: ["get_owner_station_detail", "get_owner_activity"],
+        answer: "ST-1001 had 212 sessions in 30 days, peaking on weekends. Sessions dipped from 18 Nov, at the same time two connectors went offline.",
+        items: ["Sessions in the last 7 days: 41", "Available connectors: 2 of 4", "Open alerts: 2"],
+      },
+      {
+        chip: "Maintenance",
+        question: "Draft a maintenance plan for station ST-1001.",
+        tools: ["get_owner_station_detail", "list_owner_equipment_attention"],
+        answer: "Check in the order below. The agent only reads data; you or station staff carry out the work.",
+        items: ["1. Connector B2, the longest-open alert", "2. Connector B3, offline at the same time", "3. Remaining connectors have no alerts"],
+      },
+    ],
   },
   gallery: {
     title: "Discover the ChargeOps world",

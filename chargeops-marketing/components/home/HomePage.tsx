@@ -33,6 +33,7 @@ import {
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { StationsMap } from "./StationsMap";
 import { HomeFooter } from "./HomeFooter";
+import { AgentsBand } from "./AgentsBand";
 
 export function HomePage() {
   const [introDone, setIntroDone] = useState(false);
@@ -96,6 +97,7 @@ function Body() {
       <PlansBand />
       <GivingBack />
       <AppDownload />
+      <AgentsBand />
       <PartnerBand />
       <Gallery />
       <Faq />

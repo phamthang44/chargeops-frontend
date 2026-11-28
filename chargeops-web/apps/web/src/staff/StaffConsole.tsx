@@ -205,7 +205,7 @@ function StaffConsoleContent({
         <Route path="notifications" element={<StaffNotifications base={base} />} />
         <Route
           path="legal"
-          element={<LegalPolicies queryKeyPrefix="staff" subtitle={tUi('legal.staffSubtitle')} />}
+          element={<LegalPolicies defaultSlug="station-staff-access-policy" queryKeyPrefix="staff" subtitle={tUi('legal.staffSubtitle')} />}
         />
         <Route path="settings" element={<SettingsPage accent="owner" />} />
         <Route path="*" element={<Navigate to={`${base}/dashboard`} replace />} />

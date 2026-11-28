@@ -7,7 +7,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Điều khoản dịch vụ | ChargeOps",
-  description: "Điều khoản dịch vụ chính thức của nền tảng đặt chỗ và quản trị trạm sạc xe điện ChargeOps theo quy chuẩn Booking v4.9.",
+  description: "Quy định khi tài xế dùng ChargeOps: đặt chỗ, thanh toán, hủy và hoàn tiền, check-in bằng mã QR và báo sự cố.",
 };
 
 export default async function TermsPage() {

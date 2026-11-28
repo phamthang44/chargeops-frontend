@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 
-import { legalDocument, type LegalDocType, type LegalDocument } from '@/content/legal';
+import { legalDocument, type LegalBlock, type LegalDocType, type LegalDocument } from '@/content/legal';
+import { plainText } from '@/content/legalMarkdown';
 import { usePreferences } from '@/context/PreferencesContext';
 import { fetchLegalDocument } from '@/services/legalService';
-import { fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
+import { elevation, fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
 import { BottomSheet } from './BottomSheet';
 
 interface LegalDocumentSheetProps {
@@ -15,14 +16,28 @@ interface LegalDocumentSheetProps {
   onClose: () => void;
 }
 
-const SECTION_ICONS: Record<number, keyof typeof Ionicons.glyphMap> = {
-  0: 'person-circle-outline',
-  1: 'shield-checkmark-outline',
-  2: 'calendar-outline',
-  3: 'card-outline',
-  4: 'qr-code-outline',
-  5: 'help-buoy-outline',
-};
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+/** dd/mm/yyyy in Vietnam time; a bare yyyy-mm-dd is shown as-is to avoid a timezone shift. */
+function formatLegalDate(value: string): string {
+  const dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (dateOnly) return `${dateOnly[3]}/${dateOnly[2]}/${dateOnly[1]}`;
+  const time = new Date(value).getTime();
+  if (Number.isNaN(time)) return value;
+  const vn = new Date(time + VN_OFFSET_MS);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(vn.getUTCDate())}/${pad(vn.getUTCMonth() + 1)}/${vn.getUTCFullYear()}`;
+}
+
+/** Renders `**bold**` spans inside a line of legal copy. */
+function RichLine({ text, style, boldStyle }: { text: string; style: TextStyle | TextStyle[]; boldStyle: TextStyle }) {
+  const parts = text.split('**');
+  return (
+    <Text style={style}>
+      {parts.map((part, i) => (i % 2 === 1 ? <Text key={i} style={boldStyle}>{part}</Text> : part))}
+    </Text>
+  );
+}
 
 export function LegalDocumentSheet({ visible, type: initialType, onClose }: LegalDocumentSheetProps) {
   const { t, i18n } = useTranslation();
@@ -32,13 +47,15 @@ export function LegalDocumentSheet({ visible, type: initialType, onClose }: Lega
   const [doc, setDoc] = useState<LegalDocument>(() => legalDocument(activeType, i18n.language));
 
   useEffect(() => {
+    setActiveType(initialType);
+  }, [initialType]);
+
+  useEffect(() => {
     setDoc(legalDocument(activeType, i18n.language));
 
     let isMounted = true;
     fetchLegalDocument(activeType, i18n.language).then((liveDoc) => {
-      if (isMounted && liveDoc) {
-        setDoc(liveDoc);
-      }
+      if (isMounted && liveDoc) setDoc(liveDoc);
     });
 
     return () => {
@@ -47,72 +64,66 @@ export function LegalDocumentSheet({ visible, type: initialType, onClose }: Lega
   }, [activeType, i18n.language]);
 
   const q = searchQuery.trim().toLowerCase();
-  const filteredSections = doc.sections.filter((section) => {
-    if (!q) return true;
+  const matches = (text: string) => plainText(text).toLowerCase().includes(q);
+  const filteredSections = doc.sections.filter(
+    (section) => !q || matches(section.title) || section.blocks.some((block) => matches(block.text)),
+  );
+
+  const bold = { fontWeight: fontWeights.bold, color: themeColors.textStrong } as const;
+
+  const renderBlock = (block: LegalBlock, idx: number) => {
+    if (block.kind === 'paragraph') {
+      return (
+        <RichLine key={idx} text={block.text} style={[styles.bodyText, { color: themeColors.textBody }]} boldStyle={bold} />
+      );
+    }
+    const sub = block.kind === 'subitem';
     return (
-      section.title.toLowerCase().includes(q) ||
-      section.body.some((line) => line.toLowerCase().includes(q))
+      <View key={idx} style={[styles.bulletRow, sub && styles.subRow]}>
+        <View
+          style={[
+            sub ? styles.subDot : styles.bulletDot,
+            { backgroundColor: sub ? themeColors.textMuted : themeColors.primary },
+          ]}
+        />
+        <RichLine text={block.text} style={[styles.bodyText, styles.rowText, { color: themeColors.textBody }]} boldStyle={bold} />
+      </View>
     );
-  });
+  };
+
+  const tab = (value: LegalDocType, icon: keyof typeof Ionicons.glyphMap, label: string) => {
+    const active = activeType === value;
+    return (
+      <Pressable
+        accessibilityRole="tab"
+        accessibilityState={{ selected: active }}
+        onPress={() => {
+          setActiveType(value);
+          setSearchQuery('');
+        }}
+        style={[styles.tabBtn, active && [styles.activeTab, { backgroundColor: themeColors.surface }]]}
+      >
+        <Ionicons name={icon} size={16} color={active ? themeColors.primary : themeColors.textMuted} />
+        <Text
+          style={[
+            styles.tabText,
+            { color: active ? themeColors.textStrong : themeColors.textMuted },
+            active && styles.activeTabText,
+          ]}
+        >
+          {label}
+        </Text>
+      </Pressable>
+    );
+  };
 
   return (
     <BottomSheet visible={visible} onClose={onClose}>
-      {/* Top Segmented Tab Switcher */}
-      <View style={[styles.tabs, { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border }]}>
-        <Pressable
-          onPress={() => {
-            setActiveType('terms');
-            setSearchQuery('');
-          }}
-          style={[
-            styles.tabBtn,
-            activeType === 'terms' && [styles.activeTab, { backgroundColor: themeColors.surface, borderColor: themeColors.border }],
-          ]}
-        >
-          <Ionicons
-            name="document-text-outline"
-            size={16}
-            color={activeType === 'terms' ? themeColors.primary : themeColors.textMuted}
-          />
-          <Text
-            style={[
-              styles.tabText,
-              { color: activeType === 'terms' ? themeColors.textStrong : themeColors.textMuted },
-              activeType === 'terms' && styles.activeTabText,
-            ]}
-          >
-            {t('common.terms')}
-          </Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => {
-            setActiveType('privacy');
-            setSearchQuery('');
-          }}
-          style={[
-            styles.tabBtn,
-            activeType === 'privacy' && [styles.activeTab, { backgroundColor: themeColors.surface, borderColor: themeColors.border }],
-          ]}
-        >
-          <Ionicons
-            name="shield-checkmark-outline"
-            size={16}
-            color={activeType === 'privacy' ? themeColors.primary : themeColors.textMuted}
-          />
-          <Text
-            style={[
-              styles.tabText,
-              { color: activeType === 'privacy' ? themeColors.textStrong : themeColors.textMuted },
-              activeType === 'privacy' && styles.activeTabText,
-            ]}
-          >
-            {t('common.privacy')}
-          </Text>
-        </Pressable>
+      <View accessibilityRole="tablist" style={[styles.tabs, { backgroundColor: themeColors.surfaceAlt }]}>
+        {tab('terms', 'document-text-outline', t('common.terms'))}
+        {tab('privacy', 'lock-closed-outline', t('common.privacy'))}
       </View>
 
-      {/* In-document keyword search */}
       <View style={[styles.searchBar, { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border }]}>
         <Ionicons name="search-outline" size={16} color={themeColors.textMuted} />
         <TextInput
@@ -131,78 +142,56 @@ export function LegalDocumentSheet({ visible, type: initialType, onClose }: Lega
       </View>
 
       <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        {/* Trust & Security Banner */}
-        <View style={[styles.securityBanner, { backgroundColor: themeColors.primarySoft, borderColor: themeColors.border }]}>
-          <View style={styles.bannerHeader}>
-            <View style={styles.bannerIconBadge}>
-              <Ionicons name="shield-checkmark" size={18} color={themeColors.primaryDark} />
-            </View>
-            <View style={styles.bannerTitleWrap}>
-              <Text style={[styles.bannerTitle, { color: themeColors.textStrong }]}>{t('legalSheet.securityTitle')}</Text>
-              <Text style={[styles.bannerSub, { color: themeColors.textMuted }]}>{t('legalSheet.updatedAt', { date: doc.updatedAt })}</Text>
-            </View>
-          </View>
-
-          {/* Security Specs Tags */}
-          <View style={styles.specTagsRow}>
-            <View style={[styles.specTag, { backgroundColor: themeColors.surface }]}>
-              <Text style={[styles.specTagText, { color: themeColors.textBody }]}>🔒 Argon2id Hash</Text>
-            </View>
-            <View style={[styles.specTag, { backgroundColor: themeColors.surface }]}>
-              <Text style={[styles.specTagText, { color: themeColors.textBody }]}>🔑 OIDC PKCE S256</Text>
-            </View>
-            <View style={[styles.specTag, { backgroundColor: themeColors.surface }]}>
-              <Text style={[styles.specTagText, { color: themeColors.textBody }]}>🔏 RS256 JWT</Text>
-            </View>
-            <View style={[styles.specTag, { backgroundColor: themeColors.surface }]}>
-              <Text style={[styles.specTagText, { color: themeColors.textBody }]}>🛡️ HTTPS TLS 1.2+</Text>
-            </View>
-          </View>
+        <View style={styles.header}>
+          <Text accessibilityRole="header" style={[styles.docTitle, { color: themeColors.textStrong }]}>{doc.title}</Text>
+          <Text style={[styles.meta, { color: themeColors.textMuted }]}>
+            {t('legalSheet.meta', { version: doc.version, date: formatLegalDate(doc.updatedAt) })}
+          </Text>
         </View>
 
-        {/* Intro Card */}
-        <View style={[styles.introCard, { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border }]}>
-          <Text style={[styles.introText, { color: themeColors.textBody }]}>{doc.intro}</Text>
-        </View>
+        {!q && doc.notice && (
+          <View style={[styles.notice, { backgroundColor: themeColors.primarySoft }]}>
+            <Ionicons name="information-circle-outline" size={18} color={themeColors.primaryDark} style={styles.noticeIcon} />
+            <RichLine
+              text={doc.notice}
+              style={[styles.bodyText, styles.rowText, { color: themeColors.textBody }]}
+              boldStyle={{ fontWeight: fontWeights.bold, color: themeColors.primaryDark }}
+            />
+          </View>
+        )}
 
-        {/* Filtered Section Cards */}
+        {!q &&
+          doc.intro.map((paragraph, idx) => (
+            <RichLine key={idx} text={paragraph} style={[styles.bodyText, { color: themeColors.textBody }]} boldStyle={bold} />
+          ))}
+
         {filteredSections.length === 0 ? (
-          <View style={[styles.introCard, { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border, alignItems: 'center' }]}>
-            <Text style={[styles.introText, { color: themeColors.textMuted }]}>
+          <View style={[styles.sectionCard, { backgroundColor: themeColors.surfaceAlt, alignItems: 'center' }]}>
+            <Text style={[styles.bodyText, { color: themeColors.textMuted, textAlign: 'center' }]}>
               {t('legalSheet.noResults', { query: searchQuery })}
             </Text>
           </View>
         ) : (
-          filteredSections.map((section, idx) => {
-            const iconName = SECTION_ICONS[idx % 6] ?? 'document-text-outline';
-            return (
-              <View key={section.title} style={[styles.sectionCard, { backgroundColor: themeColors.surfaceAlt }]}>
-                <View style={styles.sectionHeader}>
-                  <View style={[styles.sectionIconBadge, { backgroundColor: themeColors.primarySoft }]}>
-                    <Ionicons name={iconName} size={16} color={themeColors.primaryDark} />
-                  </View>
-                  <Text style={[styles.sectionTitle, { color: themeColors.textStrong }]}>{section.title}</Text>
-                </View>
-
-                <View style={styles.sectionBody}>
-                  {section.body.map((line, lIdx) => (
-                    <View key={lIdx} style={styles.bulletRow}>
-                      <View style={[styles.bulletDot, { backgroundColor: themeColors.primary }]} />
-                      <Text style={[styles.bodyText, { color: themeColors.textBody }]}>{line}</Text>
-                    </View>
-                  ))}
-                </View>
-              </View>
-            );
-          })
+          filteredSections.map((section) => (
+            <View
+              key={section.title}
+              style={[
+                styles.sectionCard,
+                { backgroundColor: section.highlight ? themeColors.primarySoft : themeColors.surfaceAlt },
+              ]}
+            >
+              <Text accessibilityRole="header" style={[styles.sectionTitle, { color: themeColors.textStrong }]}>
+                {section.title}
+              </Text>
+              <View style={styles.sectionBody}>{section.blocks.map(renderBlock)}</View>
+            </View>
+          ))
         )}
       </ScrollView>
 
-      {/* Sticky Confirm Action Footer */}
       <View style={styles.footer}>
         <Pressable accessibilityRole="button" onPress={onClose} style={[styles.confirmBtn, { backgroundColor: themeColors.primary }]}>
-          <Ionicons name="checkmark-circle" size={20} color="#FFFFFF" />
-          <Text style={styles.confirmBtnText}>{t('legalSheet.acknowledge')}</Text>
+          <Text style={[styles.confirmBtnText, { color: themeColors.textInverse }]}>{t('legalSheet.close')}</Text>
         </Pressable>
       </View>
     </BottomSheet>
@@ -216,23 +205,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     marginBottom: spacing.sm,
   },
-  searchBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    paddingHorizontal: spacing.md,
-    minHeight: 48,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    marginBottom: spacing.sm,
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: fontSizes.caption + 1,
-    paddingVertical: 0,
-  },
   tabBtn: {
-    minHeight: 48,
+    minHeight: 44,
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
@@ -242,19 +216,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
   },
   activeTab: {
-    borderWidth: 1,
-    ...Platform.select({
-      web: {
-        boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
-      },
-      default: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 2,
-        elevation: 1,
-      },
-    }),
+    ...elevation.card,
   },
   tabText: {
     flexShrink: 1,
@@ -265,6 +227,21 @@ const styles = StyleSheet.create({
   activeTabText: {
     fontWeight: fontWeights.bold,
   },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    minHeight: 44,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    marginBottom: spacing.sm,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: fontSizes.body,
+    paddingVertical: 0,
+  },
   scroll: {
     flexShrink: 1,
     minHeight: 0,
@@ -274,98 +251,68 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingBottom: spacing.md,
   },
-  securityBanner: {
-    padding: spacing.md,
-    borderRadius: radius.md,
-    gap: spacing.sm,
+  header: {
+    gap: spacing.xs,
+    paddingTop: spacing.xs,
   },
-  bannerHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  bannerIconBadge: {
-    width: 32,
-    height: 32,
-    borderRadius: radius.full,
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  bannerTitleWrap: {
-    flex: 1,
-  },
-  bannerTitle: {
-    fontSize: fontSizes.body,
+  docTitle: {
+    fontSize: fontSizes.heading,
+    lineHeight: lineHeights.heading,
     fontWeight: fontWeights.bold,
   },
-  bannerSub: {
+  meta: {
     fontSize: fontSizes.caption,
+    lineHeight: lineHeights.caption,
   },
-  specTagsRow: {
+  notice: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.xs,
-    marginTop: spacing.xs,
-  },
-  specTag: {
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
-    borderRadius: radius.sm,
-  },
-  specTagText: {
-    fontSize: fontSizes.caption - 1,
-    fontWeight: fontWeights.semibold,
-  },
-  introCard: {
+    alignItems: 'flex-start',
+    gap: spacing.sm,
     padding: spacing.md,
     borderRadius: radius.md,
   },
-  introText: {
-    fontSize: fontSizes.caption + 1,
-    lineHeight: lineHeights.body,
+  noticeIcon: {
+    marginTop: 1,
   },
   sectionCard: {
     padding: spacing.md,
     borderRadius: radius.md,
     gap: spacing.sm,
   },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  sectionIconBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: radius.sm,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   sectionTitle: {
-    flex: 1,
     fontSize: fontSizes.body,
+    lineHeight: lineHeights.body,
     fontWeight: fontWeights.bold,
   },
   sectionBody: {
     gap: spacing.sm,
-    paddingLeft: spacing.xs,
   },
   bulletRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: spacing.sm,
   },
+  subRow: {
+    paddingLeft: spacing.md,
+  },
   bulletDot: {
     width: 6,
     height: 6,
     borderRadius: radius.full,
-    marginTop: 6,
+    marginTop: 8,
+  },
+  subDot: {
+    width: 4,
+    height: 4,
+    borderRadius: radius.full,
+    marginTop: 9,
   },
   bodyText: {
-    flex: 1,
-    fontSize: fontSizes.caption + 1,
+    fontSize: fontSizes.body,
     lineHeight: lineHeights.body,
+  },
+  rowText: {
+    flex: 1,
   },
   footer: {
     paddingTop: spacing.sm,
@@ -374,15 +321,11 @@ const styles = StyleSheet.create({
     minHeight: 48,
     padding: spacing.sm,
     borderRadius: radius.md,
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacing.sm,
   },
   confirmBtnText: {
-    flexShrink: 1,
     textAlign: 'center',
-    color: '#FFFFFF',
     fontSize: fontSizes.body,
     fontWeight: fontWeights.bold,
   },

@@ -7,7 +7,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Chính sách bảo mật | ChargeOps",
-  description: "Chính sách bảo mật và an toàn thông tin của nền tảng ChargeOps theo quy chuẩn an toàn dữ liệu.",
+  description: "ChargeOps thu dữ liệu gì, dùng để làm gì, ai được xem, chia sẻ với dịch vụ nào và bạn có quyền gì.",
 };
 
 export default async function PrivacyPage() {

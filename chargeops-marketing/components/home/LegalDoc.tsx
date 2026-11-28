@@ -25,7 +25,6 @@ function calloutFor(line: string, en: boolean): string | null {
   if (line.includes("10 phút") && (line.includes("ân hạn") || line.includes("hoàn 100%")))
     return en ? "Cancelling and refunds" : "Hủy và hoàn tiền";
   if (line.includes("Check-in được phép")) return en ? "Check-in window" : "Thời hạn check-in";
-  if (line.includes("Argon2id") || line.includes("PKCE")) return en ? "How sign-in is protected" : "Bảo vệ đăng nhập";
   return null;
 }
 
@@ -188,9 +187,22 @@ export function LegalDoc({ content }: { content: LegalPageContent }) {
           <motion.p {...rise(0.26)} className="t-body-lg mt-5 max-w-3xl text-hm-body">
             {content.description}
           </motion.p>
+          {content.notice && (
+            <motion.p {...rise(0.3)} role="note" className="t-body mt-6 max-w-3xl rounded-[20px] bg-hm-mint/70 p-5 text-hm-ink">
+              {content.notice}
+            </motion.p>
+          )}
+          {content.intro.map((paragraph, i) => (
+            <motion.p key={i} {...rise(0.3)} className="t-body-lg mt-5 max-w-3xl text-hm-body">
+              {paragraph}
+            </motion.p>
+          ))}
           <motion.div {...rise(0.34)} className="mt-8 flex flex-wrap gap-2 text-[13px]">
             <span className="rounded-full bg-hm-mint px-3 py-1.5 text-hm-deep">
               {en ? "Updated" : "Cập nhật"} {content.updatedAt}
+            </span>
+            <span className="rounded-full bg-hm-paper px-3 py-1.5 tabular-nums ring-1 ring-hm-ink/5">
+              {en ? "Version" : "Phiên bản"} {content.version}
             </span>
             <span className="rounded-full bg-hm-paper px-3 py-1.5 ring-1 ring-hm-ink/5">
               ~{readingMinutes} {en ? "min read" : "phút đọc"}

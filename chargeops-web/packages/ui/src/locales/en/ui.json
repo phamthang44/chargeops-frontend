@@ -56,8 +56,8 @@
   },
   "legal": {
     "title": "Platform Legal & Policies",
-    "subtitle": "Official legal documents and operational standards for Station Owners: B2B licensing, charger management, staff permissions, and revenue payouts.",
-    "staffSubtitle": "Legal documents, operating policies and internal guides for station staff.",
+    "subtitle": "What station owners need to know: station licenses, pricing and opening hours, equipment, staff, incidents, refunds and the reconciliation ledger.",
+    "staffSubtitle": "What station staff can and cannot do, how incidents are handled, and the booking and check-in rules drivers ask about.",
     "search": {
       "placeholder": "Search by title, keyword...",
       "btn": "Search",
@@ -68,7 +68,7 @@
     },
     "groups": {
       "all": "All ({{count}})",
-      "license": "B2B License",
+      "license": "License",
       "operation": "Operations",
       "general": "General"
     },
@@ -76,7 +76,7 @@
     "docTypes": {
       "TERMS_OF_SERVICE": "Terms of Service",
       "PRIVACY_POLICY": "Privacy Policy",
-      "LICENSE_AGREEMENT": "B2B License Agreement",
+      "LICENSE_AGREEMENT": "License Agreement",
       "OPERATIONAL_REGULATION": "Operational Regulations"
     },
     "audience": {
@@ -87,7 +87,7 @@
     "viewer": {
       "effective": "Effective",
       "updatedAt": "Updated: {{date}}",
-      "inDocSearchPlaceholder": "Search keywords in this document (In-document search)...",
+      "inDocSearchPlaceholder": "Search this document...",
       "clearInDocSearch": "Clear",
       "copiedToast": "Markdown source copied to clipboard"
     }

@@ -24,9 +24,50 @@ import { PolicyMarkdownViewer } from '../components/PolicyMarkdownViewer';
 const DOC_TYPE_LABELS: Record<LegalDocType, string> = {
   TERMS_OF_SERVICE: 'Điều khoản dịch vụ',
   PRIVACY_POLICY: 'Chính sách bảo mật',
-  LICENSE_AGREEMENT: 'Thỏa thuận License B2B',
+  LICENSE_AGREEMENT: 'Thỏa thuận cấp phép',
   OPERATIONAL_REGULATION: 'Quy chế vận hành',
 };
+
+const OPERATION_SLUGS = ['station-equipment', 'station-staff', 'station-incident', 'refund-attempts', 'station-discovery'];
+const GENERAL_SLUGS = [
+  'terms-of-service',
+  'privacy-policy',
+  'operational-regulations',
+  'cancellation-and-refund',
+  'payment-reconciliation',
+  'qr-check-in',
+  'booking-',
+  'time-package-pricing',
+];
+const REFERENCE_SECTIONS = /^(căn cứ nghiệp vụ|căn cứ và điều hướng|business references|sources and navigation)$/i;
+
+/**
+ * Strips editorial metadata that older documents still carry (scope notes, revision lines,
+ * business-reference sections) and the leading H1, which the header card already shows.
+ * Admin views keep the raw markdown; this only affects the reader view.
+ */
+export function legalReaderContent(content: string): string {
+  const out: string[] = [];
+  let dropping = false;
+  let seenTitle = false;
+  for (const line of content.replace(/\r\n/g, '\n').split('\n')) {
+    const trimmed = line.trim();
+    const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    if (heading) {
+      if (heading[1] === '#' && !seenTitle) {
+        seenTitle = true;
+        continue;
+      }
+      dropping = heading[1].length >= 2 && REFERENCE_SECTIONS.test(heading[2].replace(/\*\*/g, '').trim());
+      if (dropping) continue;
+    }
+    if (dropping) continue;
+    if (/^>\s*(\*\*)?(phạm vi|scope)\s*:/i.test(trimmed)) continue;
+    if (/^(\*\*)?(phiên bản nội dung|content version|content revision)\s*:/i.test(trimmed)) continue;
+    out.push(line);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
 
 export interface LegalPoliciesProps {
   /** Narrow the list to one audience (owner console); omit for every active doc (staff). */
@@ -100,26 +141,18 @@ export function LegalPolicies({
       return allDocs.filter((d) => d.docType === 'LICENSE_AGREEMENT' || d.slug.includes('license'));
     }
     if (selectedGroup === 'operation') {
-      return allDocs.filter(
-        (d) =>
-          d.slug.includes('equipment') ||
-          d.slug.includes('staff') ||
-          d.slug.includes('incident') ||
-          d.slug.includes('payout'),
-      );
+      return allDocs.filter((d) => OPERATION_SLUGS.some((prefix) => d.slug.startsWith(prefix)));
     }
-    return allDocs.filter(
-      (d) =>
-        d.slug.startsWith('terms-of-service') ||
-        d.slug.startsWith('privacy-policy') ||
-        d.slug.startsWith('operational-regulations') ||
-        d.slug.startsWith('cancellation-and-refund'),
-    );
+    return allDocs.filter((d) => GENERAL_SLUGS.some((prefix) => d.slug.startsWith(prefix)));
   }, [allDocs, selectedGroup]);
 
   // Default select first doc if selectedSlug not in filtered list
   const activeSlug = useMemo(() => {
     if (selectedSlug && filteredDocs.some((d) => d.slug === selectedSlug)) return selectedSlug;
+    // The locale reset clears selectedSlug, so look up the default in the current language.
+    const baseDefault = defaultSlug?.replace(/-en$/, '');
+    const localizedDefault = baseDefault && (currentLocale === 'en' ? `${baseDefault}-en` : baseDefault);
+    if (localizedDefault && filteredDocs.some((d) => d.slug === localizedDefault)) return localizedDefault;
     return filteredDocs[0]?.slug ?? defaultSlug ?? (currentLocale === 'en' ? 'terms-of-service-en' : 'terms-of-service');
   }, [currentLocale, defaultSlug, filteredDocs, selectedSlug]);
 
@@ -141,7 +174,7 @@ export function LegalPolicies({
           subtitle ??
           t('legal.subtitle', {
             defaultValue:
-              'Kho văn kiện pháp lý và quy chuẩn vận hành chính thức dành cho Chủ trạm sạc: cấp phép License B2B, quản lý trụ sạc, phân quyền nhân viên và chi trả doanh thu.',
+              'Các quy định chủ trạm cần nắm: giấy phép trạm, giá và giờ hoạt động, thiết bị, nhân viên, sự cố, hoàn tiền và sổ đối soát.',
           })
         }
       />
@@ -221,7 +254,7 @@ export function LegalPolicies({
                   : 'text-muted hover:bg-canvas hover:text-ink'
               }`}
             >
-              {t('legal.groups.license', { defaultValue: 'License B2B' })}
+              {t('legal.groups.license', { defaultValue: 'Giấy phép' })}
             </button>
             <button
               onClick={() => setSelectedGroup('operation')}
@@ -377,7 +410,7 @@ export function LegalPolicies({
                   value={inDocSearch}
                   onChange={(e) => setInDocSearch(e.target.value)}
                   placeholder={t('legal.viewer.inDocSearchPlaceholder', {
-                    defaultValue: 'Tra cứu từ khóa trong nội dung văn bản này (In-document search)...',
+                    defaultValue: 'Tìm từ khóa trong tài liệu này...',
                   })}
                   className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted"
                 />
@@ -393,7 +426,7 @@ export function LegalPolicies({
 
               {/* Policy Markdown Viewer with Table of Contents */}
               <PolicyMarkdownViewer
-                content={activeDoc.content}
+                content={legalReaderContent(activeDoc.content)}
                 searchQuery={inDocSearch}
                 showToc={true}
                 onCopySuccess={() =>

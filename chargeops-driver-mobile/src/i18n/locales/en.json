@@ -2,10 +2,9 @@
   "legalSheet": {
     "searchPlaceholder": "Search this document...",
     "clearSearch": "Clear search",
-    "securityTitle": "Infrastructure & Data Security",
-    "updatedAt": "Updated on {{date}}",
     "noResults": "No content found containing \"{{query}}\"",
-    "acknowledge": "I understand & Agree"
+    "meta": "Version {{version}} · Updated {{date}}",
+    "close": "Got it"
   },
   "common": {
     "terms": "Terms of Service",

@@ -2,10 +2,9 @@
   "legalSheet": {
     "searchPlaceholder": "Tìm từ khóa trong tài liệu...",
     "clearSearch": "Xóa từ khóa tìm kiếm",
-    "securityTitle": "Hạ tầng & Bảo mật dữ liệu",
-    "updatedAt": "Cập nhật ngày {{date}}",
     "noResults": "Không tìm thấy nội dung chứa \"{{query}}\"",
-    "acknowledge": "Tôi đã hiểu & Đồng ý"
+    "meta": "Phiên bản {{version}} · Cập nhật ngày {{date}}",
+    "close": "Đã hiểu"
   },
   "common": {
     "terms": "Điều khoản dịch vụ",

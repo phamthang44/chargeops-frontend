@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { createServices, type Connector, type Station } from '@chargeops/api';
+import { IconArrowLeft, IconBolt } from '@chargeops/ui';
 import { useAuth } from '@chargeops/auth';
 import i18n from '../i18n';
 import {
@@ -499,11 +500,12 @@ const FALLBACK_MOCK_CONNECTORS: Connector[] = [
             onClick={() => navigate(-1)}
             className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-slate-300 hover:bg-white/20 transition-all cursor-pointer"
             title={t('back', 'Quay lại')}
+            aria-label={t('back', 'Quay lại')}
           >
-            ←
+            <IconArrowLeft size={16} aria-hidden />
           </button>
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <IconBolt size={15} className="text-emerald-400" aria-hidden />
             <span className="font-bold text-sm text-white tracking-tight">
               {t('title', 'ChargeOps Physical Charger Simulator')}
             </span>
@@ -522,7 +524,7 @@ const FALLBACK_MOCK_CONNECTORS: Connector[] = [
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              {t('modes.split', '🛠️ Sandbox Mode')}
+              {t('modes.split', 'Sandbox Mode')}
             </button>
             <button
               type="button"
@@ -533,7 +535,7 @@ const FALLBACK_MOCK_CONNECTORS: Connector[] = [
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              {t('modes.kiosk', '🖥️ Fullscreen Kiosk')}
+              {t('modes.kiosk', 'Fullscreen Kiosk')}
             </button>
           </div>
         </div>

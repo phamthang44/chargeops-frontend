@@ -1,18 +1,18 @@
 /** Display helpers for the Vietnamese locale — keep formatting out of components. */
 
-/** 4200000 → "₫4.200.000" */
+/** 4200000 → "4.200.000đ" (DESIGN_SYSTEM.md §9: dấu chấm hàng nghìn, "đ" đứng sau) */
 export function formatVnd(n: number): string {
-  return '₫' + n.toLocaleString('vi-VN');
+  return n.toLocaleString('vi-VN') + 'đ';
 }
 
-/** 4200000 → "₫4,2tr"; 850000 → "₫850k" */
+/** 4200000 → "4,2tr"; 850000 → "850k"; dưới 1.000 → "500đ" (DESIGN_SYSTEM.md §9: "1.250k") */
 export function formatVndCompact(n: number): string {
   if (Math.abs(n) >= 1_000_000) {
     const m = n / 1_000_000;
-    return '₫' + m.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + 'tr';
+    return m.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + 'tr';
   }
   if (Math.abs(n) >= 1_000) {
-    return '₫' + Math.round(n / 1_000).toLocaleString('vi-VN') + 'k';
+    return Math.round(n / 1_000).toLocaleString('vi-VN') + 'k';
   }
   return formatVnd(n);
 }

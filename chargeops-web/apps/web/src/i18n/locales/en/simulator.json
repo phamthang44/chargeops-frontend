@@ -2,8 +2,8 @@
   "title": "ChargeOps Physical Charger Simulator",
   "back": "Back",
   "modes": {
-    "split": "🛠️ Sandbox Mode",
-    "kiosk": "🖥️ Fullscreen Kiosk"
+    "split": "Sandbox Mode",
+    "kiosk": "Fullscreen Kiosk"
   },
   "logs": {
     "connectingDiscovery": "Connecting to fetch stations via Discovery API...",
@@ -48,7 +48,7 @@
       "chargerLabel": "Charger:",
       "connectorLabel": "Port:",
       "copyId": "Copy ID",
-      "copiedId": "✓ Copied",
+      "copiedId": "Copied",
       "copyIdTitle": "Copy UUID to paste into search or diagnostics",
       "validityTitle": "Validity Period",
       "validityDesc": "Auto-refreshes upon expiration",
@@ -75,7 +75,7 @@
       "connectorLabel": "Port:",
       "plugPrompt": "Please plug the charging cable into your vehicle",
       "plugDesc": "Once plugged in, power supply will start automatically after 5 seconds.",
-      "simulatePlugIn": "⚡ Simulate: Cable Plugged In (Start Charging)",
+      "simulatePlugIn": "Simulate: Cable Plugged In (Start Charging)",
       "cancelReturn": "Cancel & Return to Standby"
     },
     "charging": {
@@ -99,7 +99,7 @@
       "chargingDuration": "Duration:",
       "totalCost": "Total Payment:",
       "minutesUnit": "mins",
-      "unhookNotice": "⚠️ Please unplug the connector and return it to its cradle.",
+      "unhookNotice": "Please unplug the connector and return it to its cradle.",
       "finishBtn": "Done & Return to Standby"
     },
     "faulted": {
@@ -169,7 +169,7 @@
     },
     "actions": {
       "label": "5. Simulation Test Actions",
-      "simulateScan": "📱 Simulate Successful Driver QR Scan",
+      "simulateScan": "Simulate Successful Driver QR Scan",
       "simulateScanDesc": "Simulates driver mobile app sending challenge token to Check-in API"
     },
     "logs": {

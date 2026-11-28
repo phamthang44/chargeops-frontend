@@ -2,8 +2,8 @@
   "title": "ChargeOps Physical Charger Simulator",
   "back": "Quay lại",
   "modes": {
-    "split": "🛠️ Sandbox Mode",
-    "kiosk": "🖥️ Fullscreen Kiosk"
+    "split": "Sandbox Mode",
+    "kiosk": "Fullscreen Kiosk"
   },
   "logs": {
     "connectingDiscovery": "Đang kết nối lấy danh sách trạm qua Discovery API...",
@@ -48,7 +48,7 @@
       "chargerLabel": "Trụ:",
       "connectorLabel": "Cổng:",
       "copyId": "Chép ID",
-      "copiedId": "✓ Đã chép",
+      "copiedId": "Đã chép",
       "copyIdTitle": "Sao chép UUID để dán vào tìm kiếm hoặc kiểm tra",
       "validityTitle": "Thời gian hiệu lực",
       "validityDesc": "Tự động làm mới khi hết hạn",
@@ -75,7 +75,7 @@
       "connectorLabel": "Súng:",
       "plugPrompt": "Vui lòng cắm súng sạc vào cổng sạc của xe",
       "plugDesc": "Sau khi cắm súng sạc, hệ thống sẽ tự động bắt đầu cấp nguồn sau 5 giây.",
-      "simulatePlugIn": "⚡ Giả lập: Đã cắm súng sạc (Bắt đầu sạc)",
+      "simulatePlugIn": "Giả lập: Đã cắm súng sạc (Bắt đầu sạc)",
       "cancelReturn": "Hủy & Về màn hình chờ"
     },
     "charging": {
@@ -99,7 +99,7 @@
       "chargingDuration": "Thời gian sạc:",
       "totalCost": "Tổng thanh toán:",
       "minutesUnit": "phút",
-      "unhookNotice": "⚠️ Vui lòng rút súng sạc và gác lại đúng vị trí trên trụ sạc.",
+      "unhookNotice": "Vui lòng rút súng sạc và gác lại đúng vị trí trên trụ sạc.",
       "finishBtn": "Hoàn tất & Về màn hình chờ"
     },
     "faulted": {
@@ -169,7 +169,7 @@
     },
     "actions": {
       "label": "5. Tác vụ giả lập kiểm thử",
-      "simulateScan": "📱 Giả lập Tài xế quét QR thành công",
+      "simulateScan": "Giả lập Tài xế quét QR thành công",
       "simulateScanDesc": "Mô phỏng app di động gửi token lên API Check-in"
     },
     "logs": {

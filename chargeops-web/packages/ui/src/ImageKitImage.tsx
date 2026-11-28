@@ -24,7 +24,7 @@ export const ImageKitImage: React.FC<ImageKitImageProps> = ({
   if (!src || error) {
     return (
       <div
-        className={`flex items-center justify-center bg-slate-100 dark:bg-slate-800/60 text-slate-400 dark:text-slate-500 rounded-lg ${className}`}
+        className={`flex items-center justify-center bg-chip text-faint rounded-lg ${className}`}
         style={style}
       >
         {fallbackIcon || (

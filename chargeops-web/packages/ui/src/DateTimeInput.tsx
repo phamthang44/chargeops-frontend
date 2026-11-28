@@ -283,13 +283,13 @@ export function DateTimeInput({
     switch (accent) {
       case 'warn':
         return {
-          activeBorder: 'border-amber-500/80',
-          ring: 'focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20',
-          openRing: 'border-amber-500 shadow-xs',
-          pillSelected: 'bg-amber-500 text-white font-bold shadow-xs',
-          todayRing: 'ring-1 ring-inset ring-amber-500/60 dark:ring-amber-400/60 font-bold text-amber-700 dark:text-amber-300',
-          badge: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25',
-          chipHover: 'hover:border-amber-500/40 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300',
+          activeBorder: 'border-warn/80',
+          ring: 'focus-within:border-warn focus-within:ring-2 focus-within:ring-warn/20',
+          openRing: 'border-warn shadow-xs',
+          pillSelected: 'bg-warn text-white font-bold shadow-xs',
+          todayRing: 'ring-1 ring-inset ring-warn/60 font-bold text-warn-deep',
+          badge: 'bg-warn-soft text-warn-deep border border-warn-border',
+          chipHover: 'hover:border-warn/40 hover:bg-warn-soft hover:text-warn-deep',
         };
       case 'owner':
         return {
@@ -600,7 +600,7 @@ export function DateTimeInput({
         <div className="flex flex-wrap items-center justify-between gap-2">
           {value ? (
             <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
-              <IconClock size={11} className="text-amber-500 shrink-0" />
+              <IconClock size={11} className="text-warn shrink-0" />
               <span>{previewVn}</span>
             </div>
           ) : (

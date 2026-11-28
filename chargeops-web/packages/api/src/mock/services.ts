@@ -1019,7 +1019,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         const base = 42_000_000;
         return {
           kpis: [
-            { label: 'DOANH THU 12TH', value: '₫742tr', delta: '+18% so với kỳ trước', deltaPositive: true },
+            { label: 'DOANH THU 12TH', value: '742tr', delta: '+18% so với kỳ trước', deltaPositive: true },
             { label: 'TỔNG ĐẶT CHỖ', value: '18.240', delta: '+2.140 lượt', deltaPositive: true },
             { label: 'TRẠM HOẠT ĐỘNG', value: '24', delta: '+2 tuần này', deltaPositive: true },
             { label: 'TỶ LỆ LẤP ĐẦY', value: '71%', delta: '+4 điểm', deltaPositive: true },

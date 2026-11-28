@@ -131,7 +131,7 @@ export function AvatarDropdown({
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center gap-2.5 rounded-ctl px-2.5 py-2 text-left text-[13px] font-medium text-emerald-600 dark:text-emerald-400 hover:bg-chip transition-colors duration-100"
+              className="flex w-full items-center gap-2.5 rounded-ctl px-2.5 py-2 text-left text-[13px] font-medium text-good hover:bg-chip transition-colors duration-100"
             >
               <span>Charger Simulator (Mô phỏng sạc)</span>
             </a>

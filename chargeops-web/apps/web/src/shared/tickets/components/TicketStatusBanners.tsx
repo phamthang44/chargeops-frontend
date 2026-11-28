@@ -49,7 +49,7 @@ export function TicketStatusBanners({
     <>
       {/* Administrative review, including its recorded outcome after completion. */}
       {escalation && (
-        <div className="flex items-start gap-3 rounded-card border border-brand-line bg-brand-soft/50 p-4 text-[12.5px] text-ink shadow-xs">
+        <div className="flex items-start gap-3 rounded-card border border-brand-line bg-brand-soft/50 p-4 text-[12.5px] text-ink">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand font-bold mt-0.5 border border-brand-line">
             <IconShieldAlert size={18} />
           </div>
@@ -75,7 +75,7 @@ export function TicketStatusBanners({
               </span>
             </div>
 
-            <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[12px] bg-surface rounded-xl p-3 shadow-2xs">
+            <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[12px] bg-surface rounded-xl p-3">
               <div>
                 <span className="text-muted font-medium">{t('escalation.requestedBy', 'Người yêu cầu xem xét')}: </span>
                 <span className="font-semibold text-ink inline-flex items-center gap-1.5">
@@ -116,7 +116,7 @@ export function TicketStatusBanners({
             </div>
 
             {escalation.resolvedAt ? (
-              <div className="mt-2.5 rounded-xl bg-surface/90 p-3 space-y-2 shadow-2xs">
+              <div className="mt-2.5 rounded-xl bg-surface/90 p-3 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11.5px] font-bold text-ink">
                     {t('escalation.review.resultLabel', 'Kết quả xem xét:')}
@@ -187,7 +187,7 @@ export function TicketStatusBanners({
 
       {/* BKG-052 Resolution / Closure Policy Banner Bar */}
       {isResolved && (
-        <div className="rounded-card border border-warn-border bg-warn-soft p-4 shadow-xs">
+        <div className="rounded-card border border-warn-border bg-warn-soft p-4">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-warn-pill text-warn-deep border border-warn-border">
@@ -229,7 +229,7 @@ export function TicketStatusBanners({
 
       {/* Closed Banner Bar */}
       {isClosed && (
-        <div className="rounded-card border border-hairline bg-surface-2/70 p-4 shadow-sm">
+        <div className="rounded-card border border-hairline bg-surface-2/70 p-4">
           <div className="flex items-start gap-3">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-chip text-muted">
               <IconLock size={17} strokeWidth={2.2} />

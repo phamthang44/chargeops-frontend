@@ -185,7 +185,7 @@ export function AdminRefundPolicyModal({
                 <h3 className="text-[15px] font-bold tracking-tight text-ink">
                   {t('escalation.refundPolicy.modal.title', 'Rà soát chính sách hoàn tiền tranh chấp')}
                 </h3>
-                <span className="rounded-md border border-brand-line bg-brand-soft px-1.5 py-0.5 text-[9.5px] font-bold text-brand uppercase tracking-wider">
+                <span className="rounded-md border border-brand-line bg-brand-soft px-1.5 py-0.5 text-[11.5px] font-medium text-brand">
                   BKG-057
                 </span>
               </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type Ticket } from '@chargeops/api';
-import { Button, Modal, IconAlertCircle, IconShieldAlert } from '@chargeops/ui';
+import { Button, Modal, IconAlertCircle, IconShieldAlert, IconX } from '@chargeops/ui';
 
 export interface EscalateTicketModalProps {
   open: boolean;
@@ -50,9 +50,10 @@ export function EscalateTicketModal({
         <button
           type="button"
           onClick={onClose}
+          aria-label={t('ui:drawer.close')}
           className="rounded-lg p-1 text-muted hover:bg-surface-2 hover:text-ink transition-colors"
         >
-          <span className="text-sm font-bold">✕</span>
+          <IconX size={16} />
         </button>
       </div>
 

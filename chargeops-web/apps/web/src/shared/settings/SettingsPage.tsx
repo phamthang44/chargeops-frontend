@@ -25,11 +25,7 @@ export function SettingsPage({ accent = 'brand' }: { accent?: 'brand' | 'owner' 
     key: l,
     label: t(`language.options.${l}`),
     desc: l === 'vi' ? 'Vietnamese' : 'English',
-    icon: (
-      <span className="text-[18px] leading-none">
-        {l === 'vi' ? '🇻🇳' : '🇬🇧'}
-      </span>
-    ),
+    icon: <IconGlobe size={20} strokeWidth={1.8} />,
   }));
 
   const themeSegments = [
@@ -68,7 +64,7 @@ export function SettingsPage({ accent = 'brand' }: { accent?: 'brand' | 'owner' 
             </div>
             <div className="truncate text-[12.5px] text-muted">{profile?.email || user?.email}</div>
           </div>
-          <span className="hidden shrink-0 rounded-full bg-chip px-3 py-[5px] text-[11px] font-semibold uppercase tracking-[0.05em] text-muted sm:inline-block">
+          <span className="hidden shrink-0 rounded-full bg-chip px-3 py-[5px] text-[12px] font-medium text-muted sm:inline-block">
             {user?.roles?.[0] ?? 'USER'}
           </span>
         </Card>

@@ -83,7 +83,7 @@ export function ReviewEscalationModal({ open, action, pending, onClose, onSubmit
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-[15px] font-bold tracking-tight text-ink">{title}</h3>
-                <span className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-muted">
+                <span className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-[11.5px] font-medium text-muted">
                   Admin Escalation
                 </span>
               </div>

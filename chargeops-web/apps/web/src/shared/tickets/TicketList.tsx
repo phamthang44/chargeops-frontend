@@ -23,10 +23,10 @@ function PriorityDot({ priority }: { priority?: TicketPriority }) {
     p === 'CRITICAL'
       ? 'bg-bad-deep ring-2 ring-bad/20 animate-pulse'
       : p === 'HIGH'
-      ? 'bg-orange-500 dark:bg-orange-400'
+      ? 'bg-bad'
       : p === 'MEDIUM'
-      ? 'bg-amber-500 dark:bg-amber-400'
-      : 'bg-blue-500 dark:bg-blue-400';
+      ? 'bg-warn'
+      : 'bg-info';
 
   return (
     <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted">

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDateVn, formatTimeVn, type Ticket } from '@chargeops/api';
-import { Button, Modal, IconAlertCircle, IconCheckCircle, IconClock, IconSend } from '@chargeops/ui';
+import { Button, Modal, IconAlertCircle, IconCheckCircle, IconClock, IconSend, IconX } from '@chargeops/ui';
 
 interface ResolveTicketModalProps {
   open: boolean;
@@ -56,9 +56,10 @@ export function ResolveTicketModal({
         <button
           type="button"
           onClick={onClose}
+          aria-label={t('ui:drawer.close')}
           className="rounded-lg p-1 text-muted hover:bg-surface-2 hover:text-ink transition-colors"
         >
-          <span className="text-sm font-bold">✕</span>
+          <IconX size={16} />
         </button>
       </div>
 

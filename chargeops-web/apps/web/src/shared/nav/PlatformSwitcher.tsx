@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { IconBolt, IconChevronDown, IconHome, IconPhone, IconShield, IconUsers } from '@chargeops/ui';
+import { IconArrowUpRight, IconBolt, IconChevronDown, IconHome, IconPhone, IconShield, IconUsers } from '@chargeops/ui';
 
 export function getDriverAppUrl(): string {
   const custom = import.meta.env.VITE_DRIVER_APP_URL?.trim();
@@ -209,7 +209,7 @@ export function PlatformSwitcher() {
                         </span>
                       )}
                       {item.type === 'external' && (
-                        <span className="text-[11.5px] tabular-nums text-muted">↗</span>
+                        <IconArrowUpRight size={12} className="text-muted" aria-hidden="true" />
                       )}
                     </div>
                     <p className="text-[11px] leading-[1.35] text-muted mt-0.5 line-clamp-2">

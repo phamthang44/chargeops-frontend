@@ -175,9 +175,9 @@ export function AdminRefundPolicyReviewCard({ ticket, escalation, admin, onOpenR
   return (
     <Card className="overflow-hidden">
       {/* Dossier header */}
-      <div className="border-b border-hairline bg-gradient-to-br from-brand-soft/70 via-surface to-surface px-4 py-3.5">
+      <div className="border-b border-hairline bg-surface-2 px-4 py-3.5">
         <div className="flex items-start gap-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-brand-line bg-surface text-brand shadow-[0_1px_2px_rgba(16,24,40,0.06)]">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-brand-line bg-surface text-brand">
             <IconShieldCheck className="h-4.5 w-4.5" />
           </span>
           <div className="min-w-0 flex-1">
@@ -462,7 +462,7 @@ export function AdminRefundPolicyReviewCard({ ticket, escalation, admin, onOpenR
                 </ul>
               ) : null}
 
-              <div className="rounded-xl border border-good/25 bg-gradient-to-br from-good-soft/60 to-surface p-3">
+              <div className="rounded-xl border border-good/25 bg-good-soft p-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-good">
                     <IconCheckCircle className="h-3.5 w-3.5" />

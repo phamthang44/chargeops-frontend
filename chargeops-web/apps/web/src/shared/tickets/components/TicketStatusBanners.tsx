@@ -81,7 +81,7 @@ export function TicketStatusBanners({
                 <span className="font-semibold text-ink inline-flex items-center gap-1.5">
                   <span
                     className={`inline-block h-2 w-2 rounded-full ${
-                      isDriverRequester ? 'bg-sky-500 ring-2 ring-sky-500/20' : 'bg-amber-500 ring-2 ring-amber-500/20'
+                      isDriverRequester ? 'bg-info ring-2 ring-info/20' : 'bg-warn ring-2 ring-warn/20'
                     }`}
                   />
                   <span>

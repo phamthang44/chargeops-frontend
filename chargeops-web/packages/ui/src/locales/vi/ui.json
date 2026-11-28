@@ -8,6 +8,11 @@
       "info": "Thông tin"
     }
   },
+  "codeText": {
+    "copied": "Đã chép mã",
+    "copyAria": "Chép mã {{code}}",
+    "copyFailed": "Không chép được mã"
+  },
   "avatarMenu": {
     "settings": "Cài đặt",
     "logout": "Đăng xuất",

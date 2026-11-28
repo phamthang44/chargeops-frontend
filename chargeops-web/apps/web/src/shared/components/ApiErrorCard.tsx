@@ -16,7 +16,7 @@ export interface ApiErrorCardProps {
   isRetrying?: boolean;
   /** Headline override — defaults to the generic "could not load" copy. */
   title?: string;
-  /** Tiny uppercase pill preceding the headline. */
+  /** Small pill preceding the headline. */
   eyebrow?: string;
   /** Tighter padding for drawers/modals/tables. */
   compact?: boolean;
@@ -116,7 +116,7 @@ export function ApiErrorCard({
               <IconAlertCircle size={16} />
             </span>
             <div className="min-w-0">
-              <span className="inline-flex items-center rounded-full border border-bad/25 bg-bad-soft px-2.5 py-[3px] text-[9.5px] font-bold uppercase tracking-[0.18em] text-bad-deep">
+              <span className="inline-flex items-center rounded-full border border-bad/25 bg-bad-soft px-2.5 py-[3px] text-[12px] font-medium text-bad-deep">
                 {eyebrow ?? t('errorCard.eyebrow', { defaultValue: 'Lỗi tải dữ liệu' })}
               </span>
               <div className="mt-1 text-[14.5px] font-bold leading-snug text-ink">

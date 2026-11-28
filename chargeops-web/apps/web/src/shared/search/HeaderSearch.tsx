@@ -378,7 +378,7 @@ export function HeaderSearch({ load, placeholder, accent = 'brand' }: { load: Gl
                   <div key={g.type} className={gi > 0 ? 'mt-1 border-t border-line pt-1' : ''}>
                     <div className="px-2.5 pb-1 pt-1.5">
                       <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-[2px] text-[9.5px] font-bold uppercase tracking-[0.18em] ${acc.label}`}
+                        className={`inline-flex items-center rounded-full border px-2.5 py-[2px] text-[12px] font-medium ${acc.label}`}
                       >
                         {g.label}
                       </span>

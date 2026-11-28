@@ -334,5 +334,71 @@ export const IconSparkles = make(
   <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
 );
 
+/*
+ * Station amenity icons (CHUNG-1 / C9). Same 24x24 grid and stroke style as the set above.
+ * wifi, coffee, shopping-bag, droplet come from Feather; utensils, parking, sofa from Lucide (ISC),
+ * which is a Feather fork with the same drawing rules. Restroom: use IconUsers.
+ */
+export const IconWifi = make(
+  <>
+    <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+    <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+    <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+    <line x1="12" y1="20" x2="12.01" y2="20" />
+  </>,
+);
 
+export const IconCoffee = make(
+  <>
+    <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z" />
+    <line x1="6" y1="1" x2="6" y2="4" />
+    <line x1="10" y1="1" x2="10" y2="4" />
+    <line x1="14" y1="1" x2="14" y2="4" />
+  </>,
+);
 
+export const IconShoppingBag = make(
+  <>
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <path d="M16 10a4 4 0 0 1-8 0" />
+  </>,
+);
+
+export const IconDroplet = make(<path d="M12 2.69 17.66 8.35a8 8 0 1 1-11.31 0Z" />);
+
+/** Same drawing as `IconCard`; the amenity mapping reads better with this name. */
+export const IconCreditCard = IconCard;
+
+export const IconUtensils = make(
+  <>
+    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+    <path d="M7 2v20" />
+    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+  </>,
+);
+
+export const IconParking = make(
+  <>
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M9 17V7h4a3 3 0 0 1 0 6H9" />
+  </>,
+);
+
+export const IconSofa = make(
+  <>
+    <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" />
+    <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0Z" />
+    <path d="M4 18v2" />
+    <path d="M20 18v2" />
+  </>,
+);
+
+/** External-link marker (replaces the "↗" character). */
+export const IconArrowUpRight = make(
+  <>
+    <line x1="7" y1="17" x2="17" y2="7" />
+    <polyline points="7 7 17 7 17 17" />
+  </>,
+);

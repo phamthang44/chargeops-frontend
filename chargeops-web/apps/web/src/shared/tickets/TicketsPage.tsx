@@ -15,6 +15,7 @@ import {
   Card,
   FilterTabs,
   IconInfo,
+  IconInfoCircle,
   IconRefreshCw,
   MetricCard,
   MetricStrip,
@@ -350,7 +351,7 @@ export function TicketsPage({
 
           {workstream === 'platform' && (
             <div className="flex items-start gap-2 rounded-xl border border-brand-line/60 bg-brand-soft/30 p-2.5 text-[11.5px] text-brand-deep">
-              <span className="font-bold">ℹ️</span>
+              <IconInfoCircle size={14} className="mt-px shrink-0" />
               <span>{t('workstream.platformHelp', 'Admin trực tiếp tiếp nhận và xử lý các sự cố liên quan đến tài khoản tài xế, app lỗi, nạp rút tiền cọc và thanh toán toàn nền tảng.')}</span>
             </div>
           )}

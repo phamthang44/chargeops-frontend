@@ -80,7 +80,7 @@ export function OwnerDisputeAdmissionCard({
           </div>
         </div>
 
-        <span className="rounded-md border border-owner-border bg-owner-soft px-1.5 py-0.5 text-[9.5px] font-bold text-owner uppercase tracking-wider">
+        <span className="rounded-md border border-owner-border bg-owner-soft px-1.5 py-0.5 text-[11.5px] font-medium text-owner">
           Owner Action
         </span>
       </div>

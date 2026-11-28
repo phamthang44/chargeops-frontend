@@ -1,7 +1,7 @@
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **chargeops-frontend** (4324 symbols, 11540 relationships, 300 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+This project is indexed by GitNexus as **chargeops-frontend** (4329 symbols, 11540 relationships, 300 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
 
 > If any GitNexus tool warns the index is stale, run `npx gitnexus analyze` in terminal first.
 
@@ -110,10 +110,18 @@ Toàn bộ tài liệu kiến trúc, đặc tả nghiệp vụ, API contract và
 2. **Bắt buộc Commit & Push Thẳng Lên GitHub**: Mỗi lần chỉnh sửa, thêm mới hoặc cập nhật tài liệu trong `docs/ChargeOps/`, agent **BẮT BUỘC** phải commit và push thẳng lên repository `chargeops-vault` trên GitHub (`origin main`):
    ```bash
    cd ../chargeops-backend/chargeops/docs/ChargeOps
-   git add .
+   git add <các file note vừa sửa>   # không add .obsidian/* (trạng thái UI của người dùng)
    git commit -m "docs(<scope>): <mô tả thay đổi rõ ràng>"
    git push origin main
    ```
+3. **Mọi task đều kết thúc bằng một note trong Vault**: Khi thay đổi hành vi, chính sách, contract, dữ liệu, deploy hay cấu hình bên ngoài (Dify, Vercel, Cloudflare...), agent tự ghi checkpoint mà **không cần người dùng nhắc**. Checkpoint gồm:
+   - frontmatter (title, tags, status, created, type);
+   - wikilink về `[[00 - ChargeOps Knowledge Hub]]`;
+   - bản `.vi.md` và bản `-en-version.md`;
+   - callout có ngày ở đầu Hub;
+   - phần ghi rõ những gì **chưa** xác minh.
+
+   Không sửa ngầm note `authoritative`/`superseded`: thêm callout trỏ sang note mới. Task chưa push Vault thì **chưa xong**.
 
 ---
 

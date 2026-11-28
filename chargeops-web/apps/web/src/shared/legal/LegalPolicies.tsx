@@ -146,13 +146,13 @@ export function LegalPolicies({
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[330px_1fr]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[330px_minmax(0,1fr)]">
         {/* Left Sidebar: Topic Filter + Document Selector */}
         <div className="flex flex-col gap-3">
           {/* Quick Search with explicit search button & Enter trigger */}
           <form onSubmit={handleTriggerSearch} className="flex flex-col gap-1.5">
             <div className="flex items-center gap-1.5">
-              <div className="relative flex-1">
+              <div className="relative min-w-0 flex-1">
                 <SearchInput
                   value={searchInput}
                   onChange={setSearchInput}
@@ -199,7 +199,7 @@ export function LegalPolicies({
           </form>
 
           {/* Group Filter Chips */}
-          <div className="flex items-center gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-xl border border-line bg-surface p-1">
             <button
               onClick={() => setSelectedGroup('all')}
               className={`rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition ${
@@ -276,21 +276,23 @@ export function LegalPolicies({
                         : 'border border-line bg-surface hover:border-line hover:bg-surface-2'
                     }`}
                   >
-                    <div className="flex-1 pr-2">
-                      <div className="mb-1 flex items-center gap-1.5">
+                    <div className="min-w-0 flex-1 pr-2">
+                      <div className="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-1">
                         <span
-                          className={`rounded px-1.5 py-0.2 tabular-nums text-[11px] font-bold ${
+                          className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-bold ${
                             isSelected ? 'bg-owner/20 text-owner-deep' : 'bg-chip text-muted'
                           }`}
                         >
                           {getDocTypeLabel(d.docType)}
                         </span>
                         {isOwnerDoc && (
-                          <span className="rounded bg-emerald-100 px-1 py-0.2 text-[9px] font-bold text-emerald-800">
+                          <span className="whitespace-nowrap rounded bg-emerald-100 px-1 py-0.5 text-[9px] font-bold text-emerald-800">
                             {t('legal.audience.ownerBadge', { defaultValue: 'Chủ trạm' })}
                           </span>
                         )}
-                        <span className="tabular-nums text-[11px] text-ghost">v{d.version}</span>
+                        <span className="max-w-full truncate tabular-nums text-[11px] text-ghost" title={`v${d.version}`}>
+                          v{d.version}
+                        </span>
                       </div>
 
                       <div
@@ -377,7 +379,7 @@ export function LegalPolicies({
                   placeholder={t('legal.viewer.inDocSearchPlaceholder', {
                     defaultValue: 'Tra cứu từ khóa trong nội dung văn bản này (In-document search)...',
                   })}
-                  className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted"
+                  className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted"
                 />
                 {inDocSearch && (
                   <button

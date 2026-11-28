@@ -420,11 +420,11 @@ export function PolicyMarkdownViewer({
   };
 
   return (
-    <div className={`flex flex-col gap-4 ${className}`}>
+    <div className={`@container flex min-w-0 flex-col gap-4 ${className}`}>
       {/* Top Utility Ribbon */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 shadow-xs">
         {/* Left: Reading Stats */}
-        <div className="flex items-center gap-4 text-[12px] text-muted">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-muted">
           <div className="flex items-center gap-1.5">
             <IconClock size={14} className="text-brand" />
             <span>
@@ -477,7 +477,7 @@ export function PolicyMarkdownViewer({
         </div>
 
         {/* Right: Actions (Font size, Copy, Download) */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {/* Font size toggles */}
           <div className="mr-1 flex items-center rounded-lg border border-line bg-canvas p-0.5">
             <button
@@ -551,15 +551,15 @@ export function PolicyMarkdownViewer({
       </div>
 
       {/* Main Container: Split with Table of Contents if enabled */}
-      <div className={`grid items-start gap-5 ${showToc && headings.length > 1 ? 'lg:grid-cols-[1fr_260px]' : 'grid-cols-1'}`}>
+      <div className={`grid grid-cols-1 items-start gap-5 ${showToc && headings.length > 1 ? '@min-[640px]:grid-cols-[minmax(0,1fr)_260px]' : ''}`}>
         {/* Document Content View */}
-        <div className={`rounded-card border border-line bg-surface p-6 sm:p-8 shadow-xs transition-[font-size] duration-150 ${typo.body} ${typo.leading}`}>
+        <div className={`min-w-0 rounded-card border border-line bg-surface p-6 shadow-xs wrap-anywhere transition-[font-size] duration-150 sm:p-8 ${typo.body} ${typo.leading}`}>
           {renderDocumentBlocks()}
         </div>
 
         {/* Sticky Table of Contents (Mục lục điều khoản) */}
         {showToc && headings.length > 1 && (
-          <div className="sticky top-6 flex flex-col gap-3">
+          <div className="min-w-0 @min-[640px]:sticky @min-[640px]:top-6">
             <div className="rounded-xl border border-line bg-surface p-4 shadow-xs">
               <div className="mb-2.5 flex items-center justify-between border-b border-line pb-2 text-[12px]">
                 <div className="flex items-center gap-1.5 font-medium text-muted">

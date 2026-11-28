@@ -96,7 +96,7 @@ export function PricingConfirmModal({
 
   return (
     <Modal open={open} onClose={onClose} maxWidth={540}>
-      <div>
+      <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto">
         {/* Header */}
         <div className="mb-3.5 flex items-start gap-3 border-b border-hairline pb-3.5">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-owner-soft">
@@ -115,14 +115,16 @@ export function PricingConfirmModal({
         </div>
 
         {/* Effective Time Banner */}
-        <div className="mb-3 flex items-center justify-between rounded-[9px] border border-owner-border/70 bg-owner-soft/70 px-3.5 py-2 text-[12.5px] font-medium text-owner-deep">
-          <div className="flex items-center gap-2">
-            <IconClock size={16} className="text-owner-deep shrink-0" />
-            <span>{t('pricing.confirmModal.effectiveTimeLabel', { defaultValue: 'Thời điểm áp dụng:' })}</span>
+        <div className="mb-3 flex items-start gap-2 rounded-[9px] border border-owner-border/70 bg-owner-soft/70 px-3.5 py-2.5 text-[12.5px] font-medium text-owner-deep">
+          <IconClock size={16} className="mt-0.5 shrink-0" />
+          <div className="min-w-0">
+            <p className="font-semibold">
+              {t('pricing.confirmModal.effectiveTimeLabel', { defaultValue: 'Thời điểm áp dụng:' })}
+            </p>
+            <p className="mt-1 leading-relaxed text-ink">
+              {t('pricing.confirmModal.effectiveTimeValue', { defaultValue: 'Cấu hình đầu tiên có hiệu lực ngay. Các lần sửa sau bắt đầu lúc 00:00 thứ Hai kế tiếp (giờ Việt Nam); cấu hình hiện tại giữ hiệu lực đến đúng mốc đó.' })}
+            </p>
           </div>
-          <span className="font-bold text-ink">
-            {t('pricing.confirmModal.effectiveTimeValue', { defaultValue: 'Cấu hình đầu tiên có hiệu lực ngay. Các lần sửa sau bắt đầu lúc 00:00 thứ Hai kế tiếp (giờ Việt Nam); cấu hình hiện tại giữ hiệu lực đến đúng mốc đó.' })}
-          </span>
         </div>
 
         {/* Change Comparison Summary */}
@@ -262,7 +264,7 @@ export function PricingConfirmModal({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-2.5">
+        <div className="flex flex-wrap items-center justify-end gap-2.5">
           <Button variant="secondary" size="md" onClick={onClose} disabled={isSaving}>
             {t('pricing.confirmModal.cancelBtn', { defaultValue: 'Tiếp tục chỉnh sửa' })}
           </Button>

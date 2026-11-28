@@ -949,7 +949,7 @@ export function PolicyKB() {
                 type="text"
                 value={inDocSearch}
                 onChange={(e) => setInDocSearch(e.target.value)}
-                placeholder="Tra cứu từ khóa trong nội dung văn bản này (In-document search)..."
+                placeholder="Tìm từ khóa trong tài liệu này..."
                 className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted"
               />
               {inDocSearch && (

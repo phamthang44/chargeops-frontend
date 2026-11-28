@@ -122,8 +122,7 @@ export function StationHeaderInfo({
         style={[
           styles.addressCard,
           {
-            backgroundColor: isDark ? 'rgba(30, 41, 59, 0.7)' : '#FFFFFF',
-            borderColor: isDark ? 'rgba(51, 65, 85, 0.8)' : '#E2E8F0',
+            backgroundColor: themeColors.surfaceAlt,
           },
         ]}
         accessibilityRole="button"
@@ -149,8 +148,7 @@ export function StationHeaderInfo({
           style={({ pressed }) => [
             styles.callHotlineCard,
             {
-              backgroundColor: isDark ? 'rgba(30, 41, 59, 0.7)' : '#FFFFFF',
-              borderColor: isDark ? 'rgba(5, 150, 105, 0.4)' : '#A7F3D0',
+              backgroundColor: themeColors.surfaceAlt,
             },
             pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] },
           ]}
@@ -179,8 +177,7 @@ export function StationHeaderInfo({
           style={[
             styles.descCard,
             {
-              backgroundColor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#F8FAFC',
-              borderColor: isDark ? 'rgba(51, 65, 85, 0.8)' : '#E2E8F0',
+              backgroundColor: themeColors.surfaceAlt,
             },
           ]}
         >
@@ -215,7 +212,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 3,
     borderRadius: 6,
-    borderWidth: 1,
   },
   stationCodeText: {
     fontSize: fontSizes.caption,
@@ -229,7 +225,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm + 2,
     paddingVertical: 4,
     borderRadius: radius.full,
-    borderWidth: 1,
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
@@ -258,7 +253,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     paddingHorizontal: spacing.sm + 4,
     paddingVertical: 4.5,
-    borderWidth: 1,
   },
   metaChipTextBold: {
     fontSize: fontSizes.caption,
@@ -278,7 +272,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: spacing.sm + 3,
     borderRadius: radius.md,
-    borderWidth: 1.5,
   },
   addressIconWrap: {
     width: 32,
@@ -313,7 +306,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm + 2,
     borderRadius: radius.md,
-    borderWidth: 1.5,
   },
   callIconWrap: {
     width: 36,
@@ -351,7 +343,6 @@ const styles = StyleSheet.create({
   },
   descCard: {
     borderRadius: radius.md,
-    borderWidth: 1.5,
     padding: spacing.md,
     gap: spacing.xs + 2,
   },

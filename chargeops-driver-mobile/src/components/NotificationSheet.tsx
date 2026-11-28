@@ -127,7 +127,7 @@ function NotificationItem({ notification, themeColors, index, onPress, onDelete 
       style={[
         styles.item,
         {
-          backgroundColor: notification.read ? themeColors.surface : `${themeColors.primary}12`,
+          backgroundColor: notification.read ? themeColors.surfaceAlt : `${themeColors.primary}12`,
           borderColor: notification.read ? themeColors.border : `${themeColors.primary}40`,
         },
         {
@@ -488,7 +488,6 @@ const styles = StyleSheet.create({
   },
   segmentBtnActive: {
     elevation: 1,
-    borderWidth: StyleSheet.hairlineWidth,
   },
   segmentText: {
     fontSize: fontSizes.caption,
@@ -520,7 +519,6 @@ const styles = StyleSheet.create({
   /* Card Item */
   item: {
     borderRadius: radius.lg,
-    borderWidth: 1,
     overflow: 'hidden',
     /* Depth for light mode — invisible on dark surfaces, where the hairline border does the job. */
     shadowColor: '#000',

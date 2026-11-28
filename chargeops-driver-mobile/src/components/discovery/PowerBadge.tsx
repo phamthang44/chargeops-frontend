@@ -50,13 +50,6 @@ export function PowerBadge({
             : isSuper
               ? themeColors.primarySoft
               : themeColors.surfaceAlt,
-          borderColor: isDark
-            ? isSuper
-              ? '#10B981'
-              : themeColors.border
-            : isSuper
-              ? '#A7F3D0'
-              : themeColors.border,
         },
       ]}
     >
@@ -96,7 +89,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     paddingHorizontal: spacing.sm,
     height: 22,
-    borderWidth: 1,
   },
   badgeSm: {
     paddingHorizontal: spacing.xs + 2,

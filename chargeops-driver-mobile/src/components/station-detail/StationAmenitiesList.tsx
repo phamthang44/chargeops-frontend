@@ -83,7 +83,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs + 2,
-    borderWidth: 1.5,
   },
   amenityIcon: {
     width: 20,

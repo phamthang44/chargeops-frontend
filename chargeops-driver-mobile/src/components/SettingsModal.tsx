@@ -369,11 +369,11 @@ export function SettingsModal({
                           style={({ pressed }) => [
                             styles.appearanceOption,
                             {
-                              borderColor: active ? themeColors.primary : themeColors.border,
+                              borderColor: active ? themeColors.primary : 'transparent',
                               backgroundColor: active
                                 ? (isDark ? 'rgba(16, 201, 138, 0.08)' : 'rgba(16, 185, 129, 0.07)')
                                 : themeColors.surfaceAlt,
-                              borderWidth: active ? 2 : 1,
+                              borderWidth: 2,
                               opacity: pressed ? 0.8 : 1,
                               transform: [{ scale: pressed ? 0.97 : 1 }],
                             },
@@ -427,11 +427,11 @@ export function SettingsModal({
                       style={({ pressed }) => [
                         styles.paletteCard,
                         {
-                          borderColor: palette === 'balanced' ? themeColors.primary : themeColors.border,
+                          borderColor: palette === 'balanced' ? themeColors.primary : 'transparent',
                           backgroundColor: palette === 'balanced'
                             ? (isDark ? 'rgba(16, 201, 138, 0.08)' : 'rgba(16, 185, 129, 0.07)')
                             : themeColors.surfaceAlt,
-                          borderWidth: palette === 'balanced' ? 2 : 1,
+                          borderWidth: 2,
                           opacity: pressed ? 0.8 : 1,
                           transform: [{ scale: pressed ? 0.97 : 1 }],
                         },
@@ -468,11 +468,11 @@ export function SettingsModal({
                       style={({ pressed }) => [
                         styles.paletteCard,
                         {
-                          borderColor: palette === 'classic' ? themeColors.primary : themeColors.border,
+                          borderColor: palette === 'classic' ? themeColors.primary : 'transparent',
                           backgroundColor: palette === 'classic'
                             ? (isDark ? 'rgba(16, 201, 138, 0.08)' : 'rgba(16, 185, 129, 0.07)')
                             : themeColors.surfaceAlt,
-                          borderWidth: palette === 'classic' ? 2 : 1,
+                          borderWidth: 2,
                           opacity: pressed ? 0.8 : 1,
                           transform: [{ scale: pressed ? 0.97 : 1 }],
                         },
@@ -751,7 +751,6 @@ const styles = StyleSheet.create({
   sheet: {
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    borderTopWidth: 1,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.xs,
     gap: spacing.md,
@@ -810,7 +809,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
   },
 
   sectionWrap: {
@@ -827,12 +825,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
   },
   hairline: {
     flex: 1,
-    height: StyleSheet.hairlineWidth,
-    opacity: 0.9,
   },
   sectionLabel: {
     fontSize: 11,
@@ -925,7 +920,6 @@ const styles = StyleSheet.create({
   },
   actionCard: {
     borderRadius: radius.lg,
-    borderWidth: 1,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.04,
@@ -963,7 +957,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
   },
   unreadPill: {
     minWidth: 26,

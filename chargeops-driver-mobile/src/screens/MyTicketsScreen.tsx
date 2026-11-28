@@ -218,7 +218,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: 1,
   },
   headerTitleBlock: {
     flex: 1,
@@ -235,7 +234,6 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   tabsWrapper: {
-    borderBottomWidth: StyleSheet.hairlineWidth,
     ...(Platform.OS === 'web'
       ? ({
           cursor: 'grab',
@@ -253,7 +251,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: radius.full,
-    borderWidth: 1,
     borderColor: 'transparent',
   },
   activeTabItem: {

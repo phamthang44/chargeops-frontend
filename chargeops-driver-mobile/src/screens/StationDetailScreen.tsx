@@ -35,7 +35,7 @@ import { usePreferences } from '@/context/PreferencesContext';
 import { useStationHardwareSocket } from '@/hooks/useStationHardwareSocket';
 import type { RootStackParamList } from '@/navigation/types';
 import { getReviewsByStation, getStationDetail } from '@/services/stationService';
-import { fontSizes, fontWeights, radius, spacing } from '@/theme';
+import { fontSizes, fontWeights, radius, spacing, elevation } from '@/theme';
 import type { ChargePoint, Connector, Review, Station } from '@/types';
 import { getStationDetailLayout } from '@/utils/stationPaneLayout';
 
@@ -384,7 +384,11 @@ export function StationDetailScreen() {
           testID="station-information-scroll"
           style={panes.split ? { width: panes.informationWidth, height: '100%', flexGrow: 0, flexShrink: 0 } : { flex: 1 }}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ flexGrow: 1 }}
+          contentContainerStyle={
+            panes.split
+              ? [styles.splitInfoContent, { paddingTop: insets.top + spacing.lg, paddingBottom: insets.bottom + spacing.xl }]
+              : { flexGrow: 1 }
+          }
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -394,7 +398,9 @@ export function StationDetailScreen() {
             />
           }
         >
-          {/* Hero Gallery with Floating Back, Title Pill & Favorite Buttons */}
+          {/* Hero Gallery with Floating Back, Title Pill & Favorite Buttons.
+              Tablet: an inset rounded photo instead of a full-bleed phone header. */}
+          <View style={panes.split ? styles.splitHero : undefined}>
           <StationHeroGallery
             title={t('stationDetail.title')}
             imageUrl={station.imageUrl}
@@ -404,18 +410,19 @@ export function StationDetailScreen() {
             isFav={fav}
             onToggleFav={() => toggleFavorite(params.stationId)}
             onBack={() => navigation.goBack()}
-            insetsTop={insets.top}
+            insetsTop={panes.split ? 0 : insets.top}
             height={panes.galleryHeight}
           />
+          </View>
 
           {/* Content Sheet Overlapping Hero with seamless background extending to bottom */}
           <View
             style={[
               styles.sheet,
-              {
-                backgroundColor: themeColors.surface,
-                paddingBottom: panes.split ? spacing.xl + insets.bottom : 140 + insets.bottom,
-              },
+              { backgroundColor: themeColors.surface },
+              panes.split
+                ? styles.splitSheet
+                : { paddingBottom: 140 + insets.bottom },
             ]}
           >
             {/* Station Name, Code, Address & Directions */}
@@ -465,16 +472,17 @@ export function StationDetailScreen() {
         <View
           testID="station-booking-pane"
           style={[
-            panes.split ? styles.bookingColumn : styles.bookingOverlay,
+            panes.split
+              ? [styles.bookingColumn, { marginTop: insets.top + spacing.lg, marginBottom: insets.bottom + spacing.lg }]
+              : styles.bookingOverlay,
             { backgroundColor: themeColors.surface },
-            panes.split && { borderLeftColor: themeColors.border },
           ]}
         >
         {panes.split && (
           <ScrollView
             testID="station-connectors-scroll"
             style={{ flex: 1 }}
-            contentContainerStyle={[styles.connectorContent, { paddingTop: insets.top + spacing.lg }]}
+            contentContainerStyle={styles.connectorContent}
             showsVerticalScrollIndicator
           >
             <ChargePointGroupList groups={groups} selectedConnectorId={selectedConnectorId} onSelectConnector={setSelectedConnectorId} />
@@ -508,7 +516,25 @@ export function StationDetailScreen() {
 const styles = StyleSheet.create({
   contentLayout: { flex: 1, minHeight: 0 },
   contentColumns: { flexDirection: 'row' },
-  bookingColumn: { flex: 1, minWidth: 0, borderLeftWidth: 1 },
+  // Tablet: the booking task is a floating panel beside the info column, separated by
+  // the page tone and elevation rather than a full-height hairline.
+  bookingColumn: {
+    flex: 1,
+    minWidth: 0,
+    marginRight: spacing.lg,
+    borderRadius: radius.xl,
+    overflow: 'hidden',
+    ...elevation.raised,
+  },
+  splitInfoContent: { paddingHorizontal: spacing.lg, gap: spacing.lg },
+  splitHero: { borderRadius: radius.xl, overflow: 'hidden' },
+  splitSheet: {
+    marginTop: 0,
+    borderRadius: radius.xl,
+    paddingBottom: spacing.xl,
+    flexGrow: 0,
+    ...elevation.card,
+  },
   bookingOverlay: { position: 'absolute', bottom: 0, left: 0, right: 0 },
   connectorContent: { padding: spacing.lg, paddingBottom: spacing.xl },
   container: {

@@ -40,13 +40,11 @@ export function ConnectorPortCard({
       style={({ pressed }) => [
         styles.portCard,
         {
-          backgroundColor: isSelected
-            ? (isDark ? 'rgba(5, 150, 105, 0.18)' : '#F0FDF4')
-            : (isDark ? 'rgba(30, 41, 59, 0.7)' : '#FFFFFF'),
-          borderColor: isSelected
-            ? '#059669'
-            : (isDark ? 'rgba(51, 65, 85, 0.8)' : '#E2E8F0'),
-          borderWidth: isSelected ? 2 : 1.5,
+          // Constant 2px ring width so selection never shifts layout; only the
+          // selected tile shows it. Unselected tiles read as filled wells.
+          backgroundColor: isSelected ? themeColors.primarySoft : themeColors.surfaceAlt,
+          borderColor: isSelected ? themeColors.primary : 'transparent',
+          borderWidth: 2,
         },
         !isAvail && styles.portCardDisabled,
         pressed && isAvail && { opacity: 0.9, transform: [{ scale: 0.985 }] },
@@ -227,7 +225,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingTop: 6,
-    borderTopWidth: 1,
   },
   portRateText: {
     fontSize: 12,

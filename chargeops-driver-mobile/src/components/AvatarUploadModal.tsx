@@ -919,7 +919,6 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: spacing.sm,
     borderRadius: radius.md,
-    borderWidth: 1,
     marginBottom: spacing.md,
   },
   errorText: {

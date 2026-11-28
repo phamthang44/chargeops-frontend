@@ -22,7 +22,7 @@ export function BookingsChargingBanner({ booking }: BookingsChargingBannerProps)
     booking.connectorCode || booking.connectorName || t('bookings.chargingHero.connectorFallback');
 
   return (
-    <View style={[styles.chargeBanner, { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border }]}>
+    <View style={[styles.chargeBanner, { backgroundColor: themeColors.surfaceAlt }]}>
       <View style={styles.chargeRow}>
         <View style={styles.liveTag}>
           <LiveDot color={themeColors.info} />
@@ -43,7 +43,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs + 2,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   chargeRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   liveTag: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },

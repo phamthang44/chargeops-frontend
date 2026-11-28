@@ -50,7 +50,7 @@ import {
 } from '@/services/ticketService';
 import { isMockMode } from '@/services/stationService';
 import { formatDateTime } from '@/utils/format';
-import { fontSizes, fontWeights, radius, spacing } from '@/theme';
+import { fontSizes, fontWeights, radius, spacing, elevation } from '@/theme';
 import type { Ticket, TicketEscalation, TicketMessage, TicketStatus } from '@/types';
 
 type Route = RouteProp<RootStackParamList, 'TicketDetail'>;
@@ -835,7 +835,6 @@ const styles = StyleSheet.create({
     borderRadius: 42,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
     marginBottom: spacing.sm,
   },
   accessTitle: {
@@ -857,7 +856,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: 1,
   },
   headerTitleBlock: {
     flex: 1,
@@ -891,9 +889,9 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   metaCard: {
+    ...elevation.card,
     padding: 14,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: 8,
   },
   metaSubject: {
@@ -911,9 +909,9 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.medium,
   },
   resolutionCard: {
+    ...elevation.card,
     padding: 14,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: 8,
   },
   resolutionHeader: {
@@ -935,7 +933,6 @@ const styles = StyleSheet.create({
     gap: 6,
     marginTop: 6,
     paddingTop: 6,
-    borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: '#A7F3D0',
   },
   refundTagText: {
@@ -963,7 +960,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingTop: spacing.sm + 2,
     gap: spacing.sm,
-    borderTopWidth: StyleSheet.hairlineWidth,
   },
   textInput: {
     flex: 1,
@@ -990,7 +986,6 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 16,
     paddingTop: 16,
-    borderTopWidth: StyleSheet.hairlineWidth,
   },
   closedText: {
     fontSize: 13.5,
@@ -998,12 +993,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   resolvedInputBar: {
-    borderTopWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: 16,
     paddingTop: 14,
   },
   resolvedInputNotice: {
-    borderTopWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: 16,
     paddingVertical: 14,
   },
@@ -1013,7 +1006,6 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: 12,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   closedBannerTitle: {
     fontSize: 14,

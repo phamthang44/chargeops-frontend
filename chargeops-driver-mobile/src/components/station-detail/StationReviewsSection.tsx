@@ -146,7 +146,6 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   reviewCard: {
-    borderWidth: 1.5,
     borderRadius: radius.lg,
     padding: spacing.md + 2,
     gap: spacing.sm,

@@ -2,15 +2,11 @@ import React, { type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { usePreferences } from '@/context/PreferencesContext';
-import { radius, spacing } from '@/theme';
-
-const SHELL_PADDING = 6;
-/** Concentric math: inner radius = outer radius − shell padding. */
-const CORE_RADIUS = radius.xl - SHELL_PADDING;
+import { elevation, radius } from '@/theme';
 
 export interface BezelCardProps {
   children: ReactNode;
-  /** Accent hue driving the outer shell tint + hairline (Double-Bezel ring). */
+  /** Accent hue: a faint tint on the surface (no ring). */
   tone: string;
   /** Inner core background. Defaults to the theme surface. */
   coreColor?: string;
@@ -19,13 +15,13 @@ export interface BezelCardProps {
 }
 
 /**
- * Double-Bezel (Doppelrand) container: a machined outer tray holding a
- * distinct inner core — never a card sitting flat on the background.
+ * Booking-detail section surface.
  *
- * - Outer shell: tinted `tone` background, hairline ring, squircle `radius.xl`,
- *   soft ambient shadow.
- * - Inner core: own surface, concentric radius, top-edge inset highlight
- *   (RN has no inset shadows, so the highlight is emulated with the top border).
+ * Previously a "double-bezel" (tinted outer tray + hairline ring + inner core). Two nested
+ * frames per section, times seven sections, made the tablet split view read as a wall of
+ * outlines. It is now ONE tonal surface with soft elevation; `tone` only tints the surface
+ * by a few percent so status still colours the section without drawing another line.
+ * Props are unchanged so every caller keeps working.
  */
 export function BezelCard({
   children,
@@ -34,49 +30,22 @@ export function BezelCard({
   style,
   contentStyle,
 }: BezelCardProps) {
-  const { themeColors, isDark } = usePreferences();
+  const { themeColors } = usePreferences();
 
   return (
-    <View
-      style={[
-        styles.shell,
-        {
-          backgroundColor: `${tone}08`,
-          borderColor: `${tone}28`,
-          shadowColor: isDark ? '#000000' : themeColors.textStrong,
-        },
-        style,
-      ]}
-    >
-      <View
-        style={[
-          styles.core,
-          {
-            backgroundColor: coreColor ?? themeColors.surface,
-            borderTopColor: isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(17, 24, 22, 0.05)',
-          },
-          contentStyle,
-        ]}
-      >
-        {children}
-      </View>
+    <View style={[styles.surface, { backgroundColor: coreColor ?? themeColors.surface }, style]}>
+      <View style={[styles.core, { backgroundColor: `${tone}05` }, contentStyle]}>{children}</View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  shell: {
+  surface: {
     borderRadius: radius.xl,
-    borderWidth: 1,
-    padding: SHELL_PADDING,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.06,
-    shadowRadius: 14,
-    elevation: 3,
+    ...elevation.card,
   },
   core: {
-    borderRadius: CORE_RADIUS,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    borderRadius: radius.xl,
     overflow: 'hidden',
   },
 });

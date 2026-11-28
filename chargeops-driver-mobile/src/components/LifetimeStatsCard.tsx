@@ -5,7 +5,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { usePreferences } from '@/context/PreferencesContext';
 import type { BookingStats } from '@/services/bookingService';
-import { fontSizes, fontWeights, radius, spacing } from '@/theme';
+import { fontSizes, fontWeights, radius, spacing, elevation } from '@/theme';
 import { formatVnd } from '@/utils/format';
 
 interface LifetimeStatsCardProps {
@@ -28,8 +28,6 @@ export function LifetimeStatsCard({ stats, loading = false }: LifetimeStatsCardP
         styles.card,
         {
           backgroundColor: themeColors.surface,
-          borderColor: themeColors.border,
-          shadowColor: isDark ? '#000000' : themeColors.textStrong,
         },
       ]}
     >
@@ -55,8 +53,6 @@ export function LifetimeStatsCard({ stats, loading = false }: LifetimeStatsCardP
           <Ionicons name="wallet-outline" size={22} color={themeColors.primaryDark} />
         </View>
       </View>
-
-      <View style={[styles.divider, { backgroundColor: themeColors.border }]} />
 
       {/* Bottom row: Sessions count & Charging hours */}
       <View style={styles.metricsRow}>
@@ -97,13 +93,10 @@ export function LifetimeStatsCard({ stats, loading = false }: LifetimeStatsCardP
 const styles = StyleSheet.create({
   card: {
     borderRadius: radius.lg,
-    borderWidth: 1,
-    padding: spacing.md,
+    padding: spacing.lg,
+    gap: spacing.lg,
     marginBottom: spacing.md,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
+    ...elevation.card,
   },
   topRow: {
     flexDirection: 'row',

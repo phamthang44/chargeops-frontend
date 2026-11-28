@@ -316,7 +316,7 @@ export function SupportCenterModal({
                           styles.accordionCard,
                           {
                             backgroundColor: themeColors.surfaceAlt,
-                            borderColor: isExpanded ? item.accent : themeColors.border,
+                            borderColor: isExpanded ? item.accent  : 'transparent',
                           },
                         ]}
                       >
@@ -440,7 +440,7 @@ export function SupportCenterModal({
                           styles.faqCard,
                           {
                             backgroundColor: themeColors.surfaceAlt,
-                            borderColor: isExpanded ? themeColors.primary : themeColors.border,
+                            borderColor: isExpanded ? themeColors.primary  : 'transparent',
                           },
                         ]}
                       >
@@ -656,7 +656,6 @@ const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: 3,
     gap: 4,
   },
@@ -693,7 +692,6 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   welcomeIcon: {
     width: 42,
@@ -751,7 +749,6 @@ const styles = StyleSheet.create({
     paddingLeft: spacing.xs,
   },
   accordionBody: {
-    borderTopWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
   },
@@ -784,7 +781,6 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     padding: spacing.sm,
     borderRadius: radius.sm,
-    borderWidth: 1,
     marginTop: spacing.xs,
   },
   tipText: {
@@ -840,7 +836,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   faqBody: {
-    borderTopWidth: 1,
     padding: spacing.md,
     paddingTop: spacing.sm,
   },
@@ -853,7 +848,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: spacing.lg,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: spacing.sm,
     marginTop: spacing.xs,
   },
@@ -910,7 +904,6 @@ const styles = StyleSheet.create({
   emergencyCard: {
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: spacing.sm,
     marginTop: spacing.xs,
   },

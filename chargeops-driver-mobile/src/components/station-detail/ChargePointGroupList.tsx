@@ -54,20 +54,10 @@ export function ChargePointGroupList({
           return (
             <View
               key={cp.id}
-              style={[
-                styles.cpCard,
-                {
-                  backgroundColor: isDark ? 'rgba(30, 41, 59, 0.7)' : '#FFFFFF',
-                  borderColor: isCpMaintenance
-                    ? (isDark ? 'rgba(245, 158, 11, 0.4)' : '#FCD34D')
-                    : isDark
-                      ? 'rgba(51, 65, 85, 0.8)'
-                      : '#E2E8F0',
-                },
-              ]}
+              style={styles.cpCard}
             >
               {/* ChargePoint Header with Location / Zone Badge */}
-              <View style={[styles.cpHeader, { borderBottomColor: isDark ? 'rgba(51, 65, 85, 0.8)' : '#F1F5F9' }]}>
+              <View style={styles.cpHeader}>
                 <View style={styles.cpHeaderLeft}>
                   <View
                     style={[
@@ -218,19 +208,18 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   cpList: {
-    gap: spacing.md,
+    gap: spacing.lg,
   },
+  // A charge point is a labelled group, not a card: header + connector tiles, separated
+  // from the next group by spacing (the parent sheet/panel is already the surface).
   cpCard: {
-    borderRadius: radius.lg,
-    borderWidth: 1.5,
-    overflow: 'hidden',
+    gap: spacing.xs,
   },
   cpHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: spacing.md,
-    borderBottomWidth: 1,
+    paddingVertical: spacing.sm,
     gap: spacing.xs,
   },
   cpHeaderLeft: {
@@ -269,7 +258,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 2.5,
     borderRadius: radius.full,
-    borderWidth: 1,
   },
   cpZoneText: {
     fontSize: 11,
@@ -286,7 +274,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 3.5,
     borderRadius: radius.full,
-    borderWidth: 1,
     flexShrink: 0,
   },
   cpAvailText: {
@@ -298,6 +285,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     rowGap: spacing.sm,
-    padding: spacing.md,
+    paddingBottom: spacing.sm,
   },
 });

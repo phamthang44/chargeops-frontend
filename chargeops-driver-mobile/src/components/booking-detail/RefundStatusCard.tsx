@@ -187,7 +187,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderTopWidth: 1,
     paddingTop: spacing.sm,
     marginTop: spacing.xs,
   },

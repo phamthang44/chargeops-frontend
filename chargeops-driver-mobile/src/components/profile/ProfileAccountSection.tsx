@@ -31,7 +31,7 @@ export function ProfileAccountSection({
   const { themeColors, isDark } = usePreferences();
 
   return (
-    <Card style={[styles.sectionCard, { backgroundColor: themeColors.surface, borderColor: themeColors.border }]}>
+    <Card style={[styles.sectionCard, { backgroundColor: themeColors.surface }]}>
       <View style={styles.sectionHeader}>
         <Ionicons name="person-outline" size={20} color={themeColors.textBody} />
         <Text style={[styles.sectionTitle, { color: themeColors.textStrong }]}>
@@ -167,9 +167,12 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.heading,
     fontWeight: fontWeights.semibold,
   },
+  // Inset under the text column (past the 40px icon tile) so rows read as one list,
+  // not a stack of boxed cells.
   divider: {
-    height: 1,
-    marginHorizontal: spacing.lg,
+    height: StyleSheet.hairlineWidth,
+    marginLeft: spacing.lg + 40 + spacing.md,
+    marginRight: spacing.lg,
   },
   menuRow: {
     flexDirection: 'row',

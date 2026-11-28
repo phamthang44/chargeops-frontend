@@ -6,7 +6,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { Card } from '@/components/Card';
 import { TicketFieldError } from '@/components/ticket/TicketFieldError';
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontWeights, radius, spacing } from '@/theme';
+import { fontWeights, radius, spacing, elevation } from '@/theme';
 import type { Booking, TicketCategory } from '@/types';
 import { formatDateTime } from '@/utils/format';
 
@@ -150,9 +150,9 @@ export function TicketSessionSelector({
 
 const styles = StyleSheet.create({
   card: {
+    ...elevation.card,
     padding: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 1,
     gap: spacing.sm,
   },
   sectionTitle: {
@@ -187,7 +187,6 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   warningTitle: {
     fontSize: 13.5,

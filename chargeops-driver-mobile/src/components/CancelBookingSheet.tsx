@@ -270,7 +270,6 @@ const styles = StyleSheet.create({
     letterSpacing: 0,
   },
   summaryCard: {
-    borderWidth: 1,
     borderRadius: radius.md,
     padding: spacing.lg,
     gap: spacing.md,

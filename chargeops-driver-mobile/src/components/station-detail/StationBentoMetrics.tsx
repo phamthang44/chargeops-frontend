@@ -37,8 +37,7 @@ export function StationBentoMetrics({
       style={[
         styles.bentoCard,
         {
-          backgroundColor: isDark ? 'rgba(30, 41, 59, 0.7)' : '#FFFFFF',
-          borderColor: isDark ? 'rgba(51, 65, 85, 0.8)' : '#E2E8F0',
+          backgroundColor: themeColors.surfaceAlt,
         },
       ]}
     >
@@ -75,7 +74,7 @@ export function StationBentoMetrics({
           </Text>
         </View>
 
-        <View style={[styles.bentoDivider, { backgroundColor: themeColors.border }]} />
+        <View style={styles.bentoDivider} />
 
         {/* Metric 2: Max Power */}
         <View style={styles.bentoMetricCol}>
@@ -107,7 +106,7 @@ export function StationBentoMetrics({
           </Text>
         </View>
 
-        <View style={[styles.bentoDivider, { backgroundColor: themeColors.border }]} />
+        <View style={styles.bentoDivider} />
 
         {/* Metric 3: Minimum Price */}
         <View style={styles.bentoMetricCol}>
@@ -175,15 +174,9 @@ export function StationBentoMetrics({
 const styles = StyleSheet.create({
   bentoCard: {
     borderRadius: radius.lg,
-    borderWidth: 1.5,
     padding: spacing.md,
     gap: spacing.sm + 2,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    elevation: 2,
   },
   bentoMetrics: {
     flexDirection: 'row',
@@ -250,7 +243,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingTop: spacing.sm,
-    borderTopWidth: StyleSheet.hairlineWidth,
     flexWrap: 'wrap',
     gap: spacing.xs,
   },
@@ -271,7 +263,6 @@ const styles = StyleSheet.create({
   },
   bentoChip: {
     borderRadius: radius.full,
-    borderWidth: 1,
     paddingHorizontal: spacing.sm,
     paddingVertical: 2.5,
   },

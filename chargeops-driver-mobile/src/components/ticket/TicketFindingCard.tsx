@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontSizes, fontWeights, radius, spacing } from '@/theme';
+import { fontSizes, fontWeights, radius, spacing, elevation } from '@/theme';
 import type { TicketFinding } from '@/types';
 import { formatDateTime } from '@/utils/format';
 
@@ -372,9 +372,9 @@ export function TicketFindingCard({ findings, showDisputeHint = true }: TicketFi
 const styles = StyleSheet.create({
   // Outer shell of the Double-Bezel.
   shell: {
+    ...elevation.card,
     padding: spacing.sm,
     borderRadius: radius.xl,
-    borderWidth: 1,
   },
   // Inner core — concentric radius (radius.xl - spacing.sm).
   core: {
@@ -406,7 +406,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
     borderRadius: radius.full,
-    borderWidth: StyleSheet.hairlineWidth,
   },
   eyebrowDot: {
     width: 5,
@@ -437,7 +436,6 @@ const styles = StyleSheet.create({
   },
   findingRow: {
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
   },
@@ -454,7 +452,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm + 2,
     paddingVertical: 5,
     borderRadius: radius.full,
-    borderWidth: StyleSheet.hairlineWidth,
     maxWidth: '100%',
   },
   pillText: {
@@ -466,7 +463,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
     borderRadius: radius.full,
-    borderWidth: StyleSheet.hairlineWidth,
     maxWidth: '100%',
   },
   badgeText: {
@@ -517,7 +513,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: spacing.md - 2,
     borderRadius: radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
   },
   noteIcon: {
     marginTop: 1,

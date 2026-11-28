@@ -47,7 +47,6 @@ const styles = StyleSheet.create({
   contextCard: {
     padding: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 1,
     gap: 5,
   },
   contextHeader: {

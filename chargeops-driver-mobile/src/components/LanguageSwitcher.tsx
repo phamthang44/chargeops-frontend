@@ -68,7 +68,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderRadius: radius.lg,
     padding: 4,
-    borderWidth: 1,
   },
   segment: {
     flex: 1,

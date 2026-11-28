@@ -28,16 +28,6 @@ export function StationThumb({ size = 64, radius = radiusTokens.md }: StationThu
         </LinearGradient>
       </Defs>
       <Rect x={0} y={0} width={100} height={100} rx={(radius / size) * 100} fill="url(#stationThumb)" />
-      <Rect
-        x={1}
-        y={1}
-        width={98}
-        height={98}
-        rx={(radius / size) * 100}
-        fill="none"
-        stroke={isDark ? '#2A4237' : themeColors.border}
-        strokeWidth={1.5}
-      />
       {/* Brand bolt with high visibility in dark mode */}
       <Path
         d={BOLT}

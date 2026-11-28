@@ -112,7 +112,6 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: spacing.md,
     paddingTop: spacing.md,
-    borderTopWidth: StyleSheet.hairlineWidth,
   },
   hintRow: {
     flexDirection: 'row',

@@ -40,7 +40,6 @@ const styles = StyleSheet.create({
   platformCard: {
     padding: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 1,
     gap: 5,
   },
   contextHeader: {

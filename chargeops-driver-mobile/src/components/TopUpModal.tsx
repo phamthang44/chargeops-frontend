@@ -83,7 +83,7 @@ export function TopUpModal({ visible, onClose, onSuccess }: TopUpModalProps) {
                   style={[
                     styles.presetChip,
                     {
-                      borderColor: active ? themeColors.primary : themeColors.border,
+                      borderColor: active ? themeColors.primary : 'transparent',
                       backgroundColor: active ? themeColors.primarySoft : themeColors.surfaceAlt,
                     },
                   ]}
@@ -115,7 +115,7 @@ export function TopUpModal({ visible, onClose, onSuccess }: TopUpModalProps) {
                   style={[
                     styles.methodRow,
                     {
-                      borderColor: active ? themeColors.primary : themeColors.border,
+                      borderColor: active ? themeColors.primary : 'transparent',
                       backgroundColor: active ? themeColors.surface : themeColors.surfaceAlt,
                     },
                   ]}

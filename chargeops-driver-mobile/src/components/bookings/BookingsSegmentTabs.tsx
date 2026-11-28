@@ -23,7 +23,7 @@ export function BookingsSegmentTabs({
   const { themeColors } = usePreferences();
 
   return (
-    <View style={[styles.segment, { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border }]}>
+    <View style={[styles.segment, { backgroundColor: themeColors.surfaceAlt }]}>
       <Pressable
         style={[
           styles.segmentBtn,
@@ -70,7 +70,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     padding: spacing.xs,
     gap: spacing.xs,
-    borderWidth: 1,
   },
   segmentBtn: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderRadius: radius.sm },
   segmentBtnActive: {

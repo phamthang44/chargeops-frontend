@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
+import { elevation, fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
 import type { Booking, BookingStatus } from '@/types';
 import { formatDate, formatTimeRange, formatVnd } from '@/utils/format';
 
@@ -69,9 +69,6 @@ export function HistoryBookingCard({ booking, onPress }: HistoryBookingCardProps
         styles.card,
         {
           backgroundColor: themeColors.surface,
-          borderColor: themeColors.border,
-          borderLeftColor: accent,
-          shadowColor: themeColors.textStrong,
           opacity: pressed ? 0.9 : 1,
           transform: [{ scale: pressed ? 0.992 : 1 }],
         },
@@ -100,7 +97,7 @@ export function HistoryBookingCard({ booking, onPress }: HistoryBookingCardProps
       <View
         style={[
           styles.timePanel,
-          { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border },
+          { backgroundColor: themeColors.surfaceAlt },
         ]}
       >
         <View style={[styles.timeIcon, { backgroundColor: `${themeColors.primary}18` }]}>
@@ -129,7 +126,7 @@ export function HistoryBookingCard({ booking, onPress }: HistoryBookingCardProps
         </Text>
       </View>
 
-      <View style={[styles.footer, { borderTopColor: themeColors.border }]}>
+      <View style={styles.footer}>
         <View>
           <Text style={[styles.totalLabel, { color: themeColors.textMuted }]}>
             {t('bookingCard.total')}
@@ -154,14 +151,9 @@ export function HistoryBookingCard({ booking, onPress }: HistoryBookingCardProps
 const styles = StyleSheet.create({
   card: {
     borderRadius: radius.lg,
-    borderWidth: 1,
-    borderLeftWidth: 3,
     padding: spacing.lg,
     gap: spacing.md,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
-    elevation: 2,
+    ...elevation.card,
   },
   topRow: {
     flexDirection: 'row',
@@ -187,7 +179,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    borderWidth: 1,
     borderRadius: radius.md,
     padding: spacing.md,
   },
@@ -207,8 +198,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    borderTopWidth: 1,
-    paddingTop: spacing.md,
+    paddingTop: spacing.xs,
   },
   totalLabel: {
     fontSize: fontSizes.caption,

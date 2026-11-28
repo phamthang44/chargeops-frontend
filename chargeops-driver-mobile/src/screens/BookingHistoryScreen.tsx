@@ -19,6 +19,7 @@ import {
 import { AppHeader, EmptyState, HeaderActionBtn, LifetimeStatsCard, SettingsModal, useTabBarInset, useTabBarScroll } from '@/components';
 import { HistoryBookingCard } from '@/components/HistoryBookingCard';
 import { usePreferences } from '@/context/PreferencesContext';
+import { useCollectionLayout } from '@/hooks/useCollectionLayout';
 import { useNotificationSocket } from '@/hooks/useNotificationSocket';
 import type { RootStackParamList } from '@/navigation/types';
 import {
@@ -28,7 +29,7 @@ import {
   type BookingStats,
   type HistoryStatusFilter,
 } from '@/services/bookingService';
-import { fontSizes, fontWeights, radius, spacing } from '@/theme';
+import { elevation, fontSizes, fontWeights, radius, spacing } from '@/theme';
 import type { Booking } from '@/types';
 import { formatVnd } from '@/utils/format';
 
@@ -226,6 +227,21 @@ export function BookingHistoryScreen() {
     return Array.from(map.values());
   }, [items]);
 
+  // Tablet: pack each month's bookings into rows of `columns` cards so the SectionList
+  // keeps month headers full-width while the cards flow as a grid underneath.
+  const { columns, contentMaxWidth } = useCollectionLayout();
+  const rowSections = useMemo(
+    () =>
+      sections.map((section) => {
+        const rows: Booking[][] = [];
+        for (let i = 0; i < section.data.length; i += columns) {
+          rows.push(section.data.slice(i, i + columns));
+        }
+        return { ...section, data: rows };
+      }),
+    [sections, columns],
+  );
+
   const searching = query.length > 0;
   const hasActiveCriteria = input.trim().length > 0 || filter !== 'all';
 
@@ -251,7 +267,7 @@ export function BookingHistoryScreen() {
           styles.searchBar,
           {
             backgroundColor: themeColors.surface,
-            borderColor: searchFocused ? themeColors.primary : themeColors.border,
+            borderColor: searchFocused ? themeColors.primary : 'transparent',
             shadowColor: themeColors.primary,
           },
           searchFocused && styles.searchBarFocused,
@@ -306,7 +322,7 @@ export function BookingHistoryScreen() {
       <View
         style={[
           styles.segmentedControl,
-          { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border },
+          { backgroundColor: themeColors.surfaceAlt },
         ]}
       >
         {FILTERS.map((item) => {
@@ -319,10 +335,7 @@ export function BookingHistoryScreen() {
               onPress={() => setFilter(item)}
               style={({ pressed }) => [
                 styles.segment,
-                active && {
-                  backgroundColor: themeColors.primarySoft,
-                  borderColor: themeColors.primary,
-                },
+                active && [styles.segmentActive, { backgroundColor: themeColors.surface }],
                 pressed && styles.pressed,
               ]}
             >
@@ -381,7 +394,7 @@ export function BookingHistoryScreen() {
           <Pressable
             style={({ pressed }) => [
               styles.moreBtn,
-              { backgroundColor: themeColors.surface, borderColor: themeColors.border },
+              { backgroundColor: themeColors.surface },
               pressed && styles.pressed,
             ]}
             onPress={loadMore}
@@ -435,9 +448,10 @@ export function BookingHistoryScreen() {
 
       <SectionList
         {...tabBarScroll}
-        sections={sections}
-        keyExtractor={(booking) => booking.id}
-        contentContainerStyle={[styles.content, { paddingBottom: tabInset }]}
+        key={`history-grid-${columns}`}
+        sections={rowSections}
+        keyExtractor={(row) => row.map((booking) => booking.id).join('|')}
+        contentContainerStyle={[styles.content, { maxWidth: contentMaxWidth, paddingBottom: tabInset }]}
         showsVerticalScrollIndicator={false}
         stickySectionHeadersEnabled={false}
         keyboardDismissMode="on-drag"
@@ -471,15 +485,20 @@ export function BookingHistoryScreen() {
                 </Text>
               </View>
             </View>
-            <View style={[styles.sectionLine, { backgroundColor: themeColors.border }]} />
           </View>
         )}
-        renderItem={({ item: booking }) => (
-          <View style={styles.cardWrap}>
-            <HistoryBookingCard
-              booking={booking}
-              onPress={() => navigation.navigate('BookingDetail', { bookingId: booking.id })}
-            />
+        renderItem={({ item: row }) => (
+          <View style={[styles.cardWrap, columns > 1 && styles.cardRow]}>
+            {row.map((booking) => (
+              <View key={booking.id} style={columns > 1 ? styles.cardCell : undefined}>
+                <HistoryBookingCard
+                  booking={booking}
+                  onPress={() => navigation.navigate('BookingDetail', { bookingId: booking.id })}
+                />
+              </View>
+            ))}
+            {/* Keep a lone last card at half width instead of stretching across the row. */}
+            {columns > 1 && row.length < columns && <View style={styles.cardCell} />}
           </View>
         )}
         ListEmptyComponent={
@@ -515,7 +534,7 @@ export function BookingHistoryScreen() {
                 <Pressable
                   style={({ pressed }) => [
                     styles.retryBtn,
-                    { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border },
+                    { backgroundColor: themeColors.surfaceAlt },
                     pressed && styles.pressed,
                   ]}
                   onPress={resetCriteria}
@@ -544,7 +563,7 @@ function HistorySkeleton() {
           key={index}
           style={[
             styles.skeletonCard,
-            { backgroundColor: themeColors.surface, borderColor: themeColors.border },
+            { backgroundColor: themeColors.surface },
           ]}
         >
           <View style={styles.skeletonTop}>
@@ -565,7 +584,7 @@ function HistorySkeleton() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  content: { width: '100%', maxWidth: 840, alignSelf: 'center',
+  content: { width: '100%', alignSelf: 'center',
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xxl,
   },
@@ -638,7 +657,6 @@ const styles = StyleSheet.create({
   segmentedControl: {
     flexDirection: 'row',
     gap: spacing.xs,
-    borderWidth: 1,
     borderRadius: radius.lg,
     padding: spacing.xs,
   },
@@ -650,10 +668,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.xs,
     borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: 'transparent',
     paddingHorizontal: spacing.xs,
   },
+  segmentActive: { ...elevation.card },
   segmentLabel: { fontSize: fontSizes.caption, fontWeight: fontWeights.medium },
   segmentLabelActive: { fontWeight: fontWeights.semibold },
   segmentCount: {
@@ -674,8 +691,9 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: fontSizes.body, fontWeight: fontWeights.bold },
   sectionCount: { borderRadius: radius.full, paddingHorizontal: spacing.sm, paddingVertical: 3 },
   sectionCountText: { fontSize: 10, fontWeight: fontWeights.semibold },
-  sectionLine: { height: 1, marginTop: spacing.sm },
   cardWrap: { paddingBottom: spacing.md },
+  cardRow: { flexDirection: 'row', gap: spacing.md, alignItems: 'stretch' },
+  cardCell: { flex: 1, flexBasis: 0, minWidth: 0 },
 
   footer: { alignItems: 'center', gap: spacing.sm, paddingTop: spacing.sm },
   moreBtn: {
@@ -686,7 +704,7 @@ const styles = StyleSheet.create({
     minHeight: 46,
     paddingHorizontal: spacing.xl,
     borderRadius: radius.full,
-    borderWidth: 1,
+    ...elevation.card,
   },
   moreBtnText: { fontSize: fontSizes.body, fontWeight: fontWeights.semibold },
   footerCount: { fontSize: fontSizes.caption, textAlign: 'center', paddingVertical: spacing.md },
@@ -717,7 +735,7 @@ const styles = StyleSheet.create({
   skeletonList: { gap: spacing.md, paddingTop: spacing.sm },
   skeletonCard: {
     borderRadius: radius.lg,
-    borderWidth: 1,
+    ...elevation.card,
     padding: spacing.lg,
     gap: spacing.md,
   },

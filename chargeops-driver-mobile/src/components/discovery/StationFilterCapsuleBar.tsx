@@ -66,9 +66,7 @@ export function StationFilterCapsuleBar({
                 : '#E6F9F0',
             borderColor: hasActiveFilters
               ? themeColors.primary
-              : isDark
-                ? '#2A312F'
-                : '#A7F3D0',
+              : 'transparent',
           },
         ]}
         onPress={onOpenDrawer}
@@ -150,9 +148,7 @@ export function StationFilterCapsuleBar({
             borderColor:
               filters.currentType === 'DC' || (filters.minPowerKw ?? 0) >= 50
                 ? themeColors.primary
-                : isDark
-                  ? '#2A312F'
-                  : '#E2E8F0',
+                : 'transparent',
           },
         ]}
         onPress={() =>
@@ -210,9 +206,7 @@ export function StationFilterCapsuleBar({
                 : '#FFFFFF',
             borderColor: filters.availableOnly
               ? themeColors.primary
-              : isDark
-                ? '#2A312F'
-                : '#E2E8F0',
+              : 'transparent',
           },
         ]}
         onPress={() =>
@@ -268,9 +262,7 @@ export function StationFilterCapsuleBar({
                 : '#FFFFFF',
             borderColor: filters.openOnly
               ? themeColors.primary
-              : isDark
-                ? '#2A312F'
-                : '#E2E8F0',
+              : 'transparent',
           },
         ]}
         onPress={() =>
@@ -323,12 +315,10 @@ export function StationFilterCapsuleBar({
                 : themeColors.primarySoft
               : isDark
                 ? '#161B1A'
-                : themeColors.surfaceAlt,
+                : '#FFFFFF',
             borderColor: filters.currentType === 'AC'
               ? themeColors.primary
-              : isDark
-                ? '#2A312F'
-                : themeColors.border,
+              : 'transparent',
           },
         ]}
         onPress={() =>
@@ -393,9 +383,7 @@ export function StationFilterCapsuleBar({
                     : '#FFFFFF',
                 borderColor: active
                   ? themeColors.primary
-                  : isDark
-                    ? '#2A312F'
-                    : '#E2E8F0',
+                  : 'transparent',
               },
             ]}
             onPress={() =>

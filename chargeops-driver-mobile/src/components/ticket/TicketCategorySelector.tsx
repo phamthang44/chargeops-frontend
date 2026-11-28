@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Card } from '@/components/Card';
 import { usePreferences } from '@/context/PreferencesContext';
 import type { CategoryOption } from '@/hooks/useCreateTicket';
-import { fontWeights, radius, spacing } from '@/theme';
+import { fontWeights, radius, spacing, elevation } from '@/theme';
 import type { TicketCategory } from '@/types';
 
 interface TicketCategorySelectorProps {
@@ -62,9 +62,9 @@ export function TicketCategorySelector({
 
 const styles = StyleSheet.create({
   card: {
+    ...elevation.card,
     padding: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 1,
     gap: spacing.sm,
   },
   sectionTitle: {

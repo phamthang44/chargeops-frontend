@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { StatusBadge } from '@/components/StatusBadge';
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
+import { fontSizes, fontWeights, lineHeights, radius, spacing, elevation } from '@/theme';
 import type { Ticket, TicketCategory, TicketStatus } from '@/types';
 import { formatDate } from '@/utils/format';
 
@@ -130,8 +130,8 @@ export function TicketCard({ ticket, onPress }: TicketCardProps) {
 
 const styles = StyleSheet.create({
   card: {
+    ...elevation.card,
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
     marginVertical: spacing.xs,
@@ -206,7 +206,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingTop: spacing.xs,
-    borderTopWidth: StyleSheet.hairlineWidth,
   },
   footerItem: {
     flexDirection: 'row',

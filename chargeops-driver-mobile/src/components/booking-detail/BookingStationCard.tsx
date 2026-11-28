@@ -190,7 +190,6 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     paddingHorizontal: 10,
     borderRadius: radius.full,
-    borderWidth: 1,
     borderColor: 'rgba(52, 211, 153, 0.4)',
   },
   directionsBtnText: {
@@ -201,7 +200,6 @@ const styles = StyleSheet.create({
   stationBanner: {
     width: '100%',
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
   },
@@ -231,7 +229,6 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     paddingHorizontal: 10,
     borderRadius: radius.full,
-    borderWidth: 1,
   },
   bannerActionBtnText: {
     fontSize: 11.5,
@@ -265,7 +262,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm,
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
   },
   ribbonIcon: {
@@ -282,7 +278,6 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: radius.sm,
-    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },

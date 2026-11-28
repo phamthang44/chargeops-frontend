@@ -137,7 +137,6 @@ export function StationPolicyCard({ cancellationPolicy }: StationPolicyCardProps
 const styles = StyleSheet.create({
   policyCard: {
     borderRadius: radius.lg,
-    borderWidth: 1,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.md,
     gap: spacing.sm,

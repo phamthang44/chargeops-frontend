@@ -95,7 +95,6 @@ export function MapStationPeekSheet({
           styles.card,
           {
             backgroundColor: isDark ? '#161B1A' : '#FFFFFF',
-            borderColor: isDark ? '#2A312F' : '#E5E7EB',
             shadowColor: '#000000',
             shadowOpacity: isDark ? 0.45 : 0.14,
             transform: [{ scale: pressed ? 0.99 : 1 }],
@@ -153,7 +152,6 @@ export function MapStationPeekSheet({
                     styles.ratingPill,
                     {
                       backgroundColor: isDark ? '#1F2625' : '#F9FAFB',
-                      borderColor: isDark ? '#2A312F' : '#E5E7EB',
                     },
                   ]}
                 >
@@ -169,7 +167,6 @@ export function MapStationPeekSheet({
                     styles.closedPill,
                     {
                       backgroundColor: isDark ? 'rgba(239, 68, 68, 0.18)' : '#FEE2E2',
-                      borderColor: isDark ? '#B91C1C' : '#FCA5A5',
                     },
                   ]}
                 >
@@ -185,7 +182,6 @@ export function MapStationPeekSheet({
                     styles.closedPill,
                     {
                       backgroundColor: isDark ? 'rgba(245, 158, 11, 0.18)' : '#FEF3C7',
-                      borderColor: isDark ? '#D97706' : '#FCD34D',
                     },
                   ]}
                 >
@@ -201,7 +197,6 @@ export function MapStationPeekSheet({
                     styles.closedPill,
                     {
                       backgroundColor: isDark ? 'rgba(245, 158, 11, 0.15)' : '#FEF3C7',
-                      borderColor: isDark ? '#B45309' : '#FCD34D',
                     },
                   ]}
                 >
@@ -217,7 +212,6 @@ export function MapStationPeekSheet({
                     styles.closedPill,
                     {
                       backgroundColor: isDark ? 'rgba(100, 116, 139, 0.15)' : '#F1F5F9',
-                      borderColor: isDark ? '#475569' : '#CBD5E1',
                     },
                   ]}
                 >
@@ -233,7 +227,6 @@ export function MapStationPeekSheet({
                     styles.closedPill,
                     {
                       backgroundColor: isDark ? 'rgba(100, 116, 139, 0.15)' : '#F1F5F9',
-                      borderColor: isDark ? '#475569' : '#CBD5E1',
                     },
                   ]}
                 >
@@ -276,7 +269,6 @@ export function MapStationPeekSheet({
             styles.telemetryRow,
             {
               backgroundColor: isDark ? '#111514' : '#F9FAFB',
-              borderColor: isDark ? '#1F2625' : '#F3F4F6',
             },
           ]}
         >
@@ -304,7 +296,7 @@ export function MapStationPeekSheet({
         </View>
 
         {/* Actions Row */}
-        <View style={[styles.actionRow, { borderTopColor: isDark ? '#1F2625' : '#F3F4F6' }]}>
+        <View style={styles.actionRow}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('stationList.directions', 'Chỉ đường')}
@@ -375,7 +367,6 @@ const styles = StyleSheet.create({
   },
   card: {
     borderRadius: radius.xl,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
     shadowOffset: { width: 0, height: 6 },
@@ -430,7 +421,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     height: 20,
     borderRadius: radius.full,
-    borderWidth: 1,
   },
   closedPill: {
     flexDirection: 'row',
@@ -439,7 +429,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: radius.full,
-    borderWidth: 1,
   },
   closedText: {
     fontSize: 10.5,
@@ -466,7 +455,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs + 2,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   priceBlock: {
     alignItems: 'flex-end',
@@ -490,7 +478,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.sm,
     paddingTop: spacing.xs,
-    borderTopWidth: 1,
   },
   btnSecondary: {
     flex: 1,

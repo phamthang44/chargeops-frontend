@@ -18,6 +18,7 @@ import {
   useTabBarScroll,
 } from '@/components';
 import { usePreferences } from '@/context/PreferencesContext';
+import { useCollectionLayout } from '@/hooks/useCollectionLayout';
 import { useStationList } from '@/hooks/useStationList';
 import type { RootStackParamList } from '@/navigation/types';
 import { spacing } from '@/theme';
@@ -32,6 +33,7 @@ export function StationListScreen() {
   const { themeColors } = usePreferences();
   const tabInset = useTabBarInset();
   const tabBarScroll = useTabBarScroll();
+  const { columns, contentMaxWidth } = useCollectionLayout();
 
   const {
     // Provinces / Location selector
@@ -108,15 +110,19 @@ export function StationListScreen() {
         onClearFilters={handleClearFilters}
       />
 
-      {/* Station List with StationCardV2 */}
+      {/* Station List with StationCardV2 — 2-column grid on tablet widths */}
       <FlatList
+        key={`station-grid-${columns}`}
         style={styles.list}
         {...tabBarScroll}
-        contentContainerStyle={[styles.content, { paddingBottom: tabInset + 40 }]}
+        numColumns={columns}
+        columnWrapperStyle={columns > 1 ? styles.gridRow : undefined}
+        contentContainerStyle={[styles.content, { maxWidth: contentMaxWidth, paddingBottom: tabInset + 40 }]}
         showsVerticalScrollIndicator={false}
         data={loading || error ? [] : stations}
         keyExtractor={(s) => s.id}
         renderItem={({ item }) => (
+          <View style={columns > 1 ? styles.gridCell : undefined}>
           <StationCardV2
             station={item}
             onOpen={() =>
@@ -129,6 +135,7 @@ export function StationListScreen() {
             isQuickBooking={quickBookingId === item.id}
             onQuickBook={() => handleQuickBook(item.id, navigation)}
           />
+          </View>
         )}
         refreshControl={
           <RefreshControl
@@ -231,5 +238,8 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   list: { flex: 1 },
   // Same reading width as the Bookings and History tabs, so cards don't stretch on desktop.
-  content: { width: '100%', maxWidth: 840, alignSelf: 'center', paddingHorizontal: spacing.lg, gap: spacing.md },
+  content: { width: '100%', alignSelf: 'center', paddingHorizontal: spacing.lg, gap: spacing.md },
+  gridRow: { gap: spacing.md },
+  // flexBasis 0 keeps both cells equal; maxWidth stops a lone last card from spanning the row.
+  gridCell: { flex: 1, flexBasis: 0, maxWidth: '50%' },
 });

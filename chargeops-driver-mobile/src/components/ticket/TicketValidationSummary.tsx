@@ -169,7 +169,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   card: {
-    borderWidth: 1,
     borderRadius: radius.lg,
     padding: spacing.md,
     gap: spacing.sm,

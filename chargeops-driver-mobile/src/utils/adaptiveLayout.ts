@@ -38,3 +38,13 @@ export function getAdaptiveLayout({ width, height, fontScale = 1, insets }: Layo
     tabContentWidth: Math.max(0, availableWidth - (usesNavigationRail ? railContentWidth : 0)),
   };
 }
+
+/**
+ * Column count for card collections inside a tab scene (station list, bookings, history).
+ * Two columns only when each card keeps a comfortable reading width (~420dp); large
+ * accessibility font scales stay single-column so card text never truncates.
+ */
+export function getCollectionLayout(tabContentWidth: number, fontScale = 1) {
+  const columns = tabContentWidth >= 900 && fontScale <= adaptiveBreakpoints.maximumRailFontScale ? 2 : 1;
+  return { columns, contentMaxWidth: columns === 2 ? 1120 : 840 } as const;
+}

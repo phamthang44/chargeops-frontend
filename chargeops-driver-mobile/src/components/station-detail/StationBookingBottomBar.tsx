@@ -42,8 +42,7 @@ export function StationBookingBottomBar({
         styles.bottomBar,
         embedded && { position: 'relative' },
         {
-          backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
-          borderTopColor: isDark ? 'rgba(51, 65, 85, 0.8)' : '#E2E8F0',
+          backgroundColor: themeColors.surface,
           paddingBottom: Math.max(spacing.md, insetsBottom + spacing.sm),
         },
       ]}
@@ -155,7 +154,6 @@ const styles = StyleSheet.create({
     right: 0,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
-    borderTopWidth: 1.5,
     shadowOffset: { width: 0, height: -4 },
     shadowOpacity: 0.1,
     shadowRadius: 14,

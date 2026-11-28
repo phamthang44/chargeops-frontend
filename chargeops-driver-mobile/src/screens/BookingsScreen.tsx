@@ -18,6 +18,7 @@ import {
 } from '@/components';
 import { usePreferences } from '@/context/PreferencesContext';
 import { useBookingsScreen } from '@/hooks/useBookingsScreen';
+import { useCollectionLayout } from '@/hooks/useCollectionLayout';
 import { spacing } from '@/theme';
 
 /**
@@ -28,6 +29,7 @@ export function BookingsScreen() {
   const { themeColors } = usePreferences();
   const tabInset = useTabBarInset();
   const tabBarScroll = useTabBarScroll();
+  const { columns, contentMaxWidth } = useCollectionLayout();
 
   const {
     loading,
@@ -96,7 +98,7 @@ export function BookingsScreen() {
       ) : (
         <ScrollView
           {...tabBarScroll}
-          contentContainerStyle={[styles.content, { paddingBottom: tabInset }]}
+          contentContainerStyle={[styles.content, { maxWidth: contentMaxWidth, paddingBottom: tabInset }]}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
@@ -131,10 +133,12 @@ export function BookingsScreen() {
             />
           )}
 
+          <View style={columns > 1 ? styles.grid : styles.stack}>
           {list.map((b) => (
+            <View key={b.id} style={columns > 1 ? styles.gridCell : undefined}>
             <BookingCard
-              key={b.id}
               booking={b}
+              style={columns > 1 ? styles.gridCard : undefined}
               onPress={() => goToDetail(b.id)}
               action={
                 <BookingsActionButton
@@ -151,15 +155,10 @@ export function BookingsScreen() {
                   <BookingsPendingBanner booking={b} now={now} />
                 ) : undefined
               }
-              accentColor={
-                b.status === 'CHECKED_IN'
-                  ? themeColors.info
-                  : b.status === 'PENDING'
-                  ? themeColors.warning
-                  : undefined
-              }
             />
+            </View>
           ))}
+          </View>
         </ScrollView>
       )}
 
@@ -171,5 +170,10 @@ export function BookingsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   loader: { marginTop: spacing.xl },
-  content: { width: '100%', maxWidth: 840, alignSelf: 'center', padding: spacing.lg, paddingTop: 0, gap: spacing.md },
+  content: { width: '100%', alignSelf: 'center', padding: spacing.lg, paddingTop: 0, gap: spacing.md },
+  stack: { gap: spacing.md },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  // (100% - gap) / 2 per cell; RN has no calc(), so 49% + flexGrow absorbs the gap.
+  gridCell: { flexBasis: '48%', flexGrow: 1, maxWidth: '50%' },
+  gridCard: { flex: 1 },
 });

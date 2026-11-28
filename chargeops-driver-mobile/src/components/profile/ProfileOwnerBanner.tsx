@@ -26,7 +26,6 @@ export function ProfileOwnerBanner({
         styles.ownerBanner,
         {
           backgroundColor: isDark ? '#113322' : '#D1FAE5',
-          borderColor: isDark ? '#1F5C3B' : '#A7F3D0',
         },
       ]}
     >
@@ -85,7 +84,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     padding: spacing.lg,
     gap: spacing.sm,
-    borderWidth: 1,
   },
   ownerHeader: {
     flexDirection: 'row',

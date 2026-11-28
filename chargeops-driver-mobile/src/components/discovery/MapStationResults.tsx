@@ -41,8 +41,10 @@ export function MapStationResults({ stations, selectedId, loading, error, onSele
           accessibilityState={{ selected: station.id === selectedId }}
           onPress={() => onSelect(station)}
           style={({ pressed }) => [styles.row, {
-            backgroundColor: station.id === selectedId || pressed ? themeColors.surfaceAlt : themeColors.surface,
-            borderColor: station.id === selectedId ? themeColors.primary : themeColors.border,
+            // A flat list: selection is a tinted fill, not a framed box per row.
+            backgroundColor: station.id === selectedId
+              ? themeColors.primarySoft
+              : pressed ? themeColors.surfaceAlt : 'transparent',
           }]}
         >
           <Text style={[styles.name, { color: themeColors.textStrong }]}>{station.name}</Text>
@@ -57,7 +59,7 @@ export function MapStationResults({ stations, selectedId, loading, error, onSele
 const styles = StyleSheet.create({
   results: { gap: spacing.sm },
   heading: { fontSize: fontSizes.body, fontWeight: fontWeights.bold },
-  row: { minHeight: 80, padding: spacing.md, borderWidth: 1, borderRadius: radius.md, gap: spacing.xs },
+  row: { minHeight: 72, paddingHorizontal: spacing.md, paddingVertical: spacing.sm + 2, borderRadius: radius.md, gap: 2 },
   name: { fontSize: fontSizes.body, fontWeight: fontWeights.semibold },
   address: { fontSize: fontSizes.caption, lineHeight: 18 },
   retry: { minHeight: 48, justifyContent: 'center' },

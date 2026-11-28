@@ -233,7 +233,7 @@ export function QRCheckInScreen() {
       {/* Target Booking Info Banner — Displays exact Station, Charge Point, and Connector */}
       {expected && (
         <View style={styles.bannerContainer}>
-        <View style={[styles.targetBanner, { backgroundColor: '#131917', borderColor: 'rgba(16, 185, 129, 0.35)' }]}>
+        <View style={[styles.targetBanner, { backgroundColor: '#131917' }]}>
           <View style={styles.targetBannerTop}>
             <View style={styles.targetDot} />
             <Text style={styles.targetStation} numberOfLines={1}>
@@ -310,7 +310,7 @@ export function QRCheckInScreen() {
       {/* Confirmation bottom sheet */}
       {result?.ok && (
         <View style={[styles.sheetOverlay, dialog && styles.dialogOverlay]}>
-          <ScrollView style={[styles.sheet, dialog && styles.dialogSheet, { backgroundColor: themeColors.surface, borderColor: themeColors.border }]} contentContainerStyle={styles.sheetContent}>
+          <ScrollView style={[styles.sheet, dialog && styles.dialogSheet, { backgroundColor: themeColors.surface }]} contentContainerStyle={styles.sheetContent}>
             <View style={[styles.checkRing, { backgroundColor: themeColors.primarySoft }]}>
               <Ionicons name="qr-code-outline" size={30} color={themeColors.primary} />
             </View>
@@ -319,7 +319,7 @@ export function QRCheckInScreen() {
               {t('qrCheckIn.chargerCode', { code: result.connector.id })}
             </Text>
 
-            <View style={[styles.sheetCard, { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border }]}>
+            <View style={[styles.sheetCard, { backgroundColor: themeColors.surfaceAlt }]}>
               <View style={styles.sheetRow}>
                 <Text style={[styles.sheetLabel, { color: themeColors.textMuted }]}>{t('qrCheckIn.station')}</Text>
                 <Text style={[styles.sheetValue, { color: themeColors.textStrong }]} numberOfLines={1}>
@@ -387,14 +387,14 @@ export function QRCheckInScreen() {
       {/* Rejected scan bottom sheet */}
       {result && !result.ok && (
         <View style={[styles.sheetOverlay, dialog && styles.dialogOverlay]}>
-          <ScrollView style={[styles.sheet, dialog && styles.dialogSheet, { backgroundColor: themeColors.surface, borderColor: themeColors.border }]} contentContainerStyle={styles.sheetContent}>
+          <ScrollView style={[styles.sheet, dialog && styles.dialogSheet, { backgroundColor: themeColors.surface }]} contentContainerStyle={styles.sheetContent}>
             <View style={[styles.errorRing, { backgroundColor: `${themeColors.error}1A` }]}>
               <Ionicons name="alert" size={30} color={themeColors.error} />
             </View>
             <Text style={[styles.sheetTitle, { color: themeColors.textStrong }]}>{errorTitle(result.code)}</Text>
             <Text style={[styles.errorBody, { color: themeColors.textBody }]}>{errorBody(result)}</Text>
             {result.code === 'WRONG_CONNECTOR' && result.booking && (
-              <View style={[styles.targetBox, { backgroundColor: themeColors.surfaceAlt, borderColor: themeColors.border }]}>
+              <View style={[styles.targetBox, { backgroundColor: themeColors.surfaceAlt }]}>
                 <Text style={[styles.targetBoxTitle, { color: themeColors.primary }]}>
                   {t('qrCheckIn.bookedLocation')}
                 </Text>
@@ -525,7 +525,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    borderTopWidth: 1,
   },
   sheetContent: {
     padding: spacing.lg,
@@ -541,7 +540,6 @@ const styles = StyleSheet.create({
   sheetCard: {
     alignSelf: 'stretch',
     borderRadius: radius.lg,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
   },
@@ -571,7 +569,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderRadius: radius.lg,
-    borderWidth: 1,
     gap: spacing.xs,
   },
   targetBannerTop: {
@@ -608,8 +605,6 @@ const styles = StyleSheet.create({
   },
   targetBadgeHighlight: {
     backgroundColor: 'rgba(16, 185, 129, 0.2)',
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.4)',
   },
   targetBadgeLabel: {
     fontSize: fontSizes.caption - 1,
@@ -636,7 +631,6 @@ const styles = StyleSheet.create({
   targetBox: {
     alignSelf: 'stretch',
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.xs,
     marginVertical: spacing.xs,

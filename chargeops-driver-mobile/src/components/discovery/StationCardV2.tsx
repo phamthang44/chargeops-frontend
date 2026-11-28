@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { StationThumb } from '@/components/StationThumb';
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontSizes, fontWeights, radius, spacing } from '@/theme';
+import { elevation, fontSizes, fontWeights, radius, spacing } from '@/theme';
 import type { Station } from '@/types';
 import { formatRate } from '@/utils/format';
 import { getStationThumbUrl } from '@/utils/imagekit';
@@ -76,15 +76,7 @@ export function StationCardV2({
       style={({ pressed }) => [
         styles.card,
         {
-          backgroundColor: pressed
-            ? isDark
-              ? '#1C2723'
-              : '#F3F4F6'
-            : isDark
-              ? '#141D1A'
-              : '#FFFFFF',
-          borderColor: isDark ? '#263832' : '#E5E7EB',
-          shadowColor: '#000000',
+          backgroundColor: pressed ? themeColors.surfaceAlt : themeColors.surface,
         },
       ]}
       onPress={onOpen}
@@ -106,15 +98,7 @@ export function StationCardV2({
               size="sm"
             />
             {station.rating !== undefined && (
-              <View
-                style={[
-                  styles.ratingPill,
-                  {
-                    backgroundColor: isDark ? '#1F2625' : '#F9FAFB',
-                    borderColor: isDark ? '#2A312F' : '#E5E7EB',
-                  },
-                ]}
-              >
+              <View style={styles.ratingPill}>
                 <Ionicons name="star" size={12} color={themeColors.warning} />
                 <Text style={[styles.ratingText, { color: themeColors.textStrong }]}>
                   {station.rating.toFixed(1)}
@@ -132,7 +116,6 @@ export function StationCardV2({
                   styles.closedPill,
                   {
                     backgroundColor: isDark ? 'rgba(239, 68, 68, 0.18)' : '#FEE2E2',
-                    borderColor: isDark ? '#B91C1C' : '#FCA5A5',
                   },
                 ]}
               >
@@ -148,7 +131,6 @@ export function StationCardV2({
                   styles.closedPill,
                   {
                     backgroundColor: isDark ? 'rgba(245, 158, 11, 0.18)' : '#FEF3C7',
-                    borderColor: isDark ? '#D97706' : '#FCD34D',
                   },
                 ]}
               >
@@ -164,7 +146,6 @@ export function StationCardV2({
                   styles.closedPill,
                   {
                     backgroundColor: isDark ? 'rgba(245, 158, 11, 0.15)' : '#FEF3C7',
-                    borderColor: isDark ? '#B45309' : '#FCD34D',
                   },
                 ]}
               >
@@ -180,7 +161,6 @@ export function StationCardV2({
                   styles.closedPill,
                   {
                     backgroundColor: isDark ? 'rgba(100, 116, 139, 0.15)' : '#F1F5F9',
-                    borderColor: isDark ? '#475569' : '#CBD5E1',
                   },
                 ]}
               >
@@ -196,7 +176,6 @@ export function StationCardV2({
                   styles.closedPill,
                   {
                     backgroundColor: isDark ? 'rgba(100, 116, 139, 0.15)' : '#F1F5F9',
-                    borderColor: isDark ? '#475569' : '#CBD5E1',
                   },
                 ]}
               >
@@ -245,10 +224,7 @@ export function StationCardV2({
       <View
         style={[
           styles.middleRow,
-          {
-            backgroundColor: isDark ? '#0C1311' : '#F9FAFB',
-            borderColor: isDark ? '#1C2723' : '#F3F4F6',
-          },
+          { backgroundColor: themeColors.surfaceAlt },
         ]}
       >
         <PortSlotIndicator
@@ -275,19 +251,13 @@ export function StationCardV2({
       </View>
 
       {/* Footer Dual Actions */}
-      <View style={[styles.actionRow, { borderTopColor: isDark ? '#1C2723' : '#F3F4F6' }]}>
+      <View style={styles.actionRow}>
         <Pressable
           style={({ pressed }) => [
             styles.subActionBtn,
             {
-              backgroundColor: pressed
-                ? isDark
-                  ? '#263430'
-                  : '#E5E7EB'
-                : isDark
-                  ? '#1C2723'
-                  : '#FFFFFF',
-              borderColor: isDark ? '#2D3F37' : '#E5E7EB',
+              backgroundColor: themeColors.surfaceAlt,
+              opacity: pressed ? 0.75 : 1,
             },
           ]}
           onPress={onDirections}
@@ -351,13 +321,9 @@ export function StationCardV2({
 const styles = StyleSheet.create({
   card: {
     borderRadius: radius.lg,
-    borderWidth: 1,
-    padding: spacing.md + 2,
-    gap: spacing.sm + 2,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
+    padding: spacing.lg,
+    gap: spacing.md,
+    ...elevation.card,
   },
   topSection: {
     flexDirection: 'row',
@@ -385,10 +351,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 3,
-    borderRadius: radius.full,
-    paddingHorizontal: spacing.sm,
     height: 22,
-    borderWidth: 1,
   },
   closedPill: {
     flexDirection: 'row',
@@ -397,7 +360,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: radius.full,
-    borderWidth: 1,
   },
   closedText: {
     fontSize: 10.5,
@@ -439,9 +401,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderRadius: radius.md,
-    borderWidth: 1,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingVertical: spacing.sm + 2,
   },
   priceBlock: {
     alignItems: 'flex-end',
@@ -465,8 +426,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    borderTopWidth: 1,
-    paddingTop: spacing.sm,
   },
   subActionBtn: {
     flex: 1,
@@ -476,7 +435,6 @@ const styles = StyleSheet.create({
     gap: 5,
     height: 40,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   subActionText: {
     fontSize: fontSizes.caption,

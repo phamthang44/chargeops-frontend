@@ -540,7 +540,6 @@ const styles = StyleSheet.create({
     maxHeight: '85%' as const,
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,
-    borderTopWidth: 1,
     paddingTop: spacing.xs,
     shadowColor: '#000000',
     shadowOffset: { width: 0, height: -4 },
@@ -548,7 +547,7 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 12,
   },
-  sheetDialog: { borderWidth: 1, borderRadius: radius.xl },
+  sheetDialog: { borderRadius: radius.xl },
   handle: {
     width: 40,
     height: 4,
@@ -655,7 +654,6 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
-    borderTopWidth: 1,
   },
   resetBtn: {
     flexDirection: 'row',

@@ -20,6 +20,7 @@ import {
   useTabBarInset,
   useTabBarScroll,
 } from '@/components';
+import { useCollectionLayout } from '@/hooks/useCollectionLayout';
 import { useProfileScreen } from '@/hooks/useProfileScreen';
 import { spacing } from '@/theme';
 
@@ -27,6 +28,8 @@ export function ProfileScreen() {
   const { t } = useTranslation();
   const tabInset = useTabBarInset();
   const tabBarScroll = useTabBarScroll();
+  const { columns, contentMaxWidth } = useCollectionLayout();
+  const twoCol = columns > 1;
 
   const {
     userName,
@@ -95,8 +98,14 @@ export function ProfileScreen() {
       <ScrollView
         {...tabBarScroll}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: tabInset }]}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { maxWidth: twoCol ? contentMaxWidth : 720, paddingBottom: tabInset },
+          twoCol && styles.scrollContentSplit,
+        ]}
       >
+        {/* Tablet: identity + account on the left, money + app settings on the right. */}
+        <View style={twoCol ? styles.column : styles.stack}>
         {/* 1. User Profile Header Card */}
         <ProfileUserCard
           userName={userName}
@@ -131,6 +140,8 @@ export function ProfileScreen() {
           onPress={handleOwnerAction}
         />
 
+        </View>
+        <View style={twoCol ? styles.column : styles.stack}>
         {/* 4. Payment & Wallet Section */}
         <ProfilePaymentSection
           savedPaymentMethodsCount={savedPaymentMethods.length}
@@ -151,6 +162,7 @@ export function ProfileScreen() {
 
         {/* 6. Logout & Version Footer */}
         <ProfileFooter onSignOut={signOut} />
+        </View>
       </ScrollView>
 
       {/* Global & Specific Settings Modal */}
@@ -209,10 +221,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  scrollContent: { width: '100%', maxWidth: 720, alignSelf: 'center',
+  scrollContent: { width: '100%', alignSelf: 'center',
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.sm,
     paddingBottom: spacing.xxl,
     gap: spacing.lg,
   },
+  scrollContentSplit: { flexDirection: 'row', alignItems: 'flex-start' },
+  stack: { gap: spacing.lg },
+  column: { flex: 1, minWidth: 0, gap: spacing.lg },
 });

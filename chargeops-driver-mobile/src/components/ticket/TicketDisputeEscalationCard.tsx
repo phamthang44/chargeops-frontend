@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontSizes, fontWeights, radius, spacing } from '@/theme';
+import { fontSizes, fontWeights, radius, spacing, elevation } from '@/theme';
 import type { Ticket, TicketEscalation } from '@/types';
 import { parseSafeDate } from '@/utils/format';
 
@@ -232,9 +232,9 @@ export function TicketDisputeEscalationCard({
 
 const styles = StyleSheet.create({
   card: {
+    ...elevation.card,
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: 10,
   },
   cardHeader: {
@@ -285,7 +285,6 @@ const styles = StyleSheet.create({
   reasonBox: {
     padding: 10,
     borderRadius: radius.sm,
-    borderWidth: 1,
     gap: 3,
   },
   reasonLabel: {

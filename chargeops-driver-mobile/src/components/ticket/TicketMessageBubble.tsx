@@ -153,7 +153,6 @@ const styles = StyleSheet.create({
   },
   bubble: {
     borderRadius: 18,
-    borderWidth: 1,
     paddingHorizontal: 15,
     paddingVertical: 11,
     gap: 5,

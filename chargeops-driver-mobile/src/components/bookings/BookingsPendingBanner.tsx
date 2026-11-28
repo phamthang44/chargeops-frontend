@@ -29,7 +29,6 @@ export function BookingsPendingBanner({ booking, now }: BookingsPendingBannerPro
         styles.chargeBanner,
         {
           backgroundColor: `${themeColors.warning}18`,
-          borderColor: `${themeColors.warning}40`,
         },
       ]}
     >
@@ -49,7 +48,7 @@ export function BookingsPendingBanner({ booking, now }: BookingsPendingBannerPro
 }
 
 const styles = StyleSheet.create({
-  chargeBanner: { padding: spacing.sm, borderRadius: radius.md, borderWidth: 1, gap: spacing.xs },
+  chargeBanner: { padding: spacing.sm, borderRadius: radius.md, gap: spacing.xs },
   chargeRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   liveTag: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   liveText: { fontSize: fontSizes.caption, fontWeight: fontWeights.bold, letterSpacing: 0 },

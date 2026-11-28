@@ -161,7 +161,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.md,
   },
@@ -178,7 +177,6 @@ const styles = StyleSheet.create({
 
   accountingCard: {
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
   },

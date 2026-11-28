@@ -176,7 +176,7 @@ export function LegalDocumentSheet({ visible, type: initialType, onClose }: Lega
           filteredSections.map((section, idx) => {
             const iconName = SECTION_ICONS[idx % 6] ?? 'document-text-outline';
             return (
-              <View key={section.title} style={[styles.sectionCard, { backgroundColor: themeColors.surface, borderColor: themeColors.border }]}>
+              <View key={section.title} style={[styles.sectionCard, { backgroundColor: themeColors.surfaceAlt }]}>
                 <View style={styles.sectionHeader}>
                   <View style={[styles.sectionIconBadge, { backgroundColor: themeColors.primarySoft }]}>
                     <Ionicons name={iconName} size={16} color={themeColors.primaryDark} />
@@ -214,7 +214,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     padding: spacing.xs,
     borderRadius: radius.md,
-    borderWidth: 1,
     marginBottom: spacing.sm,
   },
   searchBar: {
@@ -278,7 +277,6 @@ const styles = StyleSheet.create({
   securityBanner: {
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: spacing.sm,
   },
   bannerHeader: {
@@ -322,7 +320,6 @@ const styles = StyleSheet.create({
   introCard: {
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   introText: {
     fontSize: fontSizes.caption + 1,
@@ -331,7 +328,6 @@ const styles = StyleSheet.create({
   sectionCard: {
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: spacing.sm,
   },
   sectionHeader: {

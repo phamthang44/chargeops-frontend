@@ -5,7 +5,7 @@ import { Animated, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Card } from '@/components/Card';
 import { TicketFieldError } from '@/components/ticket/TicketFieldError';
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontWeights, radius, spacing } from '@/theme';
+import { fontWeights, radius, spacing, elevation } from '@/theme';
 import {
   DESCRIPTION_MAX_LENGTH,
   SUBJECT_MAX_LENGTH,
@@ -198,9 +198,9 @@ function FieldShell({ error, children }: FieldShellProps) {
 
 const styles = StyleSheet.create({
   card: {
+    ...elevation.card,
     padding: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 1,
     gap: spacing.sm,
   },
   headerRow: {

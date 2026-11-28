@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Card } from '@/components/Card';
 import { usePreferences } from '@/context/PreferencesContext';
 import type { PriorityOption } from '@/hooks/useCreateTicket';
-import { fontWeights, radius, spacing } from '@/theme';
+import { fontWeights, radius, spacing, elevation } from '@/theme';
 import type { TicketPriority } from '@/types';
 
 interface TicketPrioritySelectorProps {
@@ -61,9 +61,9 @@ export function TicketPrioritySelector({
 
 const styles = StyleSheet.create({
   card: {
+    ...elevation.card,
     padding: spacing.md,
     borderRadius: radius.lg,
-    borderWidth: 1,
     gap: spacing.sm,
   },
   sectionTitle: {

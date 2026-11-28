@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
+import { elevation, fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
 import type { Booking, BookingStatus } from '@/types';
 import { formatDate, formatTimeRange, formatVnd } from '@/utils/format';
 
@@ -40,10 +40,12 @@ interface BookingCardProps {
   banner?: ReactNode;
   /** Optional left-edge accent color (e.g. emphasize an active session). */
   accentColor?: string;
+  /** Outer style override (e.g. flex: 1 so cards in a grid row share one height). */
+  style?: StyleProp<ViewStyle>;
 }
 
 /** Dynamic theme-aware booking summary card. */
-export function BookingCard({ booking: b, onPress, action, banner, accentColor }: BookingCardProps) {
+export function BookingCard({ booking: b, onPress, action, banner, accentColor, style }: BookingCardProps) {
   const { t } = useTranslation();
   const { themeColors } = usePreferences();
 
@@ -51,12 +53,9 @@ export function BookingCard({ booking: b, onPress, action, banner, accentColor }
     <Pressable
       style={[
         styles.card,
-        {
-          backgroundColor: themeColors.surface,
-          borderColor: themeColors.border,
-          ...(Platform.OS !== 'web' ? { shadowColor: themeColors.textStrong } : {}),
-        },
+        { backgroundColor: themeColors.surface },
         accentColor ? { borderLeftWidth: 3, borderLeftColor: accentColor } : null,
+        style,
       ]}
       onPress={onPress}
     >
@@ -68,8 +67,6 @@ export function BookingCard({ booking: b, onPress, action, banner, accentColor }
         <StatusBadge variant={STATUS_VARIANT[b.status]} label={t(statusLabelKey(b))} />
       </View>
       <Text style={[styles.code, { color: themeColors.textMuted }]}>{t('bookingCard.code', { code: b.code })}</Text>
-
-      <View style={[styles.divider, { backgroundColor: themeColors.border }]} />
 
       <View style={styles.metaRow}>
         <Ionicons name="calendar-outline" size={15} color={themeColors.primary} />
@@ -90,6 +87,7 @@ export function BookingCard({ booking: b, onPress, action, banner, accentColor }
         </Text>
       </View>
 
+      <View style={styles.spacer} />
       <View style={[styles.dashDivider, { borderColor: themeColors.border }]} />
 
       <View style={styles.cardFooter}>
@@ -106,28 +104,17 @@ export function BookingCard({ booking: b, onPress, action, banner, accentColor }
 const styles = StyleSheet.create({
   card: {
     borderRadius: radius.lg,
-    borderWidth: 1,
     padding: spacing.lg,
     gap: spacing.sm,
-    ...Platform.select({
-      web: {
-        boxShadow: '0 1px 4px rgba(0, 0, 0, 0.05)',
-      },
-      default: {
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 4,
-        elevation: 2,
-      },
-    }),
+    ...elevation.card,
   },
   banner: { marginBottom: spacing.xs },
   cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   stationName: { flex: 1, fontSize: fontSizes.heading, fontWeight: fontWeights.bold },
-  code: { fontSize: fontSizes.caption },
-  divider: { height: 1, marginVertical: spacing.xs },
+  code: { fontSize: fontSizes.caption, marginBottom: spacing.xs },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   metaText: { flex: 1, fontSize: fontSizes.body, lineHeight: lineHeights.body },
+  spacer: { flexGrow: 1 },
   dashDivider: { height: 1, borderTopWidth: 1, borderStyle: 'dashed', marginVertical: spacing.xs },
   cardFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   totalLabel: { fontSize: fontSizes.caption, letterSpacing: 0 },

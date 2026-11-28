@@ -283,7 +283,6 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     paddingHorizontal: 8,
     borderRadius: radius.sm,
-    borderWidth: 1,
     marginTop: 4,
     alignSelf: 'flex-start',
     maxWidth: '100%',
@@ -302,7 +301,6 @@ const styles = StyleSheet.create({
   statusTitle: { fontSize: fontSizes.heading, fontWeight: fontWeights.bold },
   statusNote: { marginTop: spacing.xs, fontSize: fontSizes.caption, lineHeight: lineHeights.body },
   countdownPanel: {
-    borderWidth: 1,
     borderRadius: radius.lg,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
@@ -326,7 +324,6 @@ const styles = StyleSheet.create({
   },
   graceCard: {
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
   },
   graceCardHeader: {
@@ -346,7 +343,6 @@ const styles = StyleSheet.create({
   graceCardDesc: { fontSize: fontSizes.caption, fontWeight: fontWeights.medium, marginTop: 2 },
   chargingCard: {
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.sm,
   },
@@ -368,7 +364,6 @@ const styles = StyleSheet.create({
   chargingMetaRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    borderTopWidth: 1,
     paddingTop: spacing.xs,
     gap: spacing.sm,
   },
@@ -376,7 +371,6 @@ const styles = StyleSheet.create({
   heroMetrics: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderTopWidth: 1,
     paddingTop: spacing.md,
     gap: spacing.md,
   },
@@ -401,7 +395,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderRadius: radius.md,
-    borderWidth: 1,
     gap: 2,
     alignItems: 'flex-end',
   },

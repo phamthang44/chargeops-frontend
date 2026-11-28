@@ -318,7 +318,6 @@ const styles = StyleSheet.create({
   shell: {
     padding: spacing.sm,
     borderRadius: radius.xl,
-    borderWidth: 1,
   },
   // Inner core — concentric radius (radius.xl - spacing.sm).
   core: {
@@ -335,13 +334,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
   },
   eyebrow: {
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
     borderRadius: radius.full,
-    borderWidth: StyleSheet.hairlineWidth,
   },
   eyebrowText: {
     fontSize: fontSizes.micro,

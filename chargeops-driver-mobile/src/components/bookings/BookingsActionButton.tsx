@@ -59,8 +59,6 @@ export function BookingsActionButton({
           styles.actionBtn,
           {
             backgroundColor: canCheckIn ? themeColors.primary : themeColors.surfaceAlt,
-            borderWidth: canCheckIn ? 0 : 1,
-            borderColor: themeColors.border,
           },
         ]}
         onPress={() => onAction(booking)}

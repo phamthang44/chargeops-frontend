@@ -24,3 +24,5 @@ export {
   lineHeights,
 } from './typography';
 export type { FontSizes, FontWeights } from './typography';
+
+export { elevation } from './elevation';

@@ -519,7 +519,7 @@ export function PaymentMethodsModal({ visible, onClose }: PaymentMethodsModalPro
                             styles.bankPill,
                             {
                               backgroundColor: bankName === b ? themeColors.primary : themeColors.surface,
-                              borderColor: bankName === b ? themeColors.primary : themeColors.border,
+                              borderColor: bankName === b ? themeColors.primary : 'transparent',
                             },
                           ]}
                           onPress={() => setBankName(b)}
@@ -698,7 +698,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    borderWidth: 1,
     borderRadius: radius.md,
     padding: spacing.md,
   },
@@ -813,7 +812,6 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.semibold,
   },
   addForm: {
-    borderWidth: 1,
     borderRadius: radius.lg,
     padding: spacing.md,
     gap: spacing.sm,
@@ -852,7 +850,6 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   bankPill: {
-    borderWidth: 1,
     borderRadius: radius.full,
     paddingHorizontal: 12,
     paddingVertical: 6,

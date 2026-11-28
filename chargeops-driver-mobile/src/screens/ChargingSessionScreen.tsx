@@ -20,7 +20,7 @@ import { useTaskLayout } from '@/hooks/useTaskLayout';
 import type { RootStackParamList } from '@/navigation/types';
 import { completeBooking, getBookingById } from '@/services/bookingService';
 import { bookingErrorMessage } from '@/i18n/bookingErrors';
-import { fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
+import { elevation, fontSizes, fontWeights, lineHeights, radius, spacing } from '@/theme';
 import type { Booking } from '@/types';
 import { formatDate, formatTime } from '@/utils/format';
 
@@ -129,7 +129,7 @@ export function ChargingSessionScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: themeColors.background }]} edges={['top', 'bottom']}>
       {/* Header with Back and Direct Home Button */}
-      <View style={[styles.header, { borderBottomColor: themeColors.border }]}>
+      <View style={styles.header}>
         <GlassButton
           size={40}
           glassEffectStyle="regular"
@@ -181,7 +181,7 @@ export function ChargingSessionScreen() {
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <TaskColumns main={<>
 {/* Status Hero Card */}
-          <View style={[styles.heroCard, { backgroundColor: heroCardBg, borderColor: themeColors.border }]}>
+          <View style={[styles.heroCard, split && styles.heroCardSplit, { backgroundColor: heroCardBg }]}>
             <View style={styles.heroBadgeRow}>
               <StatusBadge
                 variant={isCompleted ? 'success' : 'info'}
@@ -204,7 +204,7 @@ export function ChargingSessionScreen() {
               {isCompleted ? t('chargingSession.finishSuccessTitle') : t('chargingSession.currentStatusValue')}
             </Text>
 
-            <View style={[styles.hardwarePill, { backgroundColor: themeColors.surface, borderColor: themeColors.border }]}>
+            <View style={[styles.hardwarePill, { backgroundColor: themeColors.surface }]}>
               <Ionicons name="hardware-chip-outline" size={16} color={themeColors.primary} />
               <Text style={[styles.hardwarePillText, { color: themeColors.textStrong }]}>
                 {t('chargingSession.chargerLabel')}: <Text style={styles.hardwareBold}>{chargerCode}</Text> · {t('chargingSession.connectorLabel')}: <Text style={styles.hardwareBold}>{connectorCode}</Text>
@@ -214,7 +214,7 @@ export function ChargingSessionScreen() {
 
           </>} aside={<>
 {/* Station & Hardware Specs Card */}
-          <View style={[styles.card, { backgroundColor: themeColors.surface, borderColor: themeColors.border }]}>
+          <View style={[styles.card, { backgroundColor: themeColors.surface }]}>
             <View style={styles.cardHeaderRow}>
               <Ionicons name="location-outline" size={20} color={themeColors.primary} />
               <Text style={[styles.cardHeaderTitle, { color: themeColors.textStrong }]}>
@@ -230,8 +230,6 @@ export function ChargingSessionScreen() {
                 {booking.stationAddress}
               </Text>
             </View>
-
-            <View style={[styles.divider, { backgroundColor: themeColors.border }]} />
 
             <View style={styles.statsGrid}>
               <View style={[styles.statBox, { backgroundColor: themeColors.surfaceAlt }]}>
@@ -255,7 +253,7 @@ export function ChargingSessionScreen() {
           </View>
 
           {/* Booking Time Window Card */}
-          <View style={[styles.card, { backgroundColor: themeColors.surface, borderColor: themeColors.border }]}>
+          <View style={[styles.card, { backgroundColor: themeColors.surface }]}>
             <View style={styles.cardHeaderRow}>
               <Ionicons name="calendar-outline" size={20} color={themeColors.info} />
               <Text style={[styles.cardHeaderTitle, { color: themeColors.textStrong }]}>
@@ -290,7 +288,7 @@ export function ChargingSessionScreen() {
           </View>
 
           {/* Realistic Note */}
-          <View style={[styles.noticeCard, { backgroundColor: isDark ? '#0F1E36' : '#EFF6FF', borderColor: themeColors.border }]}>
+          <View style={[styles.noticeCard, { backgroundColor: isDark ? '#0F1E36' : '#EFF6FF' }]}>
             <Ionicons name="information-circle-outline" size={20} color={themeColors.info} />
             <Text style={[styles.noticeText, { color: themeColors.textBody }]}>
               {t('chargingSession.autoNote')}
@@ -302,7 +300,7 @@ export function ChargingSessionScreen() {
 
       {/* Sticky Bottom Actions (Docked edge-to-edge with matched tablet max-width) */}
       {!isLoading && booking && (
-        <View style={[styles.footerWrapper, { backgroundColor: themeColors.surface, borderTopColor: themeColors.border }]}>
+        <View style={[styles.footerWrapper, { backgroundColor: themeColors.surface }]}>
           <View style={[styles.footerContent, split && styles.footerContentSplit]}>
             {isCompleted ? (
               <AppButton
@@ -347,7 +345,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: 1,
   },
   headerTitleBlock: { flex: 1, alignItems: 'center', marginHorizontal: spacing.sm },
   headerTitle: { fontSize: fontSizes.heading, fontWeight: fontWeights.semibold },
@@ -376,9 +373,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.xl,
     padding: spacing.xl,
     alignItems: 'center',
-    borderWidth: 1,
     gap: spacing.md,
   },
+  // Tablet: the live status is the focus of the task, so the hero holds real height
+  // instead of collapsing into a short tile above empty space.
+  heroCardSplit: { minHeight: 300, justifyContent: 'center' },
   heroBadgeRow: { alignSelf: 'center' },
   heroIconOuter: {
     width: 96,
@@ -407,7 +406,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderRadius: radius.full,
-    borderWidth: 1,
   },
   hardwarePillText: {
     fontSize: fontSizes.body,
@@ -419,7 +417,7 @@ const styles = StyleSheet.create({
   // Card
   card: {
     borderRadius: radius.lg,
-    borderWidth: 1,
+    ...elevation.card,
     padding: spacing.lg,
     gap: spacing.md,
   },
@@ -478,7 +476,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: spacing.sm,
     borderRadius: radius.md,
-    borderWidth: 1,
     padding: spacing.md,
   },
   noticeText: {
@@ -490,7 +487,6 @@ const styles = StyleSheet.create({
   // Footer
   footerWrapper: {
     width: '100%',
-    borderTopWidth: 1,
     shadowColor: '#000000',
     shadowOffset: { width: 0, height: -6 },
     shadowOpacity: 0.06,

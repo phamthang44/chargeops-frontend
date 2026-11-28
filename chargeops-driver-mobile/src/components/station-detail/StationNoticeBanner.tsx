@@ -80,7 +80,6 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     marginTop: spacing.sm,
     marginBottom: spacing.xs,
-    borderWidth: 1,
   },
   header: {
     flexDirection: 'row',

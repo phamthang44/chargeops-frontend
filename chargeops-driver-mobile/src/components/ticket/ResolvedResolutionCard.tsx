@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { usePreferences } from '@/context/PreferencesContext';
-import { fontSizes, fontWeights, radius, spacing } from '@/theme';
+import { fontSizes, fontWeights, radius, spacing, elevation } from '@/theme';
 
 export interface ResolvedResolutionCardProps {
   /** Mở hộp thoại xác nhận đóng phiếu (RESOLVED → CLOSED). */
@@ -176,9 +176,9 @@ export function ResolvedResolutionCard({
 const styles = StyleSheet.create({
   // Outer shell of the Double-Bezel.
   shell: {
+    ...elevation.card,
     padding: spacing.sm,
     borderRadius: radius.xl,
-    borderWidth: 1,
   },
   // Inner core — concentric radius (radius.xl - spacing.sm).
   core: {
@@ -210,7 +210,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
     borderRadius: radius.full,
-    borderWidth: StyleSheet.hairlineWidth,
   },
   eyebrowDot: {
     width: 5,

@@ -334,7 +334,6 @@ const styles = StyleSheet.create({
     width: 270,
     height: 270,
     borderRadius: radius.lg,
-    borderWidth: 1,
     padding: spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
@@ -356,7 +355,6 @@ const styles = StyleSheet.create({
   },
   infoContainer: {
     borderRadius: radius.lg,
-    borderWidth: 1,
     padding: spacing.md,
     gap: spacing.md,
   },
@@ -389,7 +387,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     borderRadius: radius.sm,
-    borderWidth: 1,
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
   },

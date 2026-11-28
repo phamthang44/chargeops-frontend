@@ -30,7 +30,7 @@ export function ProfileUserCard({
   const { themeColors } = usePreferences();
 
   return (
-    <Card style={[styles.userCard, { backgroundColor: themeColors.surface, borderColor: themeColors.border }]}>
+    <Card style={[styles.userCard, { backgroundColor: themeColors.surface }]}>
       <View style={styles.userRow}>
         {/* Initials or Real Photo avatar */}
         <View style={styles.avatarWrapper}>

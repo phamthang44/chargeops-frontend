@@ -335,7 +335,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   identityNoticeText: { flex: 1, fontSize: fontSizes.caption, lineHeight: lineHeights.caption },
   errorBanner: {
@@ -344,7 +343,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: spacing.md,
     borderRadius: radius.md,
-    borderWidth: 1,
   },
   errorText: { flex: 1, fontSize: fontSizes.caption, lineHeight: lineHeights.caption },
   actions: { gap: spacing.sm },

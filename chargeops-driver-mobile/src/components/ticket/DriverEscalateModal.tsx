@@ -268,7 +268,6 @@ const styles = StyleSheet.create({
   sheetContainer: {
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,
-    borderWidth: 1,
     maxHeight: '85%',
   },
   header: {
@@ -277,7 +276,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: 1,
   },
   headerTitleWrap: {
     flexDirection: 'row',
@@ -313,7 +311,6 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 10,
     borderRadius: radius.md,
-    borderWidth: 1,
     marginBottom: spacing.xs,
   },
   noticeText: {
@@ -361,7 +358,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm,
     padding: spacing.lg,
-    borderTopWidth: 1,
   },
   btn: {
     flex: 1,

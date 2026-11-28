@@ -124,7 +124,7 @@
     "emptyBody": "Trạm này chưa có trụ sạc nào được cấp.",
     "noConnectors": "Trụ sạc chưa có cổng sạc nào.",
     "statusUpdated": "Đã cập nhật trạng thái thiết bị",
-    "notProvisioned": "Trụ đang ở trạng thái {{status}} — không thể đổi trạng thái vận hành.",
+    "notProvisioned": "Trụ đang ở trạng thái {{status}}, không thể đổi trạng thái vận hành.",
     "inUseLock": "Hệ thống tự quản lý trạng thái đang sạc",
     "historyBtn": "Lịch sử",
     "reportBtn": "Báo sự cố",
@@ -132,7 +132,7 @@
     "handlingIncident": "Đang xử lý sự cố",
     "incidentBlockedTooltip": "Cổng đang có sự cố chưa được khắc phục. Vui lòng khắc phục sự cố trước khi bật lại.",
     "resolveBtn": "Khắc phục sự cố",
-    "setTo": "→ {{status}}",
+    "setTo": "{{status}}",
     "kpi": {
       "chargePoints": "Trụ sạc",
       "chargePointsSub": "Tổng số trụ trong trạm",

@@ -11,7 +11,10 @@ import {
   Button,
   Card,
   IconAlertTriangle,
+  IconBolt,
   IconHistory,
+  IconPause,
+  IconPlay,
   IconWrench,
   PageHeader,
   Skeleton,
@@ -293,11 +296,11 @@ function ChargePointCard({
   const provisioned = chargePoint.provisioningStatus === 'ACTIVE';
 
   return (
-    <Card id={chargePoint.id} className={`overflow-hidden shadow-subtle ${focusedChargePointId === chargePoint.id ? 'ring-2 ring-brand ring-offset-2' : ''}`}>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-surface-2/80 px-4 py-3">
+    <Card id={chargePoint.id} className={`overflow-hidden ${focusedChargePointId === chargePoint.id ? 'ring-2 ring-brand ring-offset-2' : ''}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-surface-2 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-owner-soft text-owner">
-            <IconWrench size={15} />
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-ctl bg-owner-soft text-owner">
+            <IconBolt size={15} />
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -330,13 +333,20 @@ function ChargePointCard({
         <div className="flex flex-wrap items-center gap-2">
           {provisioned &&
             CP_TARGETS.filter((s) => s !== chargePoint.operationalStatus).map((s) => (
-              <Button key={s} size="sm" variant="secondary" onClick={() => onStatus(s)}>
+              <Button
+                key={s}
+                size="sm"
+                variant="secondary"
+                icon={targetStatusIcon(s)}
+                onClick={() => onStatus(s)}
+              >
                 {t('chargers.setTo', { status: t(`status.${s}`) })}
               </Button>
             ))}
           <Button
             size="sm"
             variant="ghost"
+            icon={<IconHistory size={13} />}
             onClick={() =>
               onHistory({
                 type: 'chargePoint',
@@ -346,7 +356,7 @@ function ChargePointCard({
               })
             }
           >
-            <IconHistory size={13} /> {t('chargers.historyBtn')}
+            {t('chargers.historyBtn')}
           </Button>
         </div>
       </div>
@@ -362,18 +372,18 @@ function ChargePointCard({
               <div
                 key={connector.id}
                 id={connector.id}
-                className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-surface-2/40 ${focusedConnectorId === connector.id ? 'bg-brand-soft/40 ring-1 ring-inset ring-brand' : ''} ${
+                className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-row-hover ${focusedConnectorId === connector.id ? 'bg-brand-soft/40 ring-1 ring-inset ring-brand' : ''} ${
                   hasOpenIncident ? 'border-l-2 border-bad bg-bad-soft/20' : ''
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="tabular-nums text-[12px] font-semibold text-brand">
+                  <span className="tabular-nums text-[12px] text-faint">
                     {connector.code || connector.id}
                   </span>
                   <span className="text-[12px] text-muted">{connector.connectorType}</span>
                   <StatusPill
                     tone={hasOpenIncident ? 'bad' : toneFor(connector.runtimeStatus)}
-                    label={hasOpenIncident ? t('chargers.incidentStatus', 'CÓ SỰ CỐ') : t(`status.${connector.runtimeStatus}`)}
+                    label={hasOpenIncident ? t('chargers.incidentStatus', 'Có sự cố') : t(`status.${connector.runtimeStatus}`)}
                   />
                   {hasOpenIncident && (
                     <span className="flex items-center gap-1 rounded bg-bad-soft px-1.5 py-0.5 text-[11px] font-medium text-bad">
@@ -395,7 +405,8 @@ function ChargePointCard({
                         <Button
                           key={s}
                           size="sm"
-                          variant={s === 'OFFLINE' ? 'danger-soft' : 'secondary'}
+                          variant="secondary"
+                          icon={targetStatusIcon(s)}
                           disabled={isBlocked}
                           title={
                             isBlocked
@@ -414,6 +425,7 @@ function ChargePointCard({
                   <Button
                     size="sm"
                     variant="ghost"
+                    icon={<IconHistory size={13} />}
                     onClick={() =>
                       onHistory({
                         type: 'connector',
@@ -425,21 +437,23 @@ function ChargePointCard({
                       })
                     }
                   >
-                    <IconHistory size={13} /> {t('chargers.historyBtn')}
+                    {t('chargers.historyBtn')}
                   </Button>
 
                   {hasOpenIncident ? (
                     <Button
                       size="sm"
                       variant="danger"
+                      icon={<IconWrench size={13} />}
                       onClick={() => onOpenIncident(connector.activeIncidentId!)}
                     >
-                      <IconWrench size={13} /> {t('chargers.resolveBtn', 'Khắc phục sự cố')}
+                      {t('chargers.resolveBtn', 'Khắc phục sự cố')}
                     </Button>
                   ) : (
                     <Button
                       size="sm"
                       variant="danger-soft"
+                      icon={<IconAlertTriangle size={13} />}
                       onClick={() =>
                         onReportIncident({
                           kind: 'connector',
@@ -449,7 +463,7 @@ function ChargePointCard({
                         })
                       }
                     >
-                      <IconAlertTriangle size={13} /> {t('chargers.reportBtn')}
+                      {t('chargers.reportBtn')}
                     </Button>
                   )}
                 </div>
@@ -460,6 +474,17 @@ function ChargePointCard({
       )}
     </Card>
   );
+}
+
+function targetStatusIcon(status: OperationalChargePointStatus | ConnectorRuntimeStatus) {
+  switch (status) {
+    case 'OFFLINE':
+      return <IconPause size={13} />;
+    case 'MAINTENANCE':
+      return <IconWrench size={13} />;
+    case 'AVAILABLE':
+      return <IconPlay size={13} />;
+  }
 }
 
 function toneFor(status: string): 'good' | 'warn' | 'bad' | 'brand' | 'neutral' {

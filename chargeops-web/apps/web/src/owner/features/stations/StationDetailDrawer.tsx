@@ -8,8 +8,11 @@ import {
   Card,
   Drawer,
   EmptyState,
+  IconArrowRight,
+  IconArrowUpRight,
   IconBolt,
   IconCheck,
+  IconCheckCircle,
   IconCopy,
   IconPhone,
   IconPin,
@@ -17,6 +20,7 @@ import {
   IconShieldAlert,
   IconShieldCheck,
   IconUsers,
+  IconX,
   SegmentedControl,
   Skeleton,
   StationGallery,
@@ -26,7 +30,6 @@ import {
 } from '@chargeops/ui';
 import {
   AMENITY_CATALOG,
-  AMENITY_EMOJI,
   formatDateVn,
   formatDateTimeVn,
   isStationDriverEligible,
@@ -41,6 +44,7 @@ import {
 } from '@chargeops/api';
 import { RegisterStationModal } from './RegisterStationModal';
 import { getApiErrorMessage } from '../../../i18n';
+import { AmenityIcon } from './amenityIcons';
 import { ChangeOperationalStatusModal } from './ChangeOperationalStatusModal';
 
 export interface StationDetailDrawerProps {
@@ -352,20 +356,20 @@ export function StationDetailDrawer({
                       {t('stations.operationalModal.currentOperationalStatus', { defaultValue: 'Trạng thái vận hành trạm' })}
                     </span>
                     {station.operationalStatus === 'PAUSED' ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-bold text-rose-600 border border-rose-500/20">
-                        <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
-                        {t('stations.operatingBadge.PAUSED_BY_OWNER', { defaultValue: 'Tạm dừng đón khách' })}
-                      </span>
+                      <StatusPill
+                        tone="bad"
+                        label={t('stations.operatingBadge.PAUSED_BY_OWNER', { defaultValue: 'Tạm dừng đón khách' })}
+                      />
                     ) : station.operationalStatus === 'MAINTENANCE' ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-600 border border-amber-500/20">
-                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                        {t('stations.operatingBadge.MAINTENANCE', { defaultValue: 'Đang bảo trì' })}
-                      </span>
+                      <StatusPill
+                        tone="warn"
+                        label={t('stations.operatingBadge.MAINTENANCE', { defaultValue: 'Đang bảo trì' })}
+                      />
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-600 border border-emerald-500/20">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                        {t('stations.drawer.operatingNormal', { defaultValue: 'Đang vận hành bình thường' })}
-                      </span>
+                      <StatusPill
+                        tone="good"
+                        label={t('stations.drawer.operatingNormal', { defaultValue: 'Đang vận hành bình thường' })}
+                      />
                     )}
                   </div>
 
@@ -408,7 +412,7 @@ export function StationDetailDrawer({
                   className="mt-2 inline-flex items-center gap-1 font-semibold text-warn-deep hover:underline"
                 >
                   <span>{t('stations.detail.viewLicenseAndRenew', { defaultValue: 'Xem chi tiết License & Gia hạn' })}</span>
-                  <span>→</span>
+                  <IconArrowRight size={13} />
                 </button>
               </div>
             )}
@@ -470,7 +474,7 @@ export function StationDetailDrawer({
                       className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand hover:underline"
                     >
                       <span>{t('stations.drawer.viewOnMaps', { defaultValue: 'Xem trên Google Maps' })}</span>
-                      <span>↗</span>
+                      <IconArrowUpRight size={13} />
                     </a>
                   </div>
                 )}
@@ -583,7 +587,8 @@ export function StationDetailDrawer({
                   navigate('/owner/chargers');
                 }}
               >
-                {t('stations.drawer.hardware.manageBtn', { defaultValue: 'Quản lý chi tiết Trụ sạc →' })}
+                <span>{t('stations.drawer.hardware.manageBtn', { defaultValue: 'Quản lý chi tiết Trụ sạc' })}</span>
+                <IconArrowRight size={14} />
               </Button>
             </div>
 
@@ -692,7 +697,8 @@ export function StationDetailDrawer({
                     navigate('/owner/pricing');
                   }}
                 >
-                  {t('stations.drawer.hours.configBtn', { defaultValue: 'Cấu hình giờ & giá →' })}
+                  <span>{t('stations.drawer.hours.configBtn', { defaultValue: 'Cấu hình giờ & giá' })}</span>
+                  <IconArrowRight size={14} />
                 </Button>
               </div>
 
@@ -737,7 +743,7 @@ export function StationDetailDrawer({
                 </div>
               ) : amenitiesQ.isError ? (
                 <div className="py-4 flex flex-col items-center gap-2 text-center">
-                  <div className="text-[12.5px] text-danger">
+                  <div className="text-[12.5px] text-bad">
                     {t('stations.drawer.amenities.error', { defaultValue: 'Không thể tải tiện ích của trạm.' })}
                   </div>
                   <Button
@@ -768,7 +774,7 @@ export function StationDetailDrawer({
                             : 'border-line bg-surface hover:bg-surface-2 text-body'
                         }`}
                       >
-                        <span className="text-[15px]">{AMENITY_EMOJI[amenity]}</span>
+                        <AmenityIcon amenity={amenity} size={15} />
                         <span className="flex-1 truncate">{t(`stations.amenities.${amenity}`, { defaultValue: amenity })}</span>
                         {isChecked && <IconCheck size={14} className="text-owner shrink-0" />}
                       </button>
@@ -802,7 +808,8 @@ export function StationDetailDrawer({
                   navigate('/owner/license');
                 }}
               >
-                {t('stations.drawer.license.manageBtn', { defaultValue: 'Quản lý Giấy phép →' })}
+                <span>{t('stations.drawer.license.manageBtn', { defaultValue: 'Quản lý Giấy phép' })}</span>
+                <IconArrowRight size={14} />
               </Button>
             </div>
 
@@ -860,27 +867,36 @@ export function StationDetailDrawer({
               </div>
               <div className="flex items-center justify-between text-[12.5px] py-1 border-b border-hairline">
                 <span>{t('stations.drawer.eligibility.rule1', { defaultValue: '1. Trạng thái Trạm được Duyệt (ACTIVE)' })}</span>
-                <span className="font-semibold text-good">
-                  {station.status === 'ACTIVE' || station.status === 'active'
-                    ? t('stations.drawer.eligibility.pass', { defaultValue: '✓ Đạt' })
-                    : t('stations.drawer.eligibility.fail', { defaultValue: '✗ Chưa đạt' })}
-                </span>
+                <EligibilityStatus
+                  ok={station.status === 'ACTIVE' || station.status === 'active'}
+                  label={
+                    station.status === 'ACTIVE' || station.status === 'active'
+                      ? t('stations.drawer.eligibility.pass', { defaultValue: 'Đạt' })
+                      : t('stations.drawer.eligibility.fail', { defaultValue: 'Chưa đạt' })
+                  }
+                />
               </div>
               <div className="flex items-center justify-between text-[12.5px] py-1 border-b border-hairline">
                 <span>{t('stations.drawer.eligibility.rule2', { defaultValue: '2. Gói License còn hiệu lực' })}</span>
-                <span className="font-semibold text-good">
-                  {station.licenseSummary
-                    ? t('stations.drawer.eligibility.pass', { defaultValue: '✓ Đạt' })
-                    : t('stations.drawer.eligibility.missing', { defaultValue: '✗ Chưa có' })}
-                </span>
+                <EligibilityStatus
+                  ok={Boolean(station.licenseSummary)}
+                  label={
+                    station.licenseSummary
+                      ? t('stations.drawer.eligibility.pass', { defaultValue: 'Đạt' })
+                      : t('stations.drawer.eligibility.missing', { defaultValue: 'Chưa có' })
+                  }
+                />
               </div>
               <div className="flex items-center justify-between text-[12.5px] py-1">
                 <span>{t('stations.drawer.eligibility.rule3', { defaultValue: '3. Trụ sạc sẵn sàng tiếp nhận đặt chỗ' })}</span>
-                <span className="font-semibold text-good">
-                  {actualChargers > 0
-                    ? t('stations.drawer.eligibility.hasChargers', { count: actualChargers, defaultValue: `✓ Có ${actualChargers} trụ` })
-                    : t('stations.drawer.eligibility.noChargers', { defaultValue: '✗ Chưa có trụ' })}
-                </span>
+                <EligibilityStatus
+                  ok={actualChargers > 0}
+                  label={
+                    actualChargers > 0
+                      ? t('stations.drawer.eligibility.hasChargers', { count: actualChargers, defaultValue: `Có ${actualChargers} trụ` })
+                      : t('stations.drawer.eligibility.noChargers', { defaultValue: 'Chưa có trụ' })
+                  }
+                />
               </div>
             </Card>
           </div>
@@ -908,7 +924,8 @@ export function StationDetailDrawer({
                   navigate('/owner/staff');
                 }}
               >
-                {t('stations.drawer.staff.inviteBtn', { defaultValue: 'Mời nhân viên mới →' })}
+                <span>{t('stations.drawer.staff.inviteBtn', { defaultValue: 'Mời nhân viên mới' })}</span>
+                <IconArrowRight size={14} />
               </Button>
             </div>
 
@@ -1019,5 +1036,14 @@ export function StationDetailDrawer({
         onClose={() => setChangeOperationalStatusOpen(false)}
       />
     </Drawer>
+  );
+}
+
+function EligibilityStatus({ ok, label }: { ok: boolean; label: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 font-semibold ${ok ? 'text-good' : 'text-bad'}`}>
+      {ok ? <IconCheckCircle size={14} strokeWidth={2} /> : <IconX size={14} strokeWidth={2} />}
+      <span>{label}</span>
+    </span>
   );
 }

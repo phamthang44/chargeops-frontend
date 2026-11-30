@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { formatDateVn, formatVnd, type Transaction } from '@chargeops/api';
-import { Card, EmptyState } from '@chargeops/ui';
+import { Card, CodeText, EmptyState } from '@chargeops/ui';
 import { METHOD_META } from './methodMeta';
 
-const GRID = '1fr 1fr 0.8fr 0.9fr 1fr 0.9fr';
+const GRID = '124px 124px 0.8fr 0.9fr 1fr 0.9fr';
 
 /** Payment green, refund red — signed amount shown with the type colour. */
 function typeColor(t: Transaction) {
@@ -37,11 +37,14 @@ export function TxTable({ rows }: { rows: Transaction[] }) {
               className="grid items-center border-b border-hairline px-4 py-[11px] text-[12.5px] font-medium"
               style={{ gridTemplateColumns: GRID }}
             >
-              <span className="tabular-nums text-[11px] font-semibold text-brand">{tx.id}</span>
-              <span className="tabular-nums text-[11.5px] text-muted">{tx.bookingId}</span>
+              <span className="min-w-0 pr-2">
+                <CodeText className="relative" value={tx.id} tone="brand" />
+              </span>
+              <span className="min-w-0 pr-2">
+                <CodeText className="relative" value={tx.bookingId} tone="ink" />
+              </span>
               <span>
-                <span className="inline-flex items-center gap-[5px] text-[11.5px] font-semibold" style={{ color }}>
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />
+                <span className="text-[11.5px] font-semibold" style={{ color }}>
                   {tx.type === 'refund' ? t('revenue.table.types.refund') : t('revenue.table.types.payment')}
                 </span>
               </span>
@@ -69,8 +72,8 @@ export function TxCards({ rows }: { rows: Transaction[] }) {
         const color = typeColor(tx);
         return (
           <Card key={tx.id} className="p-[13px]">
-            <div className="mb-1.5 flex items-center justify-between">
-              <span className="tabular-nums text-[11px] font-semibold text-brand">{tx.id}</span>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <CodeText value={tx.id} tone="brand" className="relative min-w-0" />
               <span className="text-[13px] font-semibold" style={{ color }}>
                 {tx.amountVnd < 0 ? '−' : ''}
                 {formatVnd(Math.abs(tx.amountVnd))}
@@ -83,8 +86,10 @@ export function TxCards({ rows }: { rows: Transaction[] }) {
                   method: t(`revenue.methods.${tx.method}`, { defaultValue: METHOD_META[tx.method].label }),
                 })}
               </span>
-              <span>
-                {tx.bookingId} · {formatDateVn(tx.date)}
+              <span className="flex min-w-0 items-center gap-1.5">
+                <CodeText className="relative" value={tx.bookingId} tone="ink" copyable={false} />
+                <span aria-hidden="true">·</span>
+                <span className="shrink-0">{formatDateVn(tx.date)}</span>
               </span>
             </div>
           </Card>

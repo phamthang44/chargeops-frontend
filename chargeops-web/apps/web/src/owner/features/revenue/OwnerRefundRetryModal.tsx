@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Button, IconRefreshCw, IconAlertTriangle, useToast } from '@chargeops/ui';
+import { Modal, Button, CodeText, IconRefreshCw, IconAlertTriangle, IconX, useToast } from '@chargeops/ui';
 import { useApi, formatVnd, type OwnerRefund } from '@chargeops/api';
 
 export interface OwnerRefundRetryModalProps {
@@ -65,21 +65,26 @@ export function OwnerRefundRetryModal({
           <h3 className="text-base font-bold text-ink">
             {t('finance.refunds.retryModal.title', 'Xác nhận thử lại hoàn tiền')}
           </h3>
-          <p className="text-[11px] text-muted">
-            Refund #{refund.refundId} · Booking #{refund.bookingCode || refund.bookingId}
+          <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11.5px] text-muted">
+            <span>Refund</span>
+            <CodeText value={refund.refundId} tone="ink" />
+            <span aria-hidden="true">·</span>
+            <span>Booking</span>
+            <CodeText value={refund.bookingCode || refund.bookingId} tone="ink" />
           </p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-1 text-muted hover:bg-surface-2 hover:text-ink transition-colors"
+          aria-label={t('common:close', 'Đóng')}
+          className="rounded-ctl p-1 text-muted hover:bg-surface-2 hover:text-ink transition-colors"
         >
-          <span className="text-sm font-bold">✕</span>
+          <IconX size={16} />
         </button>
       </div>
       <div className="space-y-4">
-        <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-[12px] text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-          <IconAlertTriangle size={16} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+        <div className="rounded-card border border-warn-border bg-warn-soft p-3 text-[12px] text-warn-deep flex items-start gap-2.5">
+          <IconAlertTriangle size={16} className="shrink-0 mt-0.5 text-warn" />
           <div className="space-y-1">
             <div className="font-bold">
               {t('finance.refunds.retryModal.warningTitle', 'Cơ chế Idempotency & Bảo toàn sổ sách')}
@@ -93,7 +98,7 @@ export function OwnerRefundRetryModal({
           </div>
         </div>
 
-        <div className="rounded-card bg-surface-2 p-4 shadow-2xs space-y-2 text-[12px]">
+        <div className="rounded-card bg-surface-2 p-4 space-y-2 text-[12px]">
           <div className="flex justify-between">
             <span className="text-muted">{t('finance.refunds.table.cols.station', 'Trạm sạc')}:</span>
             <span className="font-semibold text-ink">#{refund.stationId}</span>

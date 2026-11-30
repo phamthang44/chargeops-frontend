@@ -16,6 +16,7 @@ import {
   IconClock,
   IconHistory,
   IconInfoCircle,
+  IconPlusCircle,
   IconRefreshCw,
   IconSend,
   IconSparkles,
@@ -609,7 +610,7 @@ export function Assistant() {
       />
 
       <div
-        className="flex min-h-[500px] flex-col md:flex-row overflow-hidden rounded-card border border-line bg-surface shadow-xs"
+        className="flex min-h-[500px] flex-col md:flex-row overflow-hidden rounded-card border border-line bg-surface"
         style={{ height: 'calc(100vh - 210px)' }}
       >
         {/* Sidebar: Conversation History */}
@@ -623,12 +624,9 @@ export function Assistant() {
             <button
               type="button"
               onClick={handleNewChat}
-              className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-brand px-3 py-2 text-[12.5px] font-semibold text-white shadow-2xs hover:bg-brand-strong transition"
+              className="flex-1 flex items-center justify-center gap-2 rounded-ctl bg-brand px-3 py-2 text-[12.5px] font-semibold text-white hover:bg-brand-strong transition"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
+              <IconPlusCircle size={15} strokeWidth={2.2} />
               <span>{t('assistant.newChat')}</span>
             </button>
             <button
@@ -672,9 +670,9 @@ export function Assistant() {
                   key={c.id}
                   type="button"
                   onClick={() => handleSelectConversation(c.id)}
-                  className={`w-full text-left rounded-xl px-3 py-2.5 transition flex flex-col gap-0.5 border ${
+                  className={`w-full text-left rounded-ctl px-3 py-2.5 transition flex flex-col gap-0.5 border ${
                     isSelected
-                      ? 'border-brand/40 bg-brand-soft text-brand-strong font-medium shadow-2xs'
+                      ? 'border-brand/40 bg-brand-soft text-brand-strong font-medium'
                       : 'border-transparent text-ink hover:bg-surface hover:border-line'
                   }`}
                 >
@@ -728,7 +726,7 @@ export function Assistant() {
                   <IconHistory size={15} />
                 </button>
               )}
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft shadow-2xs">
+              <span className="flex h-8 w-8 items-center justify-center rounded-ctl bg-brand-soft">
                 <IconChat size={16} className="text-brand" />
               </span>
               <div>
@@ -756,15 +754,12 @@ export function Assistant() {
                   onClick={handleNewChat}
                   className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-muted hover:border-brand hover:text-ink transition"
                 >
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <line x1="12" y1="5" x2="12" y2="19" />
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                  </svg>
+                  <IconPlusCircle size={12} strokeWidth={2.2} />
                   <span>{t('assistant.newChat')}</span>
                 </button>
               )}
               {isQuotaLocked && (
-                <div className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11.5px] font-medium text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+                <div className="flex items-center gap-1.5 rounded-ctl border border-warn-border bg-warn-soft px-2.5 py-1 text-[11.5px] font-medium text-warn-deep">
                   <IconClock size={13} />
                   <span>{t('assistant.errors.quotaCountdown', { time: formatLocalTime(quotaLockedUntil ?? undefined) })}</span>
                 </div>
@@ -792,7 +787,7 @@ export function Assistant() {
                     <div className={`flex flex-col gap-2 ${isUser ? 'max-w-[80%]' : 'max-w-[88%]'}`}>
                       {/* Bubble */}
                       <div
-                        className={`rounded-card px-4 py-3 text-[13.5px] leading-relaxed shadow-2xs ${
+                        className={`rounded-card px-4 py-3 text-[13.5px] leading-relaxed ${
                           isUser
                             ? 'rounded-tr-xs bg-brand text-white'
                             : 'rounded-tl-xs border border-line bg-canvas text-ink'
@@ -870,7 +865,7 @@ export function Assistant() {
             {/* Pending search indicator */}
             {pending && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-2.5 rounded-card rounded-tl-xs border border-line bg-canvas px-4 py-3 shadow-2xs">
+                <div className="flex items-center gap-2.5 rounded-card rounded-tl-xs border border-line bg-canvas px-4 py-3">
                   <span className="h-4 w-4 animate-[spin360_.7s_linear_infinite] rounded-full border-2 border-line border-t-brand" />
                   <span className="text-[12.5px] font-medium text-muted">{t('assistant.searching')}</span>
                 </div>
@@ -879,13 +874,13 @@ export function Assistant() {
 
             {/* Isolated Error Banner */}
             {errorState && (
-              <div className="my-1 rounded-xl border border-rose-300 bg-rose-50 p-3.5 text-rose-900 shadow-2xs dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
+              <div className="my-1 rounded-card border border-bad-border bg-bad-soft p-3.5 text-bad-deep">
                 <div className="flex items-start gap-2.5">
-                  <IconAlertTriangle size={18} className="text-rose-600 shrink-0 mt-0.5" />
+                  <IconAlertTriangle size={18} className="text-bad shrink-0 mt-0.5" />
                   <div className="flex-1">
                     <div className="text-[13px] font-semibold">{errorState.message}</div>
                     {errorState.code && (
-                      <div className="mt-0.5 tabular-nums text-[11px] text-rose-700/80 dark:text-rose-300/80">
+                      <div className="mt-0.5 tabular-nums text-[11px] text-bad-deep/80">
                         Mã lỗi: {errorState.code} {errorState.status ? `(${errorState.status})` : ''}
                       </div>
                     )}
@@ -895,7 +890,7 @@ export function Assistant() {
                           type="button"
                           onClick={handleRetryFailed}
                           disabled={pending}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-[11.5px] font-semibold text-white hover:bg-rose-700 disabled:opacity-50 transition"
+                          className="inline-flex items-center gap-1.5 rounded-ctl bg-bad px-3 py-1.5 text-[11.5px] font-semibold text-white hover:bg-bad-strong disabled:opacity-50 transition"
                         >
                           <IconRefreshCw size={12} />
                           <span>{t('assistant.errors.retry')}</span>
@@ -903,7 +898,7 @@ export function Assistant() {
                         <button
                           type="button"
                           onClick={() => setErrorState(null)}
-                          className="rounded-lg px-2.5 py-1.5 text-[11.5px] font-medium text-rose-800 hover:bg-rose-100 dark:text-rose-200 dark:hover:bg-rose-900/40 transition"
+                          className="rounded-ctl px-2.5 py-1.5 text-[11.5px] font-medium text-bad-deep hover:bg-bad-soft-hover transition"
                         >
                           {t('assistant.errors.dismiss')}
                         </button>
@@ -914,7 +909,7 @@ export function Assistant() {
                         <button
                           type="button"
                           onClick={handleNewChat}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[11.5px] font-semibold text-white hover:bg-brand-strong transition"
+                          className="inline-flex items-center gap-1.5 rounded-ctl bg-brand px-3 py-1.5 text-[11.5px] font-semibold text-white hover:bg-brand-strong transition"
                         >
                           <span>{t('assistant.newChat')}</span>
                         </button>
@@ -924,7 +919,7 @@ export function Assistant() {
                   <button
                     type="button"
                     onClick={() => setErrorState(null)}
-                    className="text-rose-500 hover:text-rose-700 transition"
+                    className="text-bad hover:text-bad-strong transition"
                     aria-label={t('assistant.errors.dismiss')}
                   >
                     <IconX size={15} />
@@ -943,7 +938,7 @@ export function Assistant() {
                 <button
                   type="button"
                   onClick={() => setLibraryOpen(true)}
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-brand/35 bg-brand-soft px-3 py-1 text-[11.5px] font-semibold text-brand hover:border-brand hover:bg-brand hover:text-white transition shadow-2xs cursor-pointer shrink-0"
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-brand/35 bg-brand-soft px-3 py-1 text-[11.5px] font-semibold text-brand hover:border-brand hover:bg-brand hover:text-white transition cursor-pointer shrink-0"
                 >
                   <IconSparkles size={13} className="text-brand group-hover:text-white transition" />
                   <span>{t('assistant.promptLibrary.openBtn', { defaultValue: 'Thư viện câu hỏi & Đáp án chuẩn (21 ca)' })}</span>
@@ -1003,7 +998,7 @@ export function Assistant() {
                 type="button"
                 onClick={() => ask(input)}
                 disabled={pending || !input.trim() || isQuotaLocked}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-2xs hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-40 transition"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-ctl bg-brand text-white hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-40 transition"
                 aria-label={t('assistant.send')}
               >
                 <IconSend size={16} />

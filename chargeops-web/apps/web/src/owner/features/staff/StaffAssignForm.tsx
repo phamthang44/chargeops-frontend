@@ -94,7 +94,7 @@ export function StaffAssignForm({ stations }: StaffAssignFormProps) {
   }, []);
 
   return (
-    <Card className="p-[18px] shadow-subtle flex flex-col gap-4">
+    <Card className="p-[18px] flex flex-col gap-4">
       <div className="flex items-center justify-between border-b border-hairline pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-owner-soft text-owner">
@@ -164,7 +164,7 @@ export function StaffAssignForm({ stations }: StaffAssignFormProps) {
                     onClick={() => setNote(isSelected ? '' : preset)}
                     className={`rounded-lg px-2.5 py-1 text-[11px] transition-all border ${
                       isSelected
-                        ? 'bg-owner-soft text-owner font-bold border-owner/40 shadow-xs'
+                        ? 'bg-owner-soft text-owner font-bold border-owner/40'
                         : 'bg-surface-2 text-muted border-hairline hover:border-owner/30 hover:text-ink hover:bg-surface-3'
                     }`}
                   >
@@ -307,7 +307,7 @@ const EmailSearchInput = memo(function EmailSearchInput({
             <IconAlertCircle size={12} />
           </span>
         ) : isValidEmail && lookupStatus === 'ELIGIBLE' ? (
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-good text-white shadow-xs">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-good text-white">
             <IconCheck size={11} strokeWidth={3} />
           </span>
         ) : isValidEmail && lookupStatus && lookupStatus !== 'ELIGIBLE' ? (

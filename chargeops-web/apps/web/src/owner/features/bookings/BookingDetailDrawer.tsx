@@ -10,7 +10,7 @@ import {
   formatVnd,
   useApi,
 } from '@chargeops/api';
-import { Button, Drawer, Skeleton, StatusPill } from '@chargeops/ui';
+import { Button, CodeText, Drawer, Skeleton, StatusPill } from '@chargeops/ui';
 import { OwnerCancelBookingModal } from './OwnerCancelBookingModal';
 import { OwnerAdmitFailureModal } from './OwnerAdmitFailureModal';
 import { ServiceFailureDecisionsCard } from './ServiceFailureDecisionsCard';
@@ -79,10 +79,13 @@ export function BookingDetailDrawer({
           isLoading || !booking || !meta ? (
             <span className="tabular-nums text-[16px] font-bold">{t('bookings.drawer.loading', 'Đang tải...')}</span>
           ) : (
-            <>
-              <span className="tabular-nums text-[16px] font-bold">{booking.bookingCode || booking.bookingId}</span>
-              <StatusPill tone={meta.tone} label={statusLabel} />
-            </>
+            <div className="flex min-w-0 flex-col gap-1">
+              <span className="truncate text-[16px] font-bold text-ink">{booking.driverDisplayName}</span>
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <CodeText className="relative" value={booking.bookingCode || booking.bookingId} size="md" tone="ink" />
+                <StatusPill tone={meta.tone} label={statusLabel} />
+              </div>
+            </div>
           )
         }
         footer={
@@ -340,9 +343,9 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 function Policy({ left, right, cls }: { left: string; right: string; cls: string }) {
   return (
-    <div className="flex justify-between">
-      <span>{left}</span>
-      <span className={`font-semibold ${cls}`}>{right}</span>
+    <div className="flex justify-between gap-3">
+      <span className="min-w-0">{left}</span>
+      <span className={`shrink-0 text-right font-semibold ${cls}`}>{right}</span>
     </div>
   );
 }

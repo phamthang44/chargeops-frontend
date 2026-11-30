@@ -343,7 +343,7 @@
       "defaultConnectorCode": "Cổng sạc",
       "verifiedDriver": "Tài xế đã xác thực",
       "fixedRate": "Giá gói cố định",
-      "paymentMethod": "THANH TOÁN · {{method}}",
+      "paymentMethod": "Thanh toán · {{method}}",
       "paymentStatus": "Trạng thái thanh toán:",
       "collectedAmount": "Đã thu:",
       "refundObligationTitle": "Nghĩa vụ hoàn tiền",
@@ -433,7 +433,7 @@
     "estEnergy": "Năng lượng ước tính",
     "total": "Tổng",
     "refundedLabel": "Hồ sơ hoàn{{percent}}",
-    "refundPolicy": "CHÍNH SÁCH HỦY & HOÀN TIỀN (v4.9)",
+    "refundPolicy": "Chính sách hủy & hoàn tiền (v4.9)",
     "policyGrace": "Trong 10 phút sau thanh toán (trước giờ sạc)",
     "refundGrace": "Nghĩa vụ hoàn 100% giá gói",
     "policyAfterGrace": "Sau 10 phút / Không đến trạm (No-show)",
@@ -523,7 +523,7 @@
       "eyebrow": "Cổng sạc",
       "title": "Không thể tải danh sách cổng sạc"
     },
-    "description": "Loại đầu cắm & công suất do Quản trị viên cấp — chỉ đọc. Bạn chỉnh được tên, khu vực và trạng thái. Nhấp một Trụ sạc để xem chi tiết.",
+    "description": "Loại đầu cắm & công suất do Quản trị viên cấp (chỉ đọc). Bạn chỉnh được tên, khu vực và trạng thái. Nhấp một Trụ sạc để xem chi tiết.",
     "noZone": "Chưa ghi chú vị trí",
     "ports": "cổng sạc",
     "createdAt": "Tạo ngày",
@@ -890,7 +890,7 @@
         "viewHistory": "Xem lịch sử thay đổi",
         "copyMondayTooltip": "Sao chép khung giờ Thứ 2 cho tất cả các ngày khác",
         "copyMonday": "Sao chép T2 cho cả tuần",
-        "is247": "✓ Đang mở 24/7",
+        "is247": "Đang mở 24/7",
         "activeSchedule": "Đang áp dụng",
         "effectiveFrom": "Có hiệu lực từ:",
         "defaultSchedule": "Đang áp dụng lịch mặc định hệ thống",
@@ -1306,7 +1306,7 @@
       "hardware": {
         "title": "Trụ sạc & Cổng sạc (Connectors)",
         "subtitle": "Danh sách trụ sạc được quản trị viên cấp phát cho trạm này.",
-        "manageBtn": "Quản lý chi tiết Trụ sạc →",
+        "manageBtn": "Quản lý chi tiết Trụ sạc",
         "emptyTitle": "Chưa có trụ sạc nào",
         "emptyDesc": "Trạm chưa được quản trị viên cấp phát trụ sạc hoặc đang chờ kích hoạt phần cứng.",
         "connectorAvailable": "Sẵn sàng",
@@ -1316,7 +1316,7 @@
       "hours": {
         "title": "Giờ mở cửa hoạt động",
         "subtitle": "Khung giờ trạm mở cửa tiếp nhận tài xế đến sạc.",
-        "configBtn": "Cấu hình giờ & giá →"
+        "configBtn": "Cấu hình giờ & giá"
       },
       "amenities": {
         "title": "Tiện ích xung quanh trạm",
@@ -1325,7 +1325,7 @@
       "license": {
         "title": "Giấy phép Vận hành",
         "subtitle": "Gói dịch vụ nền tảng duy trì kết nối & khả năng hiển thị trạm cho tài xế.",
-        "manageBtn": "Quản lý Giấy phép →",
+        "manageBtn": "Quản lý Giấy phép",
         "plan": "Gói {{plan}}",
         "startDate": "Ngày bắt đầu hiệu lực:",
         "expiryDate": "Ngày hết hạn:",
@@ -1337,16 +1337,16 @@
         "rule1": "1. Trạng thái Trạm được Duyệt",
         "rule2": "2. Gói giấy phép còn hiệu lực",
         "rule3": "3. Trụ sạc sẵn sàng tiếp nhận đặt chỗ",
-        "pass": "✓ Đạt",
-        "fail": "✗ Chưa đạt",
-        "missing": "✗ Chưa có",
-        "hasChargers": "✓ Có {{count}} trụ",
-        "noChargers": "✗ Chưa có trụ"
+        "pass": "Đạt",
+        "fail": "Chưa đạt",
+        "missing": "Chưa có",
+        "hasChargers": "Có {{count}} trụ",
+        "noChargers": "Chưa có trụ"
       },
       "staff": {
         "title": "Nhân viên Phụ trách Trạm",
         "subtitle": "Danh sách nhân viên được phân quyền vận hành và hỗ trợ tài xế tại trạm.",
-        "inviteBtn": "Mời nhân viên mới →",
+        "inviteBtn": "Mời nhân viên mới",
         "emptyTitle": "Chưa có nhân viên phụ trách",
         "emptyDesc": "Trạm chưa được gán nhân viên vận hành nào. Bạn có thể phân công nhân viên từ trang Quản lý nhân viên.",
         "revokedBadge": "Đã thu hồi"

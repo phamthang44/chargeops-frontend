@@ -6,9 +6,10 @@ import {
   formatVnd,
   type OwnerBookingListItem,
 } from '@chargeops/api';
-import { EmptyState, StatusPill } from '@chargeops/ui';
+import { CodeText, EmptyState, StatusPill } from '@chargeops/ui';
 
-const GRID = '0.9fr 1.1fr 1.1fr 0.8fr 1fr 0.7fr 0.9fr 0.8fr';
+/** Code column is fixed: CodeText keeps any code (23-char backend code, 36-char UUID) to ~13 glyphs + copy button. */
+const GRID = '124px 1.2fr 1.1fr 0.8fr 1fr 0.7fr 0.9fr 0.8fr';
 
 /** Desktop bookings table (BKG-047 / FE-15). Click a row to open the detail drawer. */
 export function BookingTable({
@@ -57,9 +58,11 @@ export function BookingTable({
               className="grid cursor-pointer items-center border-b border-hairline px-4 py-3 text-[12.5px] font-medium hover:bg-row-hover"
               style={{ gridTemplateColumns: GRID }}
             >
-              <span className="tabular-nums text-[11.5px] font-semibold text-brand">{b.bookingCode || b.bookingId}</span>
-              <span className="truncate font-semibold">{b.driverDisplayName}</span>
-              <span className="truncate text-muted">{b.stationName}</span>
+              <span className="min-w-0 pr-2">
+                <CodeText className="relative" value={b.bookingCode || b.bookingId} tone="brand" />
+              </span>
+              <span className="truncate pr-2 font-semibold">{b.driverDisplayName}</span>
+              <span className="truncate pr-2 text-muted">{b.stationName}</span>
               <span className="text-muted">{b.connectorCode || b.connectorId}</span>
               <span className="text-muted">
                 {formatTimeVn(b.startAt)}–{formatTimeVn(b.endAt)}

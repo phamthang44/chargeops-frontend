@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  IconArrowUpRight,
   IconBook,
   IconCheck,
   IconCopy,
@@ -394,7 +395,7 @@ export function PolicyPromptLibraryModal({
           <div className="flex flex-col gap-3.5 border-b border-line bg-surface/70 px-4 py-4 sm:px-6 sm:py-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand shadow-xs">
+                <div className="flex h-10 w-10 items-center justify-center rounded-ctl bg-brand-soft text-brand">
                   <IconBook size={20} />
                 </div>
                 <div>
@@ -456,7 +457,7 @@ export function PolicyPromptLibraryModal({
                     onClick={() => setSelectedCategory(cat.key)}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium transition cursor-pointer ${
                       isActive
-                        ? 'bg-brand text-white shadow-xs'
+                        ? 'bg-brand text-white'
                         : 'border border-line bg-surface text-muted hover:border-brand/40 hover:text-ink'
                     }`}
                   >
@@ -490,7 +491,7 @@ export function PolicyPromptLibraryModal({
                   return (
                     <div
                       key={item.id}
-                      className="group relative flex h-full flex-col justify-between rounded-card border border-line bg-surface p-3.5 shadow-2xs transition-all duration-300 hover:border-brand/50 hover:shadow-xs"
+                      className="group relative flex h-full flex-col justify-between rounded-card border border-line bg-surface p-3.5 transition-colors hover:border-brand/50"
                     >
                       <div>
                         {/* Card Top: Tag + Category + ID */}
@@ -511,12 +512,12 @@ export function PolicyPromptLibraryModal({
                           </p>
 
                           {/* Ground Truth Answer (Cheat Sheet - 0 Token) */}
-                          <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-2.5 text-[11.5px] leading-relaxed text-emerald-900 dark:text-emerald-300">
-                            <div className="mb-1 flex items-center gap-1 font-medium text-[12px] text-emerald-700 dark:text-emerald-400">
+                          <div className="rounded-ctl border border-good/25 bg-good-soft/50 p-2.5 text-[11.5px] leading-relaxed text-ink">
+                            <div className="mb-1 flex items-center gap-1 font-medium text-[12px] text-good-deep">
                               <IconCheck size={12} strokeWidth={2.5} />
                               <span>{isEn ? 'Ground-Truth Policy' : 'Đáp án chuẩn v4.9'}</span>
                             </div>
-                            <p className="font-sans font-medium text-ink/90 dark:text-emerald-100">
+                            <p className="font-sans font-medium text-ink">
                               {answerText}
                             </p>
                           </div>
@@ -527,10 +528,10 @@ export function PolicyPromptLibraryModal({
                           <button
                             type="button"
                             onClick={(e) => handleCopy(e, item)}
-                            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-medium text-muted hover:bg-surface-2 hover:text-ink transition"
+                            className="inline-flex items-center gap-1.5 rounded-ctl px-2 py-1 text-[11px] font-medium text-muted hover:bg-surface-2 hover:text-ink transition"
                             title={isEn ? 'Copy question' : 'Sao chép câu hỏi'}
                           >
-                            {isCopied ? <IconCheck size={12} className="text-emerald-600" /> : <IconCopy size={12} />}
+                            {isCopied ? <IconCheck size={12} className="text-good" /> : <IconCopy size={12} />}
                             <span>{isCopied ? (isEn ? 'Copied' : 'Đã sao chép') : (isEn ? 'Copy' : 'Sao chép')}</span>
                           </button>
 
@@ -541,8 +542,8 @@ export function PolicyPromptLibraryModal({
                             className="group/btn inline-flex items-center gap-2 rounded-full bg-brand-soft pl-3 pr-1 py-1 text-[11.5px] font-semibold text-brand hover:bg-brand hover:text-white disabled:opacity-50 transition-all cursor-pointer"
                           >
                             <span>{isEn ? 'Ask Bot Live' : 'Hỏi Chatbot'}</span>
-                            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-brand shadow-2xs group-hover/btn:bg-white/20 group-hover/btn:text-white group-hover/btn:scale-105 transition">
-                              <span className="text-[12px] leading-none">↗</span>
+                            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-brand group-hover/btn:bg-white/20 group-hover/btn:text-white group-hover/btn:scale-105 transition">
+                              <IconArrowUpRight size={13} strokeWidth={2} />
                             </div>
                           </button>
                         </div>

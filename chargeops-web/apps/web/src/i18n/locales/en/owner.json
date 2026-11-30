@@ -343,7 +343,7 @@
       "defaultConnectorCode": "Connector",
       "verifiedDriver": "Verified Driver",
       "fixedRate": "Fixed rate package",
-      "paymentMethod": "PAYMENT · {{method}}",
+      "paymentMethod": "Payment · {{method}}",
       "paymentStatus": "Payment status:",
       "collectedAmount": "Collected:",
       "refundObligationTitle": "Refund obligation",
@@ -433,7 +433,7 @@
     "estEnergy": "Est. Energy",
     "total": "Total",
     "refundedLabel": "Refund record{{percent}}",
-    "refundPolicy": "CANCELLATION & REFUND POLICY (v4.9)",
+    "refundPolicy": "Cancellation & refund policy (v4.9)",
     "policyGrace": "Within 10 mins post-payment (before slot start)",
     "refundGrace": "100% package-price refund obligation",
     "policyAfterGrace": "After 10 mins / No-show",
@@ -523,7 +523,7 @@
       "eyebrow": "Connectors",
       "title": "Could not load the connector list"
     },
-    "description": "Connector type & power are provisioned by Admin — read-only. You can edit names, zone labels, and status. Click a Charge Point row to view details.",
+    "description": "Connector type & power are provisioned by Admin (read-only). You can edit names, zone labels, and status. Click a Charge Point row to view details.",
     "noZone": "No zone specified",
     "ports": "connectors",
     "createdAt": "Created at",
@@ -890,7 +890,7 @@
         "viewHistory": "View History",
         "copyMondayTooltip": "Copy Monday hours to all other days",
         "copyMonday": "Copy Mon to All",
-        "is247": "✓ Open 24/7",
+        "is247": "Open 24/7",
         "activeSchedule": "Active Now",
         "effectiveFrom": "Effective since:",
         "defaultSchedule": "Using system default schedule",
@@ -1306,7 +1306,7 @@
       "hardware": {
         "title": "Hardware & Connectors",
         "subtitle": "List of charge points provisioned by administrators for this station.",
-        "manageBtn": "Manage Chargers →",
+        "manageBtn": "Manage Chargers",
         "emptyTitle": "No charge points provisioned",
         "emptyDesc": "Station has not been provisioned charge points yet or is awaiting activation.",
         "connectorAvailable": "Available",
@@ -1316,7 +1316,7 @@
       "hours": {
         "title": "Operating Hours",
         "subtitle": "Station opening hours accepting drivers for charging.",
-        "configBtn": "Configure Hours & Pricing →"
+        "configBtn": "Configure Hours & Pricing"
       },
       "amenities": {
         "title": "Station Amenities",
@@ -1325,7 +1325,7 @@
       "license": {
         "title": "Operating License",
         "subtitle": "Platform service plan maintaining station connectivity & driver visibility.",
-        "manageBtn": "Manage License →",
+        "manageBtn": "Manage License",
         "plan": "{{plan}}",
         "startDate": "Effective Date:",
         "expiryDate": "Expiration Date:",
@@ -1337,16 +1337,16 @@
         "rule1": "1. Station Approval Status",
         "rule2": "2. Active License Subscription",
         "rule3": "3. Chargers Ready for Booking",
-        "pass": "✓ Passed",
-        "fail": "✗ Not Passed",
-        "missing": "✗ Missing",
-        "hasChargers": "✓ {{count}} chargers",
-        "noChargers": "✗ No chargers"
+        "pass": "Passed",
+        "fail": "Not Passed",
+        "missing": "Missing",
+        "hasChargers": "{{count}} chargers",
+        "noChargers": "No chargers"
       },
       "staff": {
         "title": "Station Staff Members",
         "subtitle": "Staff assigned to operate station and assist drivers.",
-        "inviteBtn": "Invite New Staff →",
+        "inviteBtn": "Invite New Staff",
         "emptyTitle": "No staff assigned",
         "emptyDesc": "No staff assigned yet. You can assign staff from the Staff Management page.",
         "revokedBadge": "Revoked"

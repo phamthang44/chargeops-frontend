@@ -265,7 +265,11 @@ export function Dashboard() {
             className="bg-surface px-4 py-3 text-left hover:bg-surface-2 focus-visible:outline-offset-[-2px]">
             <span className="block text-[12px] font-medium text-muted">{label}</span>
             <span className="mt-0.5 block text-[20px] font-semibold tabular-nums text-ink">
-              {summaryQ.isLoading ? <Skeleton className="h-7 w-12" /> : value ?? 0}
+              {summaryQ.isLoading ? (
+                <span className="inline-block h-7 w-12 animate-pulse rounded-md bg-chip" aria-hidden="true" />
+              ) : (
+                value ?? 0
+              )}
             </span>
             <span className="mt-1 inline-flex items-center gap-1 text-[12px] text-brand">
               {link ? t('dashboard.queues.viewAll') : t('dashboard.kpi.clickToFocus')}

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useIsFetching, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApi, type OwnerDashboardAttentionKind, type OwnerDashboardPeriod } from '@chargeops/api';
@@ -145,10 +145,7 @@ export function OwnerDashboard() {
     stationRows.error ||
     attention.error ||
     (!stationId ? summary.error : undefined);
-  const queryClient = useQueryClient();
-  const financeFetching = useIsFetching({ queryKey: ['owner-finance-analytics'] }) > 0;
   const isRefreshing =
-    financeFetching ||
     activity.isFetching ||
     stationRows.isFetching ||
     attention.isFetching ||
@@ -161,7 +158,6 @@ export function OwnerDashboard() {
       stationRows.refetch(),
       attention.refetch(),
       bookings.refetch(),
-      queryClient.refetchQueries({ queryKey: ['owner-finance-analytics'], type: 'active' }),
       ...(!stationId ? [summary.refetch()] : []),
     ]);
   };

@@ -14,6 +14,8 @@ import {
   Button,
   Card,
   FilterTabs,
+  IconChevronDown,
+  IconChevronUp,
   IconInfo,
   IconInfoCircle,
   IconRefreshCw,
@@ -282,7 +284,11 @@ export function TicketsPage({
         >
           <IconInfo size={14} className="text-brand" />
           <span>{t('statusExplains.title', 'Ý nghĩa các trạng thái sự cố & Quy trình xử lý')}</span>
-          <span className="text-[10px] text-faint">({showStatusGuide ? '▲' : '▼'})</span>
+          {showStatusGuide ? (
+            <IconChevronUp size={13} className="text-faint" aria-hidden="true" />
+          ) : (
+            <IconChevronDown size={13} className="text-faint" aria-hidden="true" />
+          )}
         </button>
 
         {showStatusGuide && (

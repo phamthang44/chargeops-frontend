@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 export interface SidePanelRow {
   label: string;
   value: string;
+  /** Optional icon rendered alongside the value. */
+  valueIcon?: ReactNode;
   /** Dot colour class before the label, e.g. "bg-good". */
   dotClass?: string;
   /** Value colour class, defaults to ink. */
@@ -11,7 +13,8 @@ export interface SidePanelRow {
 
 export interface SidePanelProps {
   title: string;
-  link?: ReactNode;
+  link?: string;
+  linkIcon?: ReactNode;
   onLink?: () => void;
   bigNum?: string;
   bigClass?: string;
@@ -24,6 +27,7 @@ export interface SidePanelProps {
 export function SidePanel({
   title,
   link,
+  linkIcon,
   onLink,
   bigNum,
   bigClass = 'text-ink',
@@ -39,8 +43,12 @@ export function SidePanel({
           {title}
         </div>
         {link && (
-          <span onClick={onLink} className="cursor-pointer text-[11.5px] font-semibold text-brand">
-            {link}
+          <span
+            onClick={onLink}
+            className="inline-flex cursor-pointer items-center gap-1 text-[11.5px] font-semibold text-brand"
+          >
+            <span>{link}</span>
+            {linkIcon}
           </span>
         )}
       </div>
@@ -58,7 +66,10 @@ export function SidePanel({
             {r.dotClass && <span className={`h-[7px] w-[7px] rounded-[2px] ${r.dotClass}`} />}
             {r.label}
           </span>
-          <span className={`font-semibold ${r.valueClass ?? ''}`}>{r.value}</span>
+          <span className={`inline-flex items-center gap-1 font-semibold ${r.valueClass ?? ''}`}>
+            {r.valueIcon}
+            {r.value}
+          </span>
         </div>
       ))}
     </div>

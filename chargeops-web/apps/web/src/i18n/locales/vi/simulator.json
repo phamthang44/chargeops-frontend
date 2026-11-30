@@ -126,6 +126,7 @@
       "title": "Đồng bộ nhanh từ Mobile App / Mã trụ",
       "placeholder": "Dán mã hoặc tìm kiếm (vd: ST-1201-CP-04 C-01, UUID...)",
       "button": "Đồng bộ",
+      "clear": "Xóa",
       "pasteClipboard": "Dán từ Clipboard",
       "pasteTooltip": "Dán nhanh nội dung từ Clipboard và đồng bộ ngay"
     },

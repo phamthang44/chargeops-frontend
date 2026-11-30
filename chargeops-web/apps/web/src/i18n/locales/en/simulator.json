@@ -126,6 +126,7 @@
       "title": "Quick Sync from Mobile App / Charger Code",
       "placeholder": "Paste code or search (e.g., ST-1201-CP-04 C-01, UUID...)",
       "button": "Sync",
+      "clear": "Clear",
       "pasteClipboard": "Paste from Clipboard",
       "pasteTooltip": "Quick paste content from Clipboard and sync immediately"
     },

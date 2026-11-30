@@ -5,6 +5,7 @@ import { formatTimeVn, useApi, type OwnerOperationsSummary } from '@chargeops/ap
 import {
   Button,
   IconArrowRight,
+  IconCheck,
   IconRefreshCw,
   KpiCard,
   PageHeader,
@@ -173,18 +174,15 @@ function DashboardBody({ data }: { data: OwnerOperationsSummary }) {
   if (actionRows.length === 0) {
     actionRows.push({
       label: t('panel.noActionItems', { defaultValue: 'Không có việc tồn đọng' }),
-      value: '✓',
+      value: '',
+      valueIcon: <IconCheck size={14} aria-hidden="true" />,
       dotClass: 'bg-good',
       valueClass: 'text-good',
     });
   }
 
-  const allLinkNode = (
-    <span className="inline-flex items-center gap-1">
-      <span>{t('panel.allLink', { defaultValue: 'Xem tất cả' })}</span>
-      <IconArrowRight size={12} />
-    </span>
-  );
+  const allLinkText = t('panel.allLink', { defaultValue: 'Xem tất cả' });
+  const allLinkIcon = <IconArrowRight size={12} aria-hidden="true" />;
 
   return (
     <>
@@ -337,13 +335,15 @@ function DashboardBody({ data }: { data: OwnerOperationsSummary }) {
       <div className="grid gap-[13px] lg:grid-cols-2">
         <SidePanel
           title={t('panel.upcomingBookings', { defaultValue: 'Lịch đặt sắp tới' })}
-          link={allLinkNode}
+          link={allLinkText}
+          linkIcon={allLinkIcon}
           onLink={() => navigate('/owner/bookings')}
           rows={upcomingRows}
         />
         <SidePanel
           title={t('panel.actionItems', { defaultValue: 'Việc cần xử lý' })}
-          link={allLinkNode}
+          link={allLinkText}
+          linkIcon={allLinkIcon}
           onLink={() => {
             if (stations.pendingApproval > 0) {
               navigate('/owner/stations?status=PENDING_APPROVAL');

@@ -74,7 +74,7 @@ export function BaseConfigStep({
                 >
                   <span>{t('pricing.steps.step1.durationVal', { minutes: m, defaultValue: `${m} phút` })}</span>
                   {isLocked && (
-                    <span className="block text-[10px] font-medium text-amber-500 mt-0.5 tracking-tight">
+                    <span className="block text-[10px] font-medium text-warn mt-0.5 tracking-tight">
                       {t('pricing.steps.step1.lockedNotice', { defaultValue: '(Tạm khóa)' })}
                     </span>
                   )}
@@ -84,8 +84,8 @@ export function BaseConfigStep({
           </div>
 
           {/* Warning for unverified 90m duration */}
-          <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-amber-600 dark:text-amber-400">
-            <IconAlertTriangle size={14} className="shrink-0 text-amber-500" />
+          <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-warn">
+            <IconAlertTriangle size={14} className="shrink-0 text-warn" />
             <span>
               {t('pricing.steps.step1.lockedWarning', {
                 defaultValue: 'Mốc 90 phút chưa được kiểm chứng vận hành thực tế nên tạm thời bị khóa.',

@@ -799,7 +799,7 @@
     "stats": {
       "chargePoints": "Total chargers",
       "total": "Total connectors",
-      "available": "AVAILABLE",
+      "available": "Available",
       "inuse": "In use",
       "offline": "OFFLINE",
       "incidents": "Active incidents",

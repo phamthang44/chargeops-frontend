@@ -19,6 +19,7 @@ import {
   IconChevronDown,
   IconChevronRight,
   IconPin,
+  IconRefreshCw,
   MetricStrip,
   Skeleton,
 } from '@chargeops/ui';
@@ -48,6 +49,8 @@ export function OwnerFinanceCharts({ stationId, period, onSelectStation }: Owner
   const locale = i18n.language.startsWith('en') ? 'en-US' : 'vi-VN';
   // Same money format as every other owner screen (formatVnd from @chargeops/api).
   const money = (value: number) => formatVnd(value);
+  const signedGross = (value: number) => (value > 0 ? `+${money(value)}` : money(value));
+  const signedRefund = (value: number) => (value > 0 ? `−${money(value)}` : money(value));
   const date = (value: string) =>
     new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' }).format(
       new Date(`${value}T12:00:00+07:00`),
@@ -60,8 +63,7 @@ export function OwnerFinanceCharts({ stationId, period, onSelectStation }: Owner
   return (
     <section aria-labelledby="owner-finance-title" className="space-y-4">
       {/* Section Header */}
-      {/* No refresh button here: the page header's refresh also refetches this report (one per screen). */}
-      <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 id="owner-finance-title" className="text-base sm:text-lg font-semibold text-ink">
@@ -73,6 +75,19 @@ export function OwnerFinanceCharts({ stationId, period, onSelectStation }: Owner
           <p className="max-w-3xl text-xs sm:text-sm text-muted leading-relaxed">
             {t('finance.description')}
           </p>
+        </div>
+
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <Button
+            variant="secondary"
+            accent="owner"
+            size="sm"
+            onClick={() => void report.refetch()}
+            disabled={report.isFetching}
+            icon={<IconRefreshCw size={14} className={report.isFetching ? 'animate-spin' : ''} />}
+          >
+            {report.isFetching ? t('actions.refreshing') : t('actions.refresh')}
+          </Button>
         </div>
       </div>
 
@@ -87,13 +102,23 @@ export function OwnerFinanceCharts({ stationId, period, onSelectStation }: Owner
 
           {/* Main Dual Analytics Cards */}
           <div className="grid gap-4 xl:grid-cols-2">
-            <CashFlowCard daily={report.data.daily} money={money} date={date} fullDate={fullDate} t={t} />
+            <CashFlowCard
+              daily={report.data.daily}
+              money={money}
+              signedGross={signedGross}
+              signedRefund={signedRefund}
+              date={date}
+              fullDate={fullDate}
+              t={t}
+            />
             <StationRankingCard
               stations={report.data.stations}
               stationCount={report.data.stationCount}
               selectedStationId={stationId}
               onSelectStation={onSelectStation}
               money={money}
+              signedGross={signedGross}
+              signedRefund={signedRefund}
               t={t}
             />
           </div>
@@ -175,12 +200,16 @@ function FinanceKpis({
 function CashFlowCard({
   daily,
   money,
+  signedGross,
+  signedRefund,
   date,
   fullDate,
   t,
 }: {
   daily: OwnerFinanceAnalytics['daily'];
   money: (n: number) => string;
+  signedGross: (n: number) => string;
+  signedRefund: (n: number) => string;
   date: (s: string) => string;
   fullDate: (s: string) => string;
   t: (key: string, opts?: any) => string;
@@ -223,10 +252,10 @@ function CashFlowCard({
               </span>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="text-owner-deep">
-                  +{money(activeRow.grossVnd)}
+                  {signedGross(activeRow.grossVnd)}
                 </span>
                 <span className="text-warn-deep">
-                  -{money(activeRow.refundedVnd)}
+                  {signedRefund(activeRow.refundedVnd)}
                 </span>
                 <span
                   className={`font-semibold tabular-nums ${
@@ -468,6 +497,8 @@ function StationRankingCard({
   selectedStationId,
   onSelectStation,
   money,
+  signedGross,
+  signedRefund,
   t,
 }: {
   stations: OwnerFinanceAnalytics['stations'];
@@ -475,6 +506,8 @@ function StationRankingCard({
   selectedStationId?: string;
   onSelectStation?: (stationId: string) => void;
   money: (n: number) => string;
+  signedGross: (n: number) => string;
+  signedRefund: (n: number) => string;
   t: (key: string, opts?: any) => string;
 }) {
   const max = Math.max(1, ...stations.map((row) => Math.abs(row.netVnd)));
@@ -539,9 +572,9 @@ function StationRankingCard({
                   {/* Flow breakdown pill */}
                   <div className="mt-1 flex items-center justify-between pl-6 text-[12px] text-muted">
                     <div className="flex items-center gap-1.5 tabular-nums">
-                      <span>+{money(row.grossVnd)}</span>
+                      <span>{signedGross(row.grossVnd)}</span>
                       <span aria-hidden="true">·</span>
-                      <span>-{money(row.refundedVnd)}</span>
+                      <span>{signedRefund(row.refundedVnd)}</span>
                     </div>
                     <span className="tabular-nums text-[11.5px] text-faint">
                       {t('finance.stationShare', { share: barPercent })}

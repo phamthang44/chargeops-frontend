@@ -1005,7 +1005,7 @@
       "ruleName": "Tên quy tắc",
       "namePlaceholder": "VD: Giờ cao điểm tối",
       "applyDays": "Ngày áp dụng",
-      "priceLabel": "GIÁ (đ/kWh)",
+      "priceLabel": "Giá (đ/kWh)",
       "from": "Từ",
       "to": "Đến",
       "validationError": "Vui lòng nhập tên quy tắc, mức giá và khung giờ hợp lệ (HH:mm).",

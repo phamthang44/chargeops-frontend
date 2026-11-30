@@ -185,8 +185,8 @@ export function ScheduleHistoryDrawer({
                 <div className="flex items-center justify-between border-b border-hairline pb-2.5">
                   <div className="flex items-center gap-2">
                     {isActive ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-600 border border-emerald-500/25">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-owner-soft px-2.5 py-0.5 text-[11px] font-bold text-owner-deep border border-owner-border">
+                        <span className="h-1.5 w-1.5 rounded-full bg-owner animate-pulse" />
                         {t('pricing.steps.step2.activeSchedule', { defaultValue: 'Đang áp dụng' })}
                       </span>
                     ) : (
@@ -212,14 +212,14 @@ export function ScheduleHistoryDrawer({
                       </div>
                       <div>
                         <span className="text-faint">{t('pricing.history.validityPeriod', { defaultValue: 'Có hiệu lực đến (không bao gồm):' })}</span>
-                        <div className="font-bold text-emerald-600">
+                        <div className="font-bold text-owner-deep">
                           {item.effectiveTo
                             ? formatDateTimeVn(item.effectiveTo)
                             : t('pricing.history.noScheduledEnd', { defaultValue: 'Chưa có mốc kết thúc' })}
                         </div>
                       </div>
                     </div>
-                    <div className="rounded-[7px] bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-700 leading-snug">
+                    <div className="rounded-[7px] bg-owner-soft px-2.5 py-1 text-[11px] text-owner-deep leading-snug">
                       {item.effectiveTo
                         ? t('pricing.history.activeHintUntil', {
                             effectiveTo: formatDateTimeVn(item.effectiveTo),

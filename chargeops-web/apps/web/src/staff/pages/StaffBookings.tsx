@@ -26,17 +26,16 @@ import { useStaffStation } from '../context/StaffStationContext';
 import { useStaffEquipment } from '../hooks/useStaffEquipment';
 
 const PAGE_SIZE = 20;
-/** Mã · Thời gian · Tài xế · [SĐT] · Cổng · Trạng thái */
-const GRID_WITH_PHONE = 'minmax(130px,0.9fr) 1.3fr 1.1fr 0.85fr 1fr 0.9fr';
-const GRID_NO_PHONE = 'minmax(130px,0.9fr) 1.3fr 1.2fr 1fr 0.9fr';
+/** Mã · Thời gian · Tài xế · Cổng · Trạng thái */
+const GRID = 'minmax(130px,0.9fr) 1.3fr 1.2fr 1fr 0.9fr';
 
 /**
  * BKG-048 operational bookings, scoped to the assigned station and filtered by
  * connector / time window (Ops-05). Read-only: the DTO carries neither money
  * fields nor `driverPhone` (zero-leakage contract), and there is no plate data
- * anywhere yet — so the phone cell is a placeholder and the plate column is
- * omitted entirely instead of shipping an always-empty column. Contacting a
- * driver belongs in a dedicated flow, not in this list.
+ * anywhere yet — so the phone and plate columns are omitted entirely instead of
+ * exposing or hinting at driver contact info. Contacting a driver belongs in a
+ * dedicated flow, not in this list.
  */
 export function StaffBookings() {
   const { t } = useTranslation('staff');
@@ -87,10 +86,6 @@ export function StaffBookings() {
   const rows = bookingsQ.data?.items ?? [];
   const total = bookingsQ.data?.total ?? 0;
   const isFiltered = connectorId !== 'all' || Boolean(from || to);
-  const phoneOf = (b: (typeof rows)[number]) =>
-    (b as { driverPhone?: string | null }).driverPhone?.trim() || '';
-  const hasAnyPhone = rows.some((b) => Boolean(phoneOf(b)));
-  const gridCols = hasAnyPhone ? GRID_WITH_PHONE : GRID_NO_PHONE;
 
   const resetFilters = () => {
     setConnectorId('all');
@@ -187,15 +182,14 @@ export function StaffBookings() {
         <Skeleton className="h-[380px] rounded-card" />
       ) : (
         <Card className="overflow-x-auto p-0">
-          <div className={hasAnyPhone ? 'min-w-[860px]' : 'min-w-[720px]'}>
+          <div className="min-w-[720px]">
             <div
               className="grid bg-surface-2 px-4 py-[11px] text-[12px] font-medium text-muted"
-              style={{ gridTemplateColumns: gridCols }}
+              style={{ gridTemplateColumns: GRID }}
             >
               <span>{t('bookings.table.cols.id')}</span>
               <span>{t('bookings.table.cols.time')}</span>
               <span>{t('bookings.table.cols.driver')}</span>
-              {hasAnyPhone && <span>{t('bookings.table.cols.phone')}</span>}
               <span>{t('bookings.table.cols.connector')}</span>
               <span className="text-center">{t('bookings.table.cols.status')}</span>
             </div>
@@ -205,12 +199,11 @@ export function StaffBookings() {
             ) : (
               rows.map((b) => {
                 const meta = BOOKING_STATUS[b.status] ?? { label: b.status, tone: 'neutral' as const };
-                const phone = phoneOf(b);
                 return (
                   <div
                     key={b.bookingId}
                     className="grid items-center border-b border-hairline px-4 py-3 text-[12.5px] font-medium last:border-b-0 hover:bg-row-hover"
-                    style={{ gridTemplateColumns: gridCols }}
+                    style={{ gridTemplateColumns: GRID }}
                   >
                     <div className="min-w-0">
                       <CodeText value={b.bookingCode || b.bookingId} tone="brand" />
@@ -219,11 +212,6 @@ export function StaffBookings() {
                       {formatDateVn(b.startAt)} · {formatTimeVn(b.startAt)}–{formatTimeVn(b.endAt)}
                     </span>
                     <span className="truncate font-semibold">{b.driverDisplayName || '—'}</span>
-                    {hasAnyPhone && (
-                      <span className="tabular-nums text-muted">
-                        {phone || t('bookings.table.noData')}
-                      </span>
-                    )}
                     <span className="text-muted">{b.connectorCode || b.connectorId}</span>
                     <span className="text-center">
                       <StatusPill tone={meta.tone} label={meta.label} />

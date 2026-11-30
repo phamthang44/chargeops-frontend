@@ -147,7 +147,7 @@ export function LicenseActionModal({
       </div>
 
       <div
-        className={`mt-4 rounded-[9px] p-3 text-[12px] leading-relaxed ${
+        className={`mt-4 rounded-ctl p-3 text-[12px] leading-relaxed ${
           config.tone === 'bad'
             ? 'bg-bad-soft/40 text-bad-deep font-medium'
             : config.tone === 'warn'
@@ -212,7 +212,7 @@ export function LicenseActionModal({
                 'licenses.actionModal.reasonPlaceholder',
                 'Nhập lý do chi tiết hoặc chọn nhanh từ các gợi ý bên trên…'
               )}
-              className={`h-[76px] w-full resize-none rounded-[9px] border px-3 py-2 text-[12.5px] leading-relaxed transition ${
+              className={`h-[76px] w-full resize-none rounded-ctl border px-3 py-2 text-[12.5px] leading-relaxed transition ${
                 err ? 'border-bad bg-bad-soft/10' : 'border-line bg-surface focus:border-brand'
               }`}
             />

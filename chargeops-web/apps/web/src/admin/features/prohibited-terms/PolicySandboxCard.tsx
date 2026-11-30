@@ -44,12 +44,12 @@ export function PolicySandboxCard() {
   };
 
   return (
-    <Card bordered className="h-full bg-surface p-5 shadow-xs rounded-card flex flex-col justify-between border-line">
+    <Card bordered className="h-full bg-surface p-5 rounded-card flex flex-col justify-between border-line">
       <div>
         {/* Header */}
         <div className="flex items-center justify-between border-b border-line/80 pb-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand">
+            <div className="flex h-8 w-8 items-center justify-center rounded-ctl bg-brand-soft text-brand">
               <IconShield size={17} />
             </div>
             <div>
@@ -85,10 +85,10 @@ export function PolicySandboxCard() {
                   setScope(sc.id);
                   setResult(null);
                 }}
-                className={`rounded-lg px-2.5 py-1 text-[11.5px] font-medium transition-all ${
+                className={`rounded-ctl px-2.5 py-1 text-[11.5px] font-medium transition-all ${
                   scope === sc.id
-                    ? 'bg-brand text-white shadow-2xs font-semibold'
-                    : 'bg-surface-2 text-body hover:bg-surface-3 border border-line/70'
+                    ? 'bg-brand text-white font-semibold'
+                    : 'bg-surface-2 text-body hover:bg-chip border border-line/70'
                 }`}
               >
                 {t(`prohibitedTerms.${sc.labelKey}`)}
@@ -117,14 +117,14 @@ export function PolicySandboxCard() {
             }}
             onKeyDown={handleKeyDown}
             placeholder={t('prohibitedTerms.sandbox.inputPlaceholder')}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-[12.5px] text-ink placeholder:text-faint hover:border-line-hover focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 transition-all resize-none shadow-2xs"
+            className="w-full rounded-card border border-line bg-surface px-3 py-2.5 text-[12.5px] text-ink placeholder:text-faint hover:border-line-hover focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 transition-all resize-none"
           />
         </div>
 
         {/* Action Button */}
         <div className="mt-3 flex items-center justify-between">
           <span className="text-[11px] text-muted flex items-center gap-1">
-            <kbd className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-[11.5px] tabular-nums text-muted shadow-2xs">
+            <kbd className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-[11.5px] tabular-nums text-muted">
               {t('prohibitedTerms.sandbox.hotkey', '⌘ + Enter')}
             </kbd>
           </span>
@@ -142,7 +142,7 @@ export function PolicySandboxCard() {
         {/* Diagnostic Results */}
         {result && (
           <div
-            className={`mt-4 rounded-xl border p-3.5 transition-all ${
+            className={`mt-4 rounded-card border p-3.5 transition-all ${
               result.allowed
                 ? 'border-good/30 bg-good-soft'
                 : 'border-bad-border bg-bad-soft'
@@ -150,11 +150,11 @@ export function PolicySandboxCard() {
           >
             <div className="flex items-center gap-2">
               {result.allowed ? (
-                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-good text-white shadow-2xs">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-good text-white">
                   <IconCheck size={12} strokeWidth={3} />
                 </div>
               ) : (
-                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-bad text-white shadow-2xs">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-bad text-white">
                   <IconAlertTriangle size={12} strokeWidth={3} />
                 </div>
               )}
@@ -178,7 +178,7 @@ export function PolicySandboxCard() {
                   {result.matches.map((m) => (
                     <div
                       key={m.id}
-                      className="flex items-center justify-between rounded-lg bg-surface px-2.5 py-1.5 border border-bad-border/80 shadow-2xs"
+                      className="flex items-center justify-between rounded-ctl bg-surface px-2.5 py-1.5 border border-bad-border/80"
                     >
                       <div className="flex items-center gap-2">
                         <span className="tabular-nums font-bold text-ink">"{m.term}"</span>

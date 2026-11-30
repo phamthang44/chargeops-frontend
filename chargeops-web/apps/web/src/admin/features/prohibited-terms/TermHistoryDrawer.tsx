@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import { Button, Card, IconClock, Modal, Skeleton, StatusPill, type PillTone } from '@chargeops/ui';
+import { IconX, Button, Card, IconClock, Modal, Skeleton, StatusPill, type PillTone } from '@chargeops/ui';
 import { formatDateVn, useApi, type ProhibitedTerm, type ProhibitedTermChange } from '@chargeops/api';
 
 export interface TermHistoryDrawerProps {
@@ -53,7 +53,7 @@ export function TermHistoryDrawer({ open, term, onClose }: TermHistoryDrawerProp
     <Modal open={open} onClose={onClose} maxWidth={640}>
       <div className="flex items-center justify-between border-b border-line/80 pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand">
+          <div className="flex h-9 w-9 items-center justify-center rounded-card bg-brand-soft text-brand">
             <IconClock size={19} />
           </div>
           <div>
@@ -68,18 +68,19 @@ export function TermHistoryDrawer({ open, term, onClose }: TermHistoryDrawerProp
         <button
           type="button"
           onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink transition-colors"
+          className="flex h-8 w-8 items-center justify-center rounded-ctl text-muted hover:bg-surface-2 hover:text-ink transition-colors"
+          aria-label={t('common:close', 'Đóng')}
         >
-          ✕
+          <IconX size={16} />
         </button>
       </div>
 
       <div className="mt-4 flex max-h-[520px] flex-col gap-3 overflow-y-auto pr-1">
         {isLoading ? (
           <div className="flex flex-col gap-2.5">
-            <Skeleton className="h-24 w-full rounded-xl" />
-            <Skeleton className="h-24 w-full rounded-xl" />
-            <Skeleton className="h-24 w-full rounded-xl" />
+            <Skeleton className="h-24 w-full rounded-card" />
+            <Skeleton className="h-24 w-full rounded-card" />
+            <Skeleton className="h-24 w-full rounded-card" />
           </div>
         ) : items.length === 0 ? (
           <div className="py-12 text-center text-[13px] text-faint">
@@ -93,7 +94,7 @@ export function TermHistoryDrawer({ open, term, onClose }: TermHistoryDrawerProp
             const isSystem = !change.actorId || change.action === 'SEED';
 
             return (
-              <Card key={change.id} bordered={true} className="bg-surface p-4 rounded-xl border-line/80 shadow-2xs">
+              <Card key={change.id} bordered={true} className="bg-surface p-4 rounded-card border-line/80">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <StatusPill tone={meta.tone} label={meta.label} />
@@ -163,7 +164,7 @@ export function TermHistoryDrawer({ open, term, onClose }: TermHistoryDrawerProp
                       </div>
 
                       {after.note && (
-                        <div className="sm:col-span-2 text-[11.5px] text-muted italic bg-surface-2 p-2.5 rounded-lg border border-line/70">
+                        <div className="sm:col-span-2 text-[11.5px] text-muted italic bg-surface-2 p-2.5 rounded-ctl border border-line/70">
                           "{after.note}"
                         </div>
                       )}

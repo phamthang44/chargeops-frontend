@@ -4,23 +4,19 @@ import { useQuery } from '@tanstack/react-query';
 import {
   Button,
   Card,
+  CodeText,
   Drawer,
   EmptyState,
-  IconAlertTriangle,
+  IconArrowUpRight,
   IconBolt,
-  IconCheck,
-  IconCheckCircle,
+  IconChevronRight,
   IconClock,
-  IconCopy,
   IconPin,
-  IconRefreshCw,
   IconShield,
   IconUsers,
-  IconX,
   SegmentedControl,
   Skeleton,
   StatusPill,
-  useToast,
 } from '@chargeops/ui';
 import {
   formatDateVn,
@@ -67,9 +63,7 @@ export function StationDetailDrawer({
 }: StationDetailDrawerProps) {
   const { t } = useTranslation(['admin', 'common']);
   const api = useApi();
-  const toast = useToast();
   const [activeTab, setActiveTab] = useState<StationTab>('overview');
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   // Fetch full detail of station
   const { data: stationData, isLoading: isStationLoading } = useQuery({
@@ -108,13 +102,6 @@ export function StationDetailDrawer({
     enabled: Boolean(stationId && open && activeTab === 'hardware' && chargePoints && chargePoints.length > 0),
   });
 
-  const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    toast(t('common:copied'), 'success');
-    setTimeout(() => setCopiedKey(null), 1500);
-  };
-
   const normStatus = String(station?.status ?? 'ACTIVE').toUpperCase();
   const statusMeta = STATUS_META[normStatus] ?? { labelKey: '', tone: 'neutral' as const };
   const statusLabel = statusMeta.labelKey ? t(statusMeta.labelKey) : normStatus;
@@ -129,9 +116,9 @@ export function StationDetailDrawer({
     >
       {isStationLoading && !station ? (
         <div className="flex flex-col gap-4 p-5">
-          <Skeleton className="h-28 w-full rounded-[10px]" />
-          <Skeleton className="h-44 w-full rounded-[10px]" />
-          <Skeleton className="h-44 w-full rounded-[10px]" />
+          <Skeleton className="h-28 w-full rounded-ctl" />
+          <Skeleton className="h-44 w-full rounded-ctl" />
+          <Skeleton className="h-44 w-full rounded-ctl" />
         </div>
       ) : !station ? (
         <div className="flex flex-col items-center gap-3 p-6">
@@ -146,21 +133,11 @@ export function StationDetailDrawer({
       ) : (
         <div className="flex flex-col gap-5 p-5 text-[13px] text-body">
           {/* Top Hero Station Card */}
-          <div className="relative overflow-hidden rounded-[12px] border border-line bg-surface p-4 shadow-sm">
+          <div className="relative overflow-hidden rounded-card border border-line bg-surface p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="tabular-nums text-[13px] font-bold text-brand">
-                    {station.stationCode || station.id}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard(station.stationCode || station.id, 'code')}
-                    className="text-faint hover:text-ink transition"
-                    title={t('stations.drawer.copyCode')}
-                  >
-                    {copiedKey === 'code' ? <IconCheck size={13} className="text-good" /> : <IconCopy size={13} />}
-                  </button>
+                  <CodeText value={station.stationCode || station.id} size="md" tone="brand" />
                   <StatusPill tone={statusMeta.tone} label={statusLabel} />
                 </div>
                 <h3 className="mt-1 text-[16px] font-bold tracking-tight text-ink truncate">
@@ -245,7 +222,7 @@ export function StationDetailDrawer({
                       className="text-[11.5px] font-semibold text-brand hover:underline flex items-center gap-1"
                     >
                       <span>{t('stations.drawer.overview.openMaps')}</span>
-                      <span>↗</span>
+                      <IconArrowUpRight size={13} />
                     </a>
                   )}
                 </div>
@@ -297,7 +274,7 @@ export function StationDetailDrawer({
                     {station.operatingPeriods.map((p, idx) => (
                       <div
                         key={p.id || idx}
-                        className="flex items-center justify-between rounded-[6px] bg-surface-2 px-2.5 py-1.5"
+                        className="flex items-center justify-between rounded-ctl bg-surface-2 px-2.5 py-1.5"
                       >
                         <span className="font-medium text-body">
                           {t(`stations.drawer.days.${p.dayOfWeek}`)}
@@ -324,7 +301,7 @@ export function StationDetailDrawer({
                         href={asset.assetUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="group relative aspect-video overflow-hidden rounded-[8px] bg-canvas transition"
+                        className="group relative aspect-video overflow-hidden rounded-ctl bg-canvas transition"
                       >
                         <img
                           src={asset.assetUrl}
@@ -395,7 +372,7 @@ export function StationDetailDrawer({
                 </div>
 
                 {license ? (
-                  <div className="rounded-[8px] bg-brand-soft/10 p-3 text-[12px]">
+                  <div className="rounded-ctl bg-brand-soft/10 p-3 text-[12px]">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-brand">
                         {license.plan === 'YEARLY'
@@ -412,7 +389,7 @@ export function StationDetailDrawer({
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-[8px] bg-surface-2 p-3 text-center text-[12px] text-muted">
+                  <div className="rounded-ctl bg-surface-2 p-3 text-center text-[12px] text-muted">
                     {t('stations.drawer.owner.noLicense')}
                   </div>
                 )}
@@ -445,11 +422,11 @@ export function StationDetailDrawer({
 
               {isCpsLoading ? (
                 <div className="flex flex-col gap-2">
-                  <Skeleton className="h-20 w-full rounded-[8px]" />
-                  <Skeleton className="h-20 w-full rounded-[8px]" />
+                  <Skeleton className="h-20 w-full rounded-ctl" />
+                  <Skeleton className="h-20 w-full rounded-ctl" />
                 </div>
               ) : !chargePoints || chargePoints.length === 0 ? (
-                <div className="rounded-[10px] border border-line bg-surface-2 py-8 text-center text-[12.5px] text-faint">
+                <div className="rounded-ctl border border-line bg-surface-2 py-8 text-center text-[12.5px] text-faint">
                   {t('stations.drawer.hardware.empty')}
                 </div>
               ) : (
@@ -464,7 +441,7 @@ export function StationDetailDrawer({
                     <Card key={cp.id} className="p-3.5 flex flex-col gap-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-start gap-2">
-                          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-brand-soft mt-0.5">
+                          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-ctl bg-brand-soft mt-0.5">
                             <IconBolt size={15} className="text-brand" />
                           </div>
                           <div>
@@ -534,7 +511,7 @@ export function StationDetailDrawer({
                               }
 
                               return (
-                                <div key={c.id} className="flex items-center justify-between gap-1.5 rounded-[6px] bg-surface-2 px-2.5 py-1.5 text-[11px]">
+                                <div key={c.id} className="flex items-center justify-between gap-1.5 rounded-ctl bg-surface-2 px-2.5 py-1.5 text-[11px]">
                                   <div className="flex items-center gap-1.5">
                                     <span className="tabular-nums font-bold text-brand">{c.connectorCode || c.id}</span>
                                     <span className="text-muted">({c.powerKw} kW - {c.connectorType})</span>
@@ -561,11 +538,11 @@ export function StationDetailDrawer({
               </span>
               {isHistoryLoading ? (
                 <div className="flex flex-col gap-2">
-                  <Skeleton className="h-16 w-full rounded-[8px]" />
-                  <Skeleton className="h-16 w-full rounded-[8px]" />
+                  <Skeleton className="h-16 w-full rounded-ctl" />
+                  <Skeleton className="h-16 w-full rounded-ctl" />
                 </div>
               ) : !historyList || historyList.length === 0 ? (
-                <div className="rounded-[10px] border border-line bg-surface-2 py-8 text-center text-[12.5px] text-faint">
+                <div className="rounded-ctl border border-line bg-surface-2 py-8 text-center text-[12.5px] text-faint">
                   {t('stations.drawer.emptyHistory')}
                 </div>
               ) : (
@@ -575,19 +552,19 @@ export function StationDetailDrawer({
                     return (
                       <div key={evt.id || idx} className="relative group">
                         <div
-                          className={`absolute -left-[27px] top-2 flex h-5 w-5 items-center justify-center rounded-full border-2 text-[10px] font-bold shadow-sm ${
+                          className={`absolute -left-[27px] top-2 flex h-5 w-5 items-center justify-center rounded-full border-2 text-[10px] font-bold ${
                             isLatest ? 'border-brand bg-brand text-white' : 'border-line bg-surface-2 text-muted'
                           }`}
                         >
                           {historyList.length - idx}
                         </div>
-                        <div className="rounded-[9px] border border-line bg-surface-2 p-3 text-[12px]">
+                        <div className="rounded-ctl border border-line bg-surface-2 p-3 text-[12px]">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               <span className="font-bold text-ink">{evt.eventType}</span>
                               {evt.fromStatus && (
                                 <span className="text-[11px] text-muted">
-                                  ({evt.fromStatus} → <b className="text-ink">{evt.toStatus}</b>)
+                                  ({evt.fromStatus} <IconChevronRight size={12} className="inline text-muted" /> <b className="text-ink">{evt.toStatus}</b>)
                                 </span>
                               )}
                             </div>
@@ -597,7 +574,7 @@ export function StationDetailDrawer({
                           </div>
 
                           {evt.reason && (
-                            <div className="mt-2 rounded-[6px] bg-surface p-2 text-[11.5px] text-body">
+                            <div className="mt-2 rounded-ctl bg-surface p-2 text-[11.5px] text-body">
                               <span className="font-semibold text-faint">
                                 {t('stations.drawer.history.reason')}:{' '}
                               </span>

@@ -4,12 +4,13 @@ import { useQuery } from '@tanstack/react-query';
 import {
   Button,
   Card,
+  CodeText,
   DateTimeInput,
   Drawer,
   IconBolt,
   IconCheck,
-  IconClock,
-  IconCopy,
+  IconChevronDown,
+  IconChevronUp,
   IconShield,
   IconTag,
   SegmentedControl,
@@ -74,7 +75,6 @@ export function RefundExecutionDrawer({
   const [note, setNote] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
 
   // Reset form when drawer opens or refund changes
   useEffect(() => {
@@ -106,38 +106,16 @@ export function RefundExecutionDrawer({
   const needsOwnerAction = Boolean((activeRefund.requiresOwnerAction ?? activeRefund.requiresAdminAction) || hasFailedAttempt);
   const isAutoProcessing = !isTerminalSuccess && isGrace && !needsOwnerAction && (activeRefund.executionPolicy === 'AUTO_FIRST_ATTEMPT' || !activeRefund.executionPolicy);
 
-  const copyId = () => {
-    navigator.clipboard?.writeText(activeRefund.refundId || activeRefund.id);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   const getReasonBadge = (reason: string) => {
     switch (reason) {
       case 'VOLUNTARY_GRACE':
-        return (
-          <span className="inline-flex items-center gap-1 rounded bg-good-soft px-2 py-0.5 text-[11px] font-semibold text-good">
-            {t('refunds.reasons.VOLUNTARY_GRACE', 'Ân hạn 10 phút')}
-          </span>
-        );
+        return <StatusPill tone="good" label={t('refunds.reasons.VOLUNTARY_GRACE', 'Ân hạn 10 phút')} />;
       case 'STATION_FAILURE':
-        return (
-          <span className="inline-flex items-center gap-1 rounded bg-bad-soft px-2 py-0.5 text-[11px] font-semibold text-bad">
-            {t('refunds.reasons.STATION_FAILURE', 'Sự cố trạm sạc')}
-          </span>
-        );
+        return <StatusPill tone="bad" label={t('refunds.reasons.STATION_FAILURE', 'Sự cố trạm sạc')} />;
       case 'EXCESS_PAYMENT':
-        return (
-          <span className="inline-flex items-center gap-1 rounded bg-line-3 px-2 py-0.5 text-[11px] font-semibold text-muted">
-            {t('refunds.reasons.EXCESS_PAYMENT', 'Thanh toán thừa')}
-          </span>
-        );
+        return <StatusPill tone="brand" label={t('refunds.reasons.EXCESS_PAYMENT', 'Thanh toán thừa')} />;
       default:
-        return (
-          <span className="inline-flex items-center gap-1 rounded bg-line-3 px-2 py-0.5 text-[11px] font-semibold text-muted">
-            {reason}
-          </span>
-        );
+        return <StatusPill tone="neutral" label={reason} />;
     }
   };
 
@@ -237,22 +215,8 @@ export function RefundExecutionDrawer({
       width="540px"
       title={
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-body">{t('refunds.drawer.title', 'Chi tiết Hoàn tiền')}</span>
-          <span className="tabular-nums text-[12px] font-semibold text-brand">
-            {activeRefund.refundId || activeRefund.id}
-          </span>
-          <button
-            type="button"
-            onClick={copyId}
-            className="text-faint hover:text-body"
-            title={t('refunds.drawer.copyIdTitle', 'Sao chép mã hoàn tiền')}
-          >
-            {copied ? (
-              <IconCheck size={14} className="text-good" />
-            ) : (
-              <IconCopy size={14} />
-            )}
-          </button>
+          <span className="font-semibold text-ink">{t('refunds.drawer.title', 'Chi tiết Hoàn tiền')}</span>
+          <CodeText value={activeRefund.refundId || activeRefund.id} size="md" tone="brand" />
         </div>
       }
       footer={
@@ -330,9 +294,7 @@ export function RefundExecutionDrawer({
         <div className="grid grid-cols-2 gap-2 pt-2 border-t border-hairline/60 text-[12px]">
           <div>
             <span className="text-faint block">{t('refunds.drawer.bookingCode', 'Mã đơn đặt chỗ:')}</span>
-            <span className="tabular-nums font-medium text-body">
-              {activeRefund.bookingCode || activeRefund.bookingId}
-            </span>
+            <CodeText value={activeRefund.bookingCode || activeRefund.bookingId} tone="ink" />
           </div>
           <div>
             <span className="text-faint block">{t('refunds.drawer.driverName', 'Tài xế nhận hoàn:')}</span>
@@ -354,7 +316,7 @@ export function RefundExecutionDrawer({
 
         {/* Grace Entitlement Callout */}
         {isGrace && (
-          <div className="flex items-start gap-2.5 rounded-xl bg-good-soft/30 p-3 text-[12px] text-body">
+          <div className="flex items-start gap-2.5 rounded-card bg-good-soft/30 p-3 text-[12px] text-body">
             <IconShield size={16} className="text-good shrink-0 mt-0.5" />
             <div className="space-y-0.5">
               <span className="font-semibold text-good block">
@@ -372,7 +334,7 @@ export function RefundExecutionDrawer({
 
         {/* Auto Processing Notice */}
         {isAutoProcessing && (
-          <div className="flex items-start gap-2.5 rounded-xl bg-brand/10 p-3 text-[12px] text-body">
+          <div className="flex items-start gap-2.5 rounded-card bg-brand/10 p-3 text-[12px] text-body">
             <IconBolt size={16} className="text-brand shrink-0 mt-0.5" />
             <div className="space-y-0.5">
               <span className="font-semibold text-brand block">
@@ -406,7 +368,7 @@ export function RefundExecutionDrawer({
 
       {/* 2. Success Banner if Terminal */}
       {isTerminalSuccess && (
-        <div className="rounded-lg border border-good-soft bg-good-soft/20 p-3.5 text-[12.5px] text-body">
+        <div className="rounded-ctl border border-good-soft bg-good-soft/20 p-3.5 text-[12.5px] text-body">
           <div className="flex items-center gap-2 font-semibold text-good mb-1">
             <IconCheck size={16} />
             {t(
@@ -451,7 +413,7 @@ export function RefundExecutionDrawer({
       {activeTab === 'execute' && !isTerminalSuccess && (
         <form id="refund-execute-form" onSubmit={handleSubmit} className="space-y-4 pt-1">
           {errorMessage && (
-            <div className="rounded-lg border border-bad-soft bg-bad-soft/20 p-3 text-[12px] text-bad font-medium">
+            <div className="rounded-ctl border border-bad-soft bg-bad-soft/20 p-3 text-[12px] text-bad font-medium">
               {errorMessage}
             </div>
           )}
@@ -465,7 +427,7 @@ export function RefundExecutionDrawer({
               <button
                 type="button"
                 onClick={() => setExecutionMode('SIMULATOR')}
-                className={`flex flex-col items-start p-3 rounded-lg border text-left transition-all ${
+                className={`flex flex-col items-start p-3 rounded-ctl border text-left transition-all ${
                   executionMode === 'SIMULATOR'
                     ? 'border-brand bg-brand-soft/20'
                     : 'border-hairline bg-surface hover:bg-surface-2'
@@ -482,16 +444,16 @@ export function RefundExecutionDrawer({
               <button
                 type="button"
                 onClick={() => setExecutionMode('MANUAL_RECORD')}
-                className={`flex flex-col items-start p-3 rounded-lg border text-left transition-all ${
+                className={`flex flex-col items-start p-3 rounded-ctl border text-left transition-all ${
                   executionMode === 'MANUAL_RECORD'
-                    ? 'border-amber-500/80 dark:border-amber-400 bg-amber-500/10 dark:bg-amber-400/15 shadow-xs'
+                    ? 'border-warn bg-warn-soft'
                     : 'border-line bg-surface hover:bg-surface-2'
                 }`}
               >
                 <div
                   className={`flex items-center gap-1.5 font-semibold text-[13px] ${
                     executionMode === 'MANUAL_RECORD'
-                      ? 'text-amber-700 dark:text-amber-300 font-bold'
+                      ? 'text-warn-deep'
                       : 'text-body'
                   }`}
                 >
@@ -500,7 +462,7 @@ export function RefundExecutionDrawer({
                 <span
                   className={`text-[11px] mt-1 ${
                     executionMode === 'MANUAL_RECORD'
-                      ? 'text-amber-800/80 dark:text-amber-200/80 font-medium'
+                      ? 'text-warn-deep/90 font-medium'
                       : 'text-muted'
                   }`}
                 >
@@ -512,10 +474,10 @@ export function RefundExecutionDrawer({
 
           {/* SIMULATOR Specific Fields */}
           {executionMode === 'SIMULATOR' && (
-            <div className="rounded-xl border border-brand/20 bg-brand-soft/10 p-3.5 space-y-3">
+            <div className="rounded-card border border-brand/20 bg-brand-soft/10 p-3.5 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-ctl bg-brand/10 text-brand">
                     <IconShield size={13} />
                   </span>
                   <span className="text-[12.5px] font-bold text-ink">
@@ -545,7 +507,7 @@ export function RefundExecutionDrawer({
                   value={transferReference}
                   onChange={(e) => setTransferReference(e.target.value)}
                   placeholder={t('refunds.drawer.simRefPlaceholder', 'ví dụ: SIM-REF-902184')}
-                  className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 tabular-nums text-[12px] text-body placeholder:text-faint focus:border-brand focus:outline-none"
+                  className="w-full rounded-ctl border border-line bg-surface px-3 py-1.5 tabular-nums text-[12px] text-body placeholder:text-faint focus:border-brand focus:outline-none"
                 />
               </div>
 
@@ -557,12 +519,12 @@ export function RefundExecutionDrawer({
                   className="flex items-center gap-1.5 text-[11px] font-semibold text-brand hover:underline transition"
                 >
                   <span>{showTestTools ? 'Thu gọn công cụ giả lập kiểm thử' : 'Mở công cụ giả lập lỗi (Failure Injection)'}</span>
-                  <span className="text-[10px]">{showTestTools ? '▲' : '▼'}</span>
+                  {showTestTools ? <IconChevronUp size={13} /> : <IconChevronDown size={13} />}
                 </button>
 
                 {showTestTools && (
-                  <div className="mt-2.5 rounded-lg bg-amber-500/10 p-3 space-y-2 text-[11.5px]">
-                    <div className="font-semibold text-amber-800 dark:text-amber-200">
+                  <div className="mt-2.5 rounded-ctl border border-warn-border bg-warn-soft p-3 space-y-2 text-[11.5px]">
+                    <div className="font-semibold text-warn-deep">
                       Tùy chọn kết quả mô phỏng (Chỉ dùng cho mục đích Demo / Kiểm thử ngoại lệ):
                     </div>
                     <p className="text-muted leading-relaxed">
@@ -600,16 +562,16 @@ export function RefundExecutionDrawer({
 
           {/* MANUAL_RECORD Specific Fields */}
           {executionMode === 'MANUAL_RECORD' && (
-            <div className="rounded-xl border border-amber-500/30 dark:border-amber-400/30 bg-gradient-to-b from-amber-500/[0.08] to-amber-500/[0.02] dark:from-amber-400/[0.12] dark:to-amber-400/[0.03] p-4 space-y-4 shadow-xs backdrop-blur-xs">
-              <div className="flex items-center gap-2.5 pb-2.5 border-b border-amber-500/20 dark:border-amber-400/20">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 ring-1 ring-amber-500/30">
+            <div className="rounded-card border border-warn-border bg-warn-soft/50 p-4 space-y-4">
+              <div className="flex items-center gap-2.5 pb-2.5 border-b border-warn-border">
+                <span className="flex h-7 w-7 items-center justify-center rounded-ctl bg-warn-pill text-warn-deep">
                   <IconTag size={13} />
                 </span>
                 <div className="flex-1">
-                  <div className="text-[12.5px] font-bold text-amber-900 dark:text-amber-100">
+                  <div className="text-[12.5px] font-bold text-ink">
                     {t('refunds.drawer.manualSectionTitle', 'Ủy nhiệm chi / Chuyển khoản ngân hàng ngoài nền tảng')}
                   </div>
-                  <div className="text-[11px] text-amber-800/80 dark:text-amber-300/80">
+                  <div className="text-[11px] text-warn-deep">
                     {t(
                       'refunds.drawer.manualSectionDesc',
                       'ChargeOps không tự chuyển tiền qua tài khoản này. Nhập mã giao dịch để đối soát khoản tiền đã chi trả thủ công cho tài xế.'
@@ -629,7 +591,7 @@ export function RefundExecutionDrawer({
                   value={transferReference}
                   onChange={(e) => setTransferReference(e.target.value)}
                   placeholder={t('refunds.drawer.manualRefPlaceholder', 'ví dụ: FT260925987123 / VCB1982736')}
-                  className="w-full rounded-xl border border-line bg-surface px-3.5 py-2 tabular-nums text-[13px] font-medium text-ink placeholder:text-faint focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-2xs transition-all"
+                  className="w-full rounded-ctl border border-line bg-surface px-3.5 py-2 tabular-nums text-[13px] font-medium text-ink placeholder:text-faint focus:border-warn focus:outline-none"
                 />
                 <span className="text-[11px] text-muted mt-1 block">
                   {t(
@@ -663,11 +625,11 @@ export function RefundExecutionDrawer({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder={t('refunds.drawer.notePlaceholder', 'Nhập ghi chú giải trình hoặc lý do xử lý hoàn tiền…')}
-              className="w-full rounded border border-line bg-surface px-3 py-2 text-[12.5px] text-body placeholder:text-faint focus:border-brand focus:outline-none"
+              className="w-full rounded-ctl border border-line bg-surface px-3 py-2 text-[12.5px] text-body placeholder:text-faint focus:border-brand focus:outline-none"
             />
           </div>
 
-          <div className="rounded-lg bg-surface-2 p-3 text-[11.5px] text-muted space-y-1.5">
+          <div className="rounded-ctl bg-surface-2 p-3 text-[11.5px] text-muted space-y-1.5">
             <div className="font-semibold text-body">
               {t('refunds.drawer.protectionTitle', 'Nguyên tắc vận hành & bảo vệ quyền lợi:')}
             </div>

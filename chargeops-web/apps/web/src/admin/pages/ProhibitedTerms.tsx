@@ -136,7 +136,7 @@ export function ProhibitedTerms() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.15em] uppercase text-brand">
+            <span className="text-[12px] font-medium text-brand">
               {t('prohibitedTerms.eyebrow')}
             </span>
             <span className="text-[11.5px] text-muted">
@@ -174,7 +174,7 @@ export function ProhibitedTerms() {
       </div>
 
       {/* Seed Rules Notification Banner */}
-      <div className="flex items-start gap-3 rounded-card border border-warn-border bg-warn-soft/70 p-4 text-[12.5px] text-body shadow-2xs">
+      <div className="flex items-start gap-3 rounded-card border border-warn-border bg-warn-soft/70 p-4 text-[12.5px] text-body">
         <IconAlertTriangle size={18} className="mt-0.5 shrink-0 text-warn-deep" />
         <div className="flex-1 leading-relaxed">
           <span className="font-semibold text-warn-deep">Thông báo chính sách: </span>
@@ -186,7 +186,7 @@ export function ProhibitedTerms() {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Left Column: Data Table & Filters (col-span-8) */}
         <div className="xl:col-span-8 space-y-4">
-          <Card bordered className="bg-surface p-5 shadow-xs rounded-card border-line">
+          <Card bordered className="bg-surface p-5 rounded-card border-line">
             {/* Filter Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="w-full sm:w-72">
@@ -198,7 +198,7 @@ export function ProhibitedTerms() {
               </div>
 
               {/* Status Segmented Tabs */}
-              <div className="flex items-center rounded-xl bg-surface-2 p-1 border border-line shadow-2xs">
+              <div className="flex items-center rounded-card bg-surface-2 p-1 border border-line">
                 {(['all', 'enabled', 'disabled'] as const).map((st) => (
                   <button
                     key={st}
@@ -207,9 +207,9 @@ export function ProhibitedTerms() {
                       setStatusFilter(st);
                       setPage(1);
                     }}
-                    className={`rounded-lg px-3 py-1 text-[11.5px] font-medium transition-all ${
+                    className={`rounded-ctl px-3 py-1 text-[11.5px] font-medium transition-all ${
                       statusFilter === st
-                        ? 'bg-surface text-ink font-semibold shadow-2xs border border-line/60'
+                        ? 'bg-surface text-ink font-semibold border border-line/60'
                         : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -232,10 +232,10 @@ export function ProhibitedTerms() {
                     setScopeFilter(sc.id);
                     setPage(1);
                   }}
-                  className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-all ${
+                  className={`rounded-ctl px-2.5 py-1 text-[11px] font-medium transition-all ${
                     scopeFilter === sc.id
-                      ? 'bg-brand text-white font-semibold shadow-2xs'
-                      : 'bg-surface-2 text-body hover:bg-surface-3 border border-line/60'
+                      ? 'bg-brand text-white font-semibold'
+                      : 'bg-surface-2 text-body hover:bg-chip border border-line/60'
                   }`}
                 >
                   {t(`prohibitedTerms.${sc.labelKey}`)}
@@ -248,12 +248,12 @@ export function ProhibitedTerms() {
               <table className="w-full min-w-[760px] text-left text-[12.5px]">
                 <thead>
                   <tr className="whitespace-nowrap border-b border-line/80 text-[12px] text-muted">
-                    <th className="pb-3 font-semibold">{t('prohibitedTerms.table.term')}</th>
-                    <th className="pb-3 font-semibold">{t('prohibitedTerms.table.matchType')}</th>
-                    <th className="pb-3 font-semibold">{t('prohibitedTerms.table.scopes')}</th>
-                    <th className="pb-3 font-semibold text-center">{t('prohibitedTerms.table.status')}</th>
-                    <th className="pb-3 font-semibold">{t('prohibitedTerms.table.updatedAt')}</th>
-                    <th className="pb-3 font-semibold text-right">{t('prohibitedTerms.table.actions')}</th>
+                    <th className="pb-3 pr-3 font-semibold">{t('prohibitedTerms.table.term')}</th>
+                    <th className="pb-3 pr-3 font-semibold">{t('prohibitedTerms.table.matchType')}</th>
+                    <th className="pb-3 pr-3 font-semibold">{t('prohibitedTerms.table.scopes')}</th>
+                    <th className="pb-3 px-2 font-semibold text-center">{t('prohibitedTerms.table.status')}</th>
+                    <th className="pb-3 px-2 font-semibold">{t('prohibitedTerms.table.updatedAt')}</th>
+                    <th className="pb-3 pl-2 font-semibold text-right">{t('prohibitedTerms.table.actions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line/60">
@@ -300,7 +300,7 @@ export function ProhibitedTerms() {
                       return (
                         <tr key={term.id} className="hover:bg-surface-2/40 transition-colors">
                           {/* Term */}
-                          <td className="py-3.5 pr-2">
+                          <td className="py-3.5 pr-3">
                             <div className="flex flex-col">
                               <span className="tabular-nums text-[13px] font-bold text-ink">
                                 "{term.term}"
@@ -314,12 +314,12 @@ export function ProhibitedTerms() {
                           </td>
 
                           {/* Match Type */}
-                          <td className="py-3.5 pr-2">
+                          <td className="py-3.5 pr-3">
                             <span
-                              className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10.5px] font-semibold ${
+                              className={`inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-[10.5px] font-semibold ${
                                 isWordPhrase
                                   ? 'bg-brand-soft text-brand border border-brand-line'
-                                  : 'bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30'
+                                  : 'bg-info-soft text-info border border-info/20'
                               }`}
                             >
                               {isWordPhrase
@@ -329,7 +329,7 @@ export function ProhibitedTerms() {
                           </td>
 
                           {/* Scopes */}
-                          <td className="py-3.5 pr-2">
+                          <td className="py-3.5 pr-3">
                             <div className="flex flex-wrap gap-1 max-w-[200px]">
                               {term.scopes.slice(0, 2).map((sc) => (
                                 <span
@@ -340,7 +340,7 @@ export function ProhibitedTerms() {
                                 </span>
                               ))}
                               {term.scopes.length > 2 && (
-                                <span className="rounded-md bg-surface-3 px-1.5 py-0.5 text-[10px] font-semibold text-muted border border-line/60">
+                                <span className="rounded-md bg-chip px-1.5 py-0.5 text-[10px] font-semibold text-muted border border-line/60">
                                   +{term.scopes.length - 2}
                                 </span>
                               )}
@@ -348,7 +348,7 @@ export function ProhibitedTerms() {
                           </td>
 
                           {/* Status Toggle */}
-                          <td className="py-3.5 text-center">
+                          <td className="py-3.5 px-2 text-center">
                             <div className="flex flex-col items-center gap-1">
                               <div className={toggleStatusMutation.isPending ? 'pointer-events-none opacity-50' : ''}>
                                 <Toggle
@@ -361,19 +361,19 @@ export function ProhibitedTerms() {
                                   }
                                 />
                               </div>
-                              <span className={`text-[9.5px] font-medium ${term.enabled ? 'text-good-deep' : 'text-faint'}`}>
+                              <span className={`text-[9.5px] font-medium whitespace-nowrap ${term.enabled ? 'text-good-deep' : 'text-faint'}`}>
                                 {term.enabled ? t('prohibitedTerms.table.active') : t('prohibitedTerms.table.inactive')}
                               </span>
                             </div>
                           </td>
 
                           {/* Updated At */}
-                          <td className="py-3.5 text-muted text-[11.5px]">
+                          <td className="py-3.5 px-2 whitespace-nowrap text-muted text-[11.5px]">
                             {term.updatedAt ? formatDateVn(term.updatedAt) : '—'}
                           </td>
 
                           {/* Actions */}
-                          <td className="py-3.5 text-right">
+                          <td className="py-3.5 pl-2 text-right">
                             <MoreMenu items={moreMenuItems} />
                           </td>
                         </tr>

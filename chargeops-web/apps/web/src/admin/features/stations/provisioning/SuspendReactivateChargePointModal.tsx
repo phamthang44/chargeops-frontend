@@ -39,7 +39,7 @@ export function SuspendReactivateChargePointModal({
         </div>
 
         <div
-          className={`flex items-start gap-3 rounded-xl p-3.5 text-xs leading-relaxed ${
+          className={`flex items-start gap-3 rounded-card p-3.5 text-xs leading-relaxed ${
             isSuspend ? 'bg-warn-soft text-warn-deep' : 'bg-good-soft/30 text-ink'
           }`}
         >
@@ -81,7 +81,7 @@ export function SuspendReactivateChargePointModal({
                 ? t('provisioning.workspace.suspend.reasonPlaceholder')
                 : t('provisioning.workspace.reactivate.reasonPlaceholder')
             }
-            className="w-full rounded-xl border border-line bg-surface p-3 text-xs text-ink placeholder:text-faint focus:border-brand focus:outline-none"
+            className="w-full rounded-card border border-line bg-surface p-3 text-xs text-ink placeholder:text-faint focus:border-brand focus:outline-none"
           />
         </div>
 

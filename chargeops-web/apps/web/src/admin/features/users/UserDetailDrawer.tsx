@@ -2,7 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
+  Avatar,
   Button,
+  CodeText,
   Drawer,
   IconAlertTriangle,
   IconLifebuoy,
@@ -10,7 +12,6 @@ import {
   StatusPill,
 } from '@chargeops/ui';
 import {
-  USER_ROLE_BADGE,
   USER_STATUS,
   formatDateVn,
   formatDateTimeVn,
@@ -27,23 +28,10 @@ export interface UserDetailDrawerProps {
   onResume?: (user: AdminUserProfile) => void;
 }
 
-function initialsOf(name: string) {
-  const p = name.trim().split(/\s+/);
-  return ((p[0]?.[0] ?? '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
-}
-
 function RoleBadge({ role }: { role: string }) {
   const { t } = useTranslation('admin');
-  const meta = USER_ROLE_BADGE[role as keyof typeof USER_ROLE_BADGE] ?? USER_ROLE_BADGE.UNKNOWN;
   const label = t(`users.roles.${role}`, t('users.roles.UNKNOWN', 'Chưa xác định'));
-  return (
-    <span
-      className="inline-block rounded-[6px] px-[9px] py-[3px] text-[10px] font-semibold uppercase tracking-[0.06em]"
-      style={{ background: meta.bg, color: meta.fg }}
-    >
-      {label}
-    </span>
-  );
+  return <StatusPill tone={role === 'ADMIN' ? 'ink' : role === 'OWNER' ? 'good' : 'neutral'} label={label} />;
 }
 
 function Row({
@@ -103,9 +91,7 @@ export function UserDetailDrawer({
       width="460px"
       title={
         <span className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-soft text-[12px] font-semibold text-brand">
-            {user ? initialsOf(user.displayName) : '…'}
-          </span>
+          {user ? <Avatar name={user.displayName} tone="brand" /> : '…'}
           <span className="flex flex-col">
             <span className="text-[14px] font-bold">{user?.displayName ?? '—'}</span>
             <span className="tabular-nums text-[11px] font-normal text-faint">{user?.email}</span>
@@ -134,7 +120,7 @@ export function UserDetailDrawer({
       ) : (
         <>
           {user.primaryRoleState !== 'OK' && (
-            <div className="mb-3 flex items-start gap-2 rounded-[9px] border border-warn-border bg-warn-soft/40 p-3 text-[12px] text-warn-deep">
+            <div className="mb-3 flex items-start gap-2 rounded-ctl border border-warn-border bg-warn-soft/40 p-3 text-[12px] text-warn-deep">
               <IconAlertTriangle size={16} className="mt-0.5 shrink-0" />
               <span>
                 {user.primaryRoleState === 'CONFLICT'
@@ -175,7 +161,10 @@ export function UserDetailDrawer({
               <Row label={t('users.drawer.joined', 'Tham gia')} value={formatDateVn(user.profileCreatedAt)} border />
             )}
             <Row label={t('users.drawer.version', 'Phiên bản')} value={String(user.version)} mono border />
-            <Row label={t('users.drawer.profileId', 'Profile ID')} value={user.profileId} mono />
+            <Row
+              label={t('users.drawer.profileId', 'Profile ID')}
+              node={<CodeText value={user.profileId} tone="ink" />}
+            />
           </div>
 
           {/* Quick Actions: View related support tickets */}
@@ -195,7 +184,7 @@ export function UserDetailDrawer({
           </div>
 
           {canSuspend && (
-            <p className="mt-4 rounded-[9px] border border-hairline bg-surface-2 p-3 text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-4 rounded-ctl border border-hairline bg-surface-2 p-3 text-[11.5px] leading-relaxed text-muted">
               {t(
                 'users.drawer.suspendHint',
                 'Tài khoản vẫn đăng nhập được nhưng mọi API sẽ trả AUTH_006 cho tới khi kích hoạt lại. Không thể khóa khi còn booking đang hiệu lực.'

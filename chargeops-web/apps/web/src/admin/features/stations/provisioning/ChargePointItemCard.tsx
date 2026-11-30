@@ -60,17 +60,17 @@ export function ChargePointItemCard({
     <Card
       className={`overflow-hidden transition duration-150 ${
         isSuspended
-          ? 'border-warn/40 bg-surface shadow-sm'
+          ? 'border-warn/40 bg-surface'
           : isPendingActivation
-          ? 'border-brand/30 bg-surface shadow-sm'
-          : 'bg-surface shadow-sm'
+          ? 'border-brand/30 bg-surface'
+          : 'bg-surface'
       }`}
     >
       {/* Top Header of CP */}
       <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3.5 bg-surface border-b border-hairline">
         <div className="flex items-start gap-3">
           <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-ctl ${
               isSuspended
                 ? 'bg-warn-soft text-warn-deep'
                 : isPendingActivation
@@ -106,7 +106,7 @@ export function ChargePointItemCard({
                 </b>
               </span>
               {isPendingActivation && (
-                <span className="text-[11px] font-semibold text-brand bg-brand-soft/40 px-1.5 py-0.2 rounded">
+                <span className="text-[11px] font-semibold text-brand bg-brand-soft/40 px-1.5 py-0.5 rounded">
                   {t('provisioning.workspace.chargePoint.configuring')}
                 </span>
               )}
@@ -173,7 +173,7 @@ export function ChargePointItemCard({
       {/* Connector List */}
       <div className="bg-surface-2 p-3.5">
         {connectors.length === 0 ? (
-          <div className="flex items-start gap-2.5 rounded-[9px] bg-warn-soft p-3.5 text-[12px] text-warn-deep leading-relaxed">
+          <div className="flex items-start gap-2.5 rounded-ctl bg-warn-soft p-3.5 text-[12px] text-warn-deep leading-relaxed">
             <IconLock size={16} className="mt-0.5 shrink-0" />
             <span>
               <Trans
@@ -217,14 +217,14 @@ export function ChargePointItemCard({
               return (
                 <div
                   key={c.id}
-                  className="group relative flex flex-col justify-between gap-2.5 rounded-[10px] bg-surface p-3.5 shadow-sm transition hover:shadow"
+                  className="group relative flex flex-col justify-between gap-2.5 rounded-ctl border border-hairline bg-surface p-3.5 transition hover:border-line"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-start gap-2.5 min-w-0">
                       <div
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border ${
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-ctl border ${
                           isAc
-                            ? 'border-cyan-200 bg-cyan-50 text-cyan-700 dark:border-cyan-800 dark:bg-cyan-950 dark:text-cyan-300'
+                            ? 'border-info/30 bg-info-soft text-info'
                             : 'border-brand/30 bg-brand-soft text-brand'
                         }`}
                       >
@@ -258,7 +258,7 @@ export function ChargePointItemCard({
                       <button
                         type="button"
                         onClick={() => onViewConnectorHistory(c)}
-                        className="inline-flex items-center gap-1 rounded-[6px] border border-line bg-surface-2 px-2 py-1 text-[11px] font-semibold text-muted hover:border-brand hover:text-brand transition cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-ctl border border-line bg-surface-2 px-2 py-1 text-[11px] font-semibold text-muted hover:border-brand hover:text-brand transition cursor-pointer"
                         title={t('provisioning.workspace.connector.historyTitle')}
                       >
                         <IconHistory size={12} strokeWidth={2} />
@@ -271,7 +271,7 @@ export function ChargePointItemCard({
                         <button
                           type="button"
                           onClick={() => onEditConnector(c)}
-                          className="inline-flex items-center gap-1 rounded-[6px] border border-brand/30 bg-brand-soft/50 px-2.5 py-1 text-[11px] font-semibold text-brand hover:bg-brand hover:text-white transition cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-ctl border border-brand/30 bg-brand-soft/50 px-2.5 py-1 text-[11px] font-semibold text-brand hover:bg-brand hover:text-white transition cursor-pointer"
                           title={t('provisioning.workspace.connector.editTitle')}
                         >
                           <IconEdit size={12} strokeWidth={2.2} />
@@ -280,7 +280,7 @@ export function ChargePointItemCard({
                         <button
                           type="button"
                           onClick={() => onDeleteConnector(c)}
-                          className="inline-flex items-center gap-1 rounded-[6px] border border-bad/30 bg-bad-soft/40 px-2.5 py-1 text-[11px] font-semibold text-bad hover:bg-bad hover:text-white transition cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-ctl border border-bad/30 bg-bad-soft/40 px-2.5 py-1 text-[11px] font-semibold text-bad hover:bg-bad hover:text-white transition cursor-pointer"
                           title={t('provisioning.workspace.connector.deleteTitle')}
                         >
                           <IconTrash size={12} strokeWidth={2.2} />
@@ -347,7 +347,7 @@ export function ChargePointItemCard({
               size="sm"
               icon={<IconPause size={13} strokeWidth={2.2} />}
               onClick={onSuspend}
-              className="text-[12px] cursor-pointer bg-red-600/90 hover:bg-red-700 text-white shadow-sm"
+              className="text-[12px] cursor-pointer"
             >
               {t('provisioning.workspace.chargePoint.suspendBtn')}
             </Button>
@@ -359,7 +359,7 @@ export function ChargePointItemCard({
               size="sm"
               icon={<IconPlay size={13} strokeWidth={2.2} />}
               onClick={onReactivate}
-              className="text-[12px] font-bold text-good border-good/40 bg-good-soft/30 hover:bg-good hover:text-white transition cursor-pointer shadow-sm"
+              className="text-[12px] font-bold text-good border-good/40 bg-good-soft/30 hover:bg-good hover:text-white transition cursor-pointer"
             >
               {t('provisioning.workspace.chargePoint.reactivateBtn')}
             </Button>
@@ -372,7 +372,7 @@ export function ChargePointItemCard({
             icon={<IconCheck size={14} strokeWidth={2.4} />}
             onClick={onActivate}
             disabled={activating}
-            className="text-[12.5px] font-bold px-3.5 cursor-pointer shadow-sm"
+            className="text-[12.5px] font-bold px-3.5 cursor-pointer"
           >
             {activating
               ? t('provisioning.chargePoint.activating')

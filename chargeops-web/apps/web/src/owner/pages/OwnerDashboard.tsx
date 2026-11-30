@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +6,7 @@ import { useApi, type OwnerDashboardAttentionKind, type OwnerDashboardPeriod } f
 import {
   Button,
   Card,
+  CodeText,
   IconAlertTriangle,
   IconArrowRight,
   IconBarChart,
@@ -23,6 +24,8 @@ import {
   IconShieldAlert,
   IconWrench,
   IconX,
+  MetricCard,
+  MetricStrip,
   PageHeader,
   SegmentedControl,
   Select,
@@ -200,7 +203,7 @@ export function OwnerDashboard() {
       </header>
 
       {/* Scope and Period Control Toolbar */}
-      <div className="relative z-10 flex flex-col gap-3 rounded-card border border-line bg-surface p-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
+      <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <div className="w-full sm:max-w-sm">
             <Select
@@ -256,91 +259,31 @@ export function OwnerDashboard() {
           </div>
 
           {summary.isLoading ? (
-            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-              {PERIODS.concat(PERIODS).map((_, index) => (
-                <Skeleton key={index} className="h-32 rounded-card" />
-              ))}
-            </div>
+            <Skeleton className="h-[84px] rounded-card" />
           ) : (
             summary.data && (
-              <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-                {/* Active Stations */}
-                <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-4 shadow-2xs transition-all hover:border-line-hover sm:p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium text-muted">
-                      {t('kpi.activeStations')}
-                    </span>
-                  </div>
-                  <div className="mt-3">
-                    <p className="text-2xl font-bold tracking-tight text-ink tabular-nums sm:text-3xl">
-                      {number.format(summary.data.stations.activeStations)}
-                      <span className="text-base font-normal text-muted">
-                        /{number.format(summary.data.stations.totalStations)}
-                      </span>
-                    </p>
-                    <p className="mt-1 text-[12px] text-muted">
-                      {t('hero.activeStationNote')}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Chargers Online */}
-                <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-4 shadow-2xs transition-all hover:border-line-hover sm:p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium text-muted">
-                      {t('kpi.chargersOnline')}
-                    </span>
-                  </div>
-                  <div className="mt-3">
-                    <p className="text-2xl font-bold tracking-tight text-ink tabular-nums sm:text-3xl">
-                      {number.format(summary.data.stations.onlineChargePoints)}
-                      <span className="text-base font-normal text-muted">
-                        /{number.format(summary.data.stations.totalChargePoints)}
-                      </span>
-                    </p>
-                    <p className="mt-1 text-[12px] text-muted">
-                      {t('hero.onlineNote')}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Available Connectors */}
-                <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-4 shadow-2xs transition-all hover:border-line-hover sm:p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium text-muted">
-                      {t('kpi.connectorsAvailable')}
-                    </span>
-                  </div>
-                  <div className="mt-3">
-                    <p className="text-2xl font-bold tracking-tight text-ink tabular-nums sm:text-3xl">
-                      {number.format(summary.data.hardware.availableConnectors)}
-                      <span className="text-base font-normal text-muted">
-                        /{number.format(summary.data.hardware.totalConnectors)}
-                      </span>
-                    </p>
-                    <p className="mt-1 text-[12px] text-muted">
-                      {t('hero.availableNote')}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Currently Charging */}
-                <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-4 shadow-2xs transition-all hover:border-line-hover sm:p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-medium text-muted">
-                      {t('metrics.charging')}
-                    </span>
-                  </div>
-                  <div className="mt-3">
-                    <p className="text-2xl font-bold tracking-tight text-ink tabular-nums sm:text-3xl">
-                      {number.format(summary.data.hardware.chargingConnectors)}
-                    </p>
-                    <p className="mt-1 text-xs text-muted">
-                      {t('hero.chargingNote')}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <MetricStrip>
+                <MetricCard
+                  label={t('kpi.activeStations')}
+                  value={`${number.format(summary.data.stations.activeStations)}/${number.format(summary.data.stations.totalStations)}`}
+                  sub={t('hero.activeStationNote')}
+                />
+                <MetricCard
+                  label={t('kpi.chargersOnline')}
+                  value={`${number.format(summary.data.stations.onlineChargePoints)}/${number.format(summary.data.stations.totalChargePoints)}`}
+                  sub={t('hero.onlineNote')}
+                />
+                <MetricCard
+                  label={t('kpi.connectorsAvailable')}
+                  value={`${number.format(summary.data.hardware.availableConnectors)}/${number.format(summary.data.hardware.totalConnectors)}`}
+                  sub={t('hero.availableNote')}
+                />
+                <MetricCard
+                  label={t('metrics.charging')}
+                  value={number.format(summary.data.hardware.chargingConnectors)}
+                  sub={t('hero.chargingNote')}
+                />
+              </MetricStrip>
             )
           )}
         </section>
@@ -360,7 +303,7 @@ export function OwnerDashboard() {
       <div className="grid gap-4 xl:grid-cols-12">
         {/* Station Operations Fleet (xl:col-span-8, single-border list design) */}
         <section className="xl:col-span-8" aria-labelledby="owner-stations-title">
-          <Card className="h-full p-4 sm:p-6 shadow-2xs">
+          <Card className="h-full p-4 sm:p-6">
             <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div>
@@ -441,7 +384,7 @@ export function OwnerDashboard() {
                       </div>
 
                       {/* 4-Column Aligned Operational Metrics */}
-                      <div className="mt-3.5 grid grid-cols-2 gap-3 rounded-lg bg-surface-2 p-3 sm:grid-cols-4">
+                      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <Metric
                           label={t('metrics.connectors')}
                           value={`${number.format(station.availableConnectors)}/${number.format(
@@ -474,9 +417,9 @@ export function OwnerDashboard() {
                         <span className="text-xs text-muted shrink-0">
                           {t('metrics.availability')}
                         </span>
-                        <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-surface-3">
+                        <div className="min-w-0 flex-1">
                           <span
-                            className={`block h-full rounded-full transition-all duration-300 ${
+                            className={`block h-1 rounded-full ${
                               availability >= 50
                                 ? 'bg-good'
                                 : availability > 20
@@ -507,7 +450,7 @@ export function OwnerDashboard() {
 
         {/* Attention / Action Required (xl:col-span-4) */}
         <section className="xl:col-span-4" aria-labelledby="owner-attention-title">
-          <Card className="flex h-full flex-col p-4 sm:p-6 shadow-2xs">
+          <Card className="flex h-full flex-col p-4 sm:p-6">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div>
@@ -632,7 +575,7 @@ export function OwnerDashboard() {
       <div className="grid gap-4 xl:grid-cols-12">
         {/* Activity Chart Section (xl:col-span-8) */}
         <section className="xl:col-span-8" aria-labelledby="owner-activity-title">
-          <Card className="h-full p-4 sm:p-6 shadow-2xs">
+          <Card className="h-full p-4 sm:p-6">
             <div className="mb-4 flex items-start gap-3">
               <div>
                 <h2 id="owner-activity-title" className="text-base font-semibold text-ink">
@@ -681,7 +624,6 @@ export function OwnerDashboard() {
                       key={status}
                       className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-2 px-2.5 py-1 text-xs text-body"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-owner" />
                       <span>{t(`status.${status}`, { defaultValue: status })}:</span>
                       <strong className=" tabular-nums text-ink">{number.format(count)}</strong>
                     </span>
@@ -699,7 +641,7 @@ export function OwnerDashboard() {
 
         {/* Upcoming Bookings Panel (xl:col-span-4) */}
         <section className="xl:col-span-4" aria-labelledby="owner-bookings-title">
-          <Card className="flex h-full flex-col p-4 sm:p-6 shadow-2xs">
+          <Card className="flex h-full flex-col p-4 sm:p-6">
             <div className="mb-4 flex items-start gap-3">
               <div>
                 <h2 id="owner-bookings-title" className="text-base font-semibold text-ink">
@@ -745,19 +687,28 @@ export function OwnerDashboard() {
                             timeZone: 'Asia/Ho_Chi_Minh',
                           }).format(new Date(booking.startAt))}
                         </strong>
-                        <span className="mt-0.5 text-[12px] font-medium text-muted">
-                          {new Intl.DateTimeFormat(locale, {
-                            month: 'short',
-                            timeZone: 'Asia/Ho_Chi_Minh',
-                          }).format(new Date(booking.startAt))}
+                        {/* "Tháng 11" wrapped inside the 44px block; a numeric month fits on one line. */}
+                        <span className="mt-0.5 whitespace-nowrap text-[11px] font-medium text-muted">
+                          {locale === 'vi-VN'
+                            ? `T${new Intl.DateTimeFormat(locale, {
+                                month: '2-digit',
+                                timeZone: 'Asia/Ho_Chi_Minh',
+                              }).format(new Date(booking.startAt))}`
+                            : new Intl.DateTimeFormat(locale, {
+                                month: 'short',
+                                timeZone: 'Asia/Ho_Chi_Minh',
+                              }).format(new Date(booking.startAt))}
                         </span>
                       </span>
 
                       {/* Info */}
                       <span className="min-w-0 flex-1">
-                        <strong className="block truncate tabular-nums text-xs font-semibold text-ink">
-                          {booking.bookingCode || booking.bookingId}
-                        </strong>
+                        <CodeText
+                          value={booking.bookingCode || booking.bookingId}
+                          copyable={false}
+                          tone="ink"
+                          className="relative font-semibold"
+                        />
                         <span className="block truncate text-xs text-muted">
                           {dateTime(booking.startAt)}
                         </span>
@@ -868,7 +819,6 @@ function ActivityChart({
   formatDate: (value: string) => string;
 }) {
   const { t } = useTranslation('ownerDashboard');
-  const gradientId = useId();
   const max = Math.max(1, ...data.map((item) => item.sessionsStarted));
   const x = (index: number) => (data.length <= 1 ? 50 : (index / (data.length - 1)) * 100);
   const y = (value: number) => 88 - (value / max) * 72;
@@ -883,7 +833,7 @@ function ActivityChart({
         </span>
       </div>
 
-      <div className="relative overflow-hidden rounded-lg bg-surface-2/40 p-3">
+      <div className="relative overflow-hidden rounded-ctl bg-surface-2 p-3">
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
@@ -891,13 +841,6 @@ function ActivityChart({
           role="img"
           aria-label={t('chart.accessibleLabel')}
         >
-          <defs>
-            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--color-owner)" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="var(--color-owner)" stopOpacity="0.0" />
-            </linearGradient>
-          </defs>
-
           {/* Clean guide lines */}
           {[16, 40, 64, 88].map((line) => (
             <line
@@ -913,7 +856,7 @@ function ActivityChart({
           ))}
 
           {/* Area fill */}
-          <polygon points={`0,88 ${points} 100,88`} fill={`url(#${gradientId})`} />
+          <polygon points={`0,88 ${points} 100,88`} fill="var(--color-owner)" fillOpacity="0.08" />
 
           {/* Line stroke */}
           <polyline
@@ -952,7 +895,7 @@ function ActivityChart({
       </div>
 
       {/* Daily Data Table Accordion */}
-      <details className="group rounded-lg border border-hairline bg-surface-2/40 px-3 py-2 text-xs">
+      <details className="group rounded-ctl border border-hairline px-3 py-2 text-xs">
         <summary className="flex cursor-pointer items-center justify-between font-medium text-owner select-none">
           <span>{t('chart.viewDailyValues')}</span>
           <IconChevronDown

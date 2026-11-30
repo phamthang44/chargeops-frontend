@@ -319,7 +319,7 @@ export function LegalPolicies({
                           {getDocTypeLabel(d.docType)}
                         </span>
                         {isOwnerDoc && (
-                          <span className="whitespace-nowrap rounded bg-emerald-100 px-1 py-0.5 text-[9px] font-bold text-emerald-800">
+                          <span className="whitespace-nowrap rounded bg-good-soft px-1 py-0.5 text-[10px] font-semibold text-good-deep">
                             {t('legal.audience.ownerBadge', { defaultValue: 'Chủ trạm' })}
                           </span>
                         )}

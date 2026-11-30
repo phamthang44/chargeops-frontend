@@ -5,19 +5,18 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import {
   Button,
   Card,
+  CodeText,
   EmptyState,
   FilterTabs,
   IconAlertTriangle,
   IconBolt,
   IconCheck,
-  IconClock,
   IconInfo,
   IconPin,
-  IconPlusCircle,
   IconRefreshCw,
-  IconSearch,
   IconShield,
-  MetricCard, MetricStrip,
+  MetricCard,
+  MetricStrip,
   MoreMenu,
   PageHeader,
   Pagination,
@@ -187,7 +186,7 @@ export function Stations() {
         {/* Page Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <PageHeader
-            title={t('stations.pageTitle', 'Quản lý Trạm & Trụ Sạc')}
+            title={t('stations.pageTitle', 'Quản lý trạm & trụ sạc')}
             subtitle={t('stations.pageSubtitle', 'Trung tâm giám sát danh mục trạm sạc, cấp hạ tầng trụ & súng sạc (FR14), theo dõi giấy phép và can thiệp vận hành.')}
           />
           <Button
@@ -218,22 +217,18 @@ export function Stations() {
               <MetricCard
                 label={t('stations.kpi.total', 'Tổng số trạm sạc')}
                 value={String(total)}
-                accent="#5b54e8"
               />
               <MetricCard
                 label={t('stations.kpi.active', 'Đang vận hành')}
                 value={String(activeCount)}
-                accent="#0d8a5a"
               />
               <MetricCard
                 label={t('stations.kpi.suspended', 'Tạm ngưng / Sự cố')}
                 value={String(suspendedCount)}
-                accent="#9a6b16"
               />
               <MetricCard
                 label={t('stations.kpi.pending', 'Hồ sơ chờ duyệt')}
                 value={String(pendingCount)}
-                accent="#6366f1"
               />
             </MetricStrip>
 
@@ -277,20 +272,20 @@ export function Stations() {
                     className="grid bg-surface-2 px-4 py-[11px] text-[12px] font-medium text-muted"
                     style={{ gridTemplateColumns: GRID_COLS }}
                   >
-                    <span>{t('stations.table.cols.code', 'MÃ TRẠM')}</span>
-                    <span>{t('stations.table.cols.nameAndAddress', 'TÊN TRẠM & ĐỊA CHỈ')}</span>
-                    <span>{t('stations.table.cols.host', 'CHỦ SỞ HỮU (CPO)')}</span>
-                    <span>{t('stations.table.cols.chargers', 'QUY HOẠCH TRỤ')}</span>
-                    <span>{t('licenses.title', 'GIẤY PHÉP')}</span>
-                    <span>{t('stations.table.cols.status', 'TRẠNG THÁI')}</span>
-                    <span>{t('stations.table.cols.createdAt', 'NGÀY TẠO')}</span>
-                    <span className="text-right">{t('stations.table.cols.actions', 'THAO TÁC')}</span>
+                    <span>{t('stations.table.cols.code', 'Mã trạm')}</span>
+                    <span>{t('stations.table.cols.nameAndAddress', 'Tên & địa chỉ trạm')}</span>
+                    <span>{t('stations.table.cols.host', 'Chủ trạm')}</span>
+                    <span>{t('stations.table.cols.chargers', 'Trụ / cổng sạc')}</span>
+                    <span>{t('licenses.title', 'Giấy phép')}</span>
+                    <span>{t('stations.table.cols.status', 'Trạng thái')}</span>
+                    <span>{t('stations.table.cols.createdAt', 'Ngày tạo')}</span>
+                    <span className="text-right">{t('stations.table.cols.actions', 'Thao tác')}</span>
                   </div>
 
                   {isLoading ? (
                     <div className="flex flex-col gap-2 p-4">
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <Skeleton key={i} className="h-12 w-full rounded-[8px]" />
+                        <Skeleton key={i} className="h-12 w-full rounded-ctl" />
                       ))}
                     </div>
                   ) : rows.length === 0 ? (
@@ -387,8 +382,6 @@ function StationRow({
 }) {
   const { t } = useTranslation('admin');
   const navigate = useNavigate();
-  const toast = useToast();
-  const [copied, setCopied] = useState(false);
 
   const st = String(s.status).toUpperCase();
   const meta = STATUS_META[st] || { label: st, tone: 'neutral' as const };
@@ -396,15 +389,6 @@ function StationRow({
   const isYear = lic && String(lic.plan).toUpperCase() === 'YEARLY';
   const isActive = st === 'ACTIVE';
   const isSuspended = st === 'SUSPENDED';
-
-  const handleCopy = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const code = s.stationCode || s.id;
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    toast(t('stations.copiedCode', { code, defaultValue: 'Đã sao chép mã trạm' }), 'success');
-    setTimeout(() => setCopied(false), 1500);
-  };
 
   const menuItems = useMemo<MoreMenuItem[]>(() => {
     const items: MoreMenuItem[] = [
@@ -457,18 +441,8 @@ function StationRow({
       style={{ gridTemplateColumns: GRID_COLS }}
     >
       {/* Mã trạm */}
-      <div className="flex items-center gap-1.5 min-w-0 pr-2">
-        <span className="tabular-nums text-[11.5px] font-bold text-brand truncate">
-          {s.stationCode || s.id}
-        </span>
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-faint hover:bg-chip hover:text-ink transition"
-          title={t('stations.drawer.copyCode', 'Sao chép mã')}
-        >
-          {copied ? <IconCheck size={12} className="text-good" /> : <span className="text-[11px] tabular-nums">⧉</span>}
-        </button>
+      <div className="min-w-0 pr-2">
+        <CodeText value={s.stationCode || s.id} tone="brand" />
       </div>
 
       {/* Tên trạm & Địa chỉ */}
@@ -500,9 +474,6 @@ function StationRow({
         <span className="font-bold text-ink text-[12px]">
           {s.plannedChargePointCount ?? 0} {t('provisioning.cpListTitle', 'Trụ sạc')}
         </span>
-        <span className="text-[10.5px] text-faint">
-          {t('stations.table.cols.chargers', 'Quy hoạch')}
-        </span>
       </div>
 
       {/* Giấy phép */}
@@ -510,7 +481,7 @@ function StationRow({
         {lic ? (
           <>
             <div className="flex items-center">
-              <span className="rounded bg-brand-soft px-1.5 py-0.2 text-[10px] font-bold text-brand">
+              <span className="rounded bg-brand-soft px-1.5 py-0.5 text-[10px] font-bold text-brand">
                 {isYear ? t('licenses.historyDrawer.planYearly', 'Gói Năm') : t('licenses.historyDrawer.planMonthly', 'Gói Tháng')}
               </span>
             </div>

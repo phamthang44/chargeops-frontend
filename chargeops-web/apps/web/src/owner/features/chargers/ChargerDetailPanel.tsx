@@ -102,7 +102,7 @@ export function ChargerDetailPanel({
           )}
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-[11px] font-bold tabular-nums">
+          <span className="inline-flex items-center gap-1 rounded bg-warn-soft text-warn px-2 py-0.5 text-[11px] font-bold tabular-nums">
             {chargePoint.maxPowerKw || connectors.reduce((m, c) => Math.max(m, c.powerKw || 0), 0) || 0} kW
           </span>
           <IconLock size={14} className="text-disabled" />
@@ -261,13 +261,13 @@ function ConnectorCard({
           }
           className="inline-flex shrink-0 whitespace-nowrap items-center gap-[5px] rounded-full px-2.5 py-1 text-[11px] font-semibold hover:brightness-95 disabled:cursor-not-allowed disabled:hover:brightness-100"
           style={{
-            background: hasActiveIncident ? 'rgba(239, 68, 68, 0.15)' : pill.bg,
-            color: hasActiveIncident ? '#ef4444' : pill.fg,
+            background: hasActiveIncident ? 'var(--color-bad-soft)' : pill.bg,
+            color: hasActiveIncident ? 'var(--color-bad-deep)' : pill.fg,
           }}
         >
           <span
             className="h-[6px] w-[6px] rounded-full"
-            style={{ background: hasActiveIncident ? '#ef4444' : pill.fg }}
+            style={{ background: hasActiveIncident ? 'var(--color-bad-deep)' : pill.fg }}
           />
           {hasActiveIncident
             ? t('connectors.status.incident', 'Có sự cố')

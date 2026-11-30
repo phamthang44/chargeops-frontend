@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+  IconX,
   Button,
   IconAlertTriangle,
   IconCheck,
@@ -150,7 +151,7 @@ export function TermUpsertModal({ open, term, onClose, onSuccess }: TermUpsertMo
     <Modal open={open} onClose={onClose} maxWidth={580}>
       <div className="flex items-center justify-between border-b border-line/80 pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand">
+          <div className="flex h-9 w-9 items-center justify-center rounded-card bg-brand-soft text-brand">
             <IconShieldAlert size={19} />
           </div>
           <div>
@@ -169,15 +170,16 @@ export function TermUpsertModal({ open, term, onClose, onSuccess }: TermUpsertMo
         <button
           type="button"
           onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink transition-colors"
+          className="flex h-8 w-8 items-center justify-center rounded-ctl text-muted hover:bg-surface-2 hover:text-ink transition-colors"
+          aria-label={t('common:close', 'Đóng')}
         >
-          ✕
+          <IconX size={16} />
         </button>
       </div>
 
       <form onSubmit={handleSubmit} className="mt-4 space-y-4">
         {errorBanner && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-bad-border bg-bad-soft p-3 text-[12.5px] text-bad">
+          <div className="flex items-start gap-2.5 rounded-card border border-bad-border bg-bad-soft p-3 text-[12.5px] text-bad">
             <IconAlertTriangle size={16} className="mt-0.5 shrink-0" />
             <div className="flex-1 leading-relaxed">{errorBanner}</div>
           </div>
@@ -196,7 +198,7 @@ export function TermUpsertModal({ open, term, onClose, onSuccess }: TermUpsertMo
             value={termText}
             onChange={(e) => setTermText(e.target.value)}
             placeholder={t('prohibitedTerms.modal.termPlaceholder')}
-            className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[13px] text-ink placeholder:text-faint hover:border-line-hover focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 transition-all font-medium shadow-2xs"
+            className="w-full rounded-card border border-line bg-surface px-3.5 py-2.5 text-[13px] text-ink placeholder:text-faint hover:border-line-hover focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 transition-all font-medium"
             autoFocus={!isEdit}
           />
           <div className="mt-1 flex justify-between text-[11px] text-muted">
@@ -215,9 +217,9 @@ export function TermUpsertModal({ open, term, onClose, onSuccess }: TermUpsertMo
             <button
               type="button"
               onClick={() => setMatchType('WORD_OR_PHRASE')}
-              className={`rounded-xl border p-3 text-left transition-all ${
+              className={`rounded-card border p-3 text-left transition-all ${
                 matchType === 'WORD_OR_PHRASE'
-                  ? 'border-brand bg-brand-soft/40 shadow-xs ring-1 ring-brand/20'
+                  ? 'border-brand bg-brand-soft/40 ring-1 ring-brand/20'
                   : 'border-line bg-surface hover:border-line-hover hover:bg-surface-2'
               }`}
             >
@@ -237,9 +239,9 @@ export function TermUpsertModal({ open, term, onClose, onSuccess }: TermUpsertMo
             <button
               type="button"
               onClick={() => setMatchType('EXACT')}
-              className={`rounded-xl border p-3 text-left transition-all ${
+              className={`rounded-card border p-3 text-left transition-all ${
                 matchType === 'EXACT'
-                  ? 'border-brand bg-brand-soft/40 shadow-xs ring-1 ring-brand/20'
+                  ? 'border-brand bg-brand-soft/40 ring-1 ring-brand/20'
                   : 'border-line bg-surface hover:border-line-hover hover:bg-surface-2'
               }`}
             >
@@ -264,13 +266,13 @@ export function TermUpsertModal({ open, term, onClose, onSuccess }: TermUpsertMo
             {t('prohibitedTerms.modal.scopesLabel', 'Phạm vi áp dụng')}{' '}
             <span className="text-bad">*</span>
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl border border-line bg-surface p-3 shadow-2xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-card border border-line bg-surface p-3">
             {ALL_SCOPES.map((sc) => {
               const checked = scopes.includes(sc.id);
               return (
                 <label
                   key={sc.id}
-                  className="flex items-center gap-2.5 p-1 rounded-lg cursor-pointer hover:bg-surface-2 select-none transition-colors"
+                  className="flex items-center gap-2.5 p-1 rounded-ctl cursor-pointer hover:bg-surface-2 select-none transition-colors"
                 >
                   <input
                     type="checkbox"
@@ -288,7 +290,7 @@ export function TermUpsertModal({ open, term, onClose, onSuccess }: TermUpsertMo
         </div>
 
         {/* Enabled Toggle */}
-        <div className="flex items-center justify-between rounded-xl border border-line bg-surface-2/60 px-3.5 py-3 shadow-2xs">
+        <div className="flex items-center justify-between rounded-card border border-line bg-surface-2/60 px-3.5 py-3">
           <div>
             <div className="text-[13px] font-semibold text-ink">
               {t('prohibitedTerms.modal.enabledLabel', 'Kích hoạt quy tắc')}
@@ -311,7 +313,7 @@ export function TermUpsertModal({ open, term, onClose, onSuccess }: TermUpsertMo
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={t('prohibitedTerms.modal.notePlaceholder')}
-            className="w-full rounded-xl border border-line bg-surface px-3.5 py-2 text-[12.5px] text-ink placeholder:text-faint hover:border-line-hover focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 transition-all resize-none shadow-2xs"
+            className="w-full rounded-card border border-line bg-surface px-3.5 py-2 text-[12.5px] text-ink placeholder:text-faint hover:border-line-hover focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 transition-all resize-none"
           />
           <div className="mt-1 text-right text-[11px] text-muted">
             {note.length} / 500

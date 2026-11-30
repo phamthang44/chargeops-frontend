@@ -139,7 +139,7 @@ export function PolicyMarkdownViewer({
         regex.test(part) ? (
           <mark
             key={i}
-            className="rounded bg-amber-300 px-1 py-0.5 font-semibold text-slate-950 shadow-sm transition"
+            className="rounded bg-warn-pill px-1 py-0.5 font-semibold text-warn-deep ring-1 ring-warn-border transition"
           >
             {part}
           </mark>
@@ -462,7 +462,7 @@ export function PolicyMarkdownViewer({
           </span>
 
           {searchQuery && (
-            <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 border border-amber-300">
+            <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-warn-pill px-2.5 py-0.5 text-[11px] font-semibold text-warn-deep border border-warn-border">
               <IconSearch size={12} />
               {matchCount > 0
                 ? t('markdownViewer.readingStats.matches', {

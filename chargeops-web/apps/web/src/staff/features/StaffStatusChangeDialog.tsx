@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   Button,
   IconAlertTriangle,
+  IconArrowRight,
   IconBolt,
   IconClock,
   Modal,
@@ -97,7 +98,7 @@ export function StaffStatusChangeDialog({
     <Modal open onClose={onClose} maxWidth={480}>
       <div className="mb-3 flex items-start gap-3">
         <span
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] ${
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-card ${
             isMaint ? 'bg-warn-soft' : goingDown ? 'bg-bad-soft' : 'bg-owner-soft'
           }`}
         >
@@ -115,7 +116,7 @@ export function StaffStatusChangeDialog({
           </div>
           <div className="mt-1 flex items-center gap-2 text-[12px]">
             <StatusPill tone={statusTone(currentStatus)} label={t(`status.${currentStatus}`)} />
-            <span className="tabular-nums font-bold text-faint">→</span>
+            <IconArrowRight size={13} className="shrink-0 text-faint" aria-hidden="true" />
             <StatusPill tone={statusTone(target.next)} label={t(`status.${target.next}`)} />
           </div>
         </div>
@@ -134,7 +135,7 @@ export function StaffStatusChangeDialog({
       )}
 
       {target.kind === 'connector' && target.next === 'OFFLINE' && onReportIncident && (
-        <div className="mt-3 rounded-xl border border-bad-border bg-bad-soft p-3 text-[12px] text-bad-deep">
+        <div className="mt-3 rounded-card border border-bad-border bg-bad-soft p-3 text-[12px] text-bad-deep">
           <div className="mb-1 flex items-center gap-1.5 font-bold text-bad">
             <IconAlertTriangle size={15} />
             <span>{t('statusDialog.incidentTitle')}</span>
@@ -151,7 +152,7 @@ export function StaffStatusChangeDialog({
         </div>
       )}
 
-      <div className="mt-3.5 flex flex-col gap-1.5 rounded-[10px] bg-surface-2 p-3">
+      <div className="mt-3.5 flex flex-col gap-1.5 rounded-card bg-surface-2 p-3">
         <label className="text-[11.5px] font-bold text-ink">
           {t('statusDialog.reasonLabel')}
           {requiresReason && <span className="text-bad"> *</span>}
@@ -166,7 +167,7 @@ export function StaffStatusChangeDialog({
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
                   reason === p
                     ? 'border-owner bg-owner text-white font-semibold'
-                    : 'border-line bg-surface text-body hover:border-line'
+                    : 'border-line bg-surface text-body hover:border-line-hover'
                 }`}
               >
                 {p}
@@ -179,13 +180,13 @@ export function StaffStatusChangeDialog({
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder={t('statusDialog.reasonPlaceholder')}
-          className="w-full rounded-[8px] border border-line bg-surface px-3 py-2 text-[12px] font-medium text-ink focus:border-owner focus:outline-none"
+          className="w-full rounded-ctl border border-line bg-surface px-3 py-2 text-[12px] font-medium text-ink focus:border-owner focus:outline-none"
         />
         <span className="text-[10.5px] text-faint">{t('statusDialog.versionNote', { version })}</span>
       </div>
 
       {target.kind === 'connector' && target.next === 'AVAILABLE' && target.connector.activeIncidentId && (
-        <div className="mt-3 rounded-xl border border-bad-border bg-bad-soft p-3 text-[12px] text-bad-deep">
+        <div className="mt-3 rounded-card border border-bad-border bg-bad-soft p-3 text-[12px] text-bad-deep">
           <div className="mb-1 flex items-center gap-1.5 font-bold text-bad">
             <IconAlertTriangle size={15} />
             <span>

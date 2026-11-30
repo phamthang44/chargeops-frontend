@@ -3,8 +3,8 @@ import {
   Drawer,
   Button,
   StatusPill,
+  CodeText,
   IconCheck,
-  IconCopy,
   IconClock,
   IconAlertTriangle,
   IconCheckCircle,
@@ -14,7 +14,6 @@ import {
   formatVnd,
   type OwnerRefund,
 } from '@chargeops/api';
-import { useState } from 'react';
 
 export interface RefundAttemptsDrawerProps {
   open: boolean;
@@ -30,15 +29,8 @@ export function RefundAttemptsDrawer({
   onOpenRetry,
 }: RefundAttemptsDrawerProps) {
   const { t } = useTranslation(['owner', 'common']);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   if (!refund) return null;
-
-  const handleCopy = (text: string) => {
-    navigator.clipboard?.writeText(text);
-    setCopiedId(text);
-    setTimeout(() => setCopiedId(null), 1500);
-  };
 
   const attempts = refund.attempts || [];
 
@@ -51,8 +43,12 @@ export function RefundAttemptsDrawer({
           <div className="text-[14px] font-bold text-ink">
             {t('finance.attemptsDrawer.title', 'Lịch sử lần thử hoàn tiền')}
           </div>
-          <div className="text-[11px] font-medium text-muted">
-            Refund #{refund.refundId} · Booking #{refund.bookingCode || refund.bookingId}
+          <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[12px] font-medium text-muted">
+            <span>Refund</span>
+            <CodeText className="relative" value={refund.refundId} tone="ink" />
+            <span aria-hidden="true">·</span>
+            <span>Booking</span>
+            <CodeText className="relative" value={refund.bookingCode || refund.bookingId} tone="ink" />
           </div>
         </div>
       }
@@ -60,7 +56,7 @@ export function RefundAttemptsDrawer({
     >
       <div className="space-y-4 p-5">
         {/* Refund Status Overview */}
-        <div className="rounded-card border border-line bg-surface p-4 shadow-2xs space-y-2">
+        <div className="rounded-card border border-line bg-surface p-4 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-[12px] text-muted">{t('finance.refunds.table.cols.amount', 'Số tiền hoàn')}:</span>
             <span className="tabular-nums font-bold text-good text-[15px]">+{formatVnd(refund.amount)}</span>
@@ -90,7 +86,7 @@ export function RefundAttemptsDrawer({
           </div>
 
           {refund.requiresOwnerAction && (
-            <div className="mt-2 rounded-xl border border-bad/30 bg-bad-soft/40 p-2.5 text-[11.5px] text-bad flex items-start gap-2">
+            <div className="mt-2 rounded-ctl bg-bad-soft p-2.5 text-[11.5px] text-bad-deep flex items-start gap-2">
               <IconAlertTriangle size={15} className="shrink-0 mt-0.5" />
               <span>
                 {t(
@@ -109,7 +105,7 @@ export function RefundAttemptsDrawer({
           </h4>
 
           {attempts.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-hairline py-8 text-center text-[12px] text-muted">
+            <div className="rounded-card border border-dashed border-line py-8 text-center text-[12px] text-muted">
               {t('finance.attemptsDrawer.empty', 'Chưa có thông tin lần thử nào.')}
             </div>
           ) : (
@@ -141,7 +137,7 @@ export function RefundAttemptsDrawer({
                     </div>
 
                     {/* Attempt Card */}
-                    <div className="rounded-xl border border-hairline bg-surface p-3.5 shadow-2xs space-y-1.5">
+                    <div className="rounded-card border border-line bg-surface p-3.5 space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-[12.5px] text-ink">
                           {t('finance.attemptsDrawer.attemptNo', { seq: att.sequenceNo || idx + 1, defaultValue: `Attempt #${att.sequenceNo || idx + 1}` })} · {att.executionMode === 'SIMULATOR' ? t('finance.attemptsDrawer.autoMode', 'Simulator channel') : t('finance.attemptsDrawer.manualMode', 'Manual record')}
@@ -169,7 +165,7 @@ export function RefundAttemptsDrawer({
                       )}
 
                       {att.failureReason && (
-                        <div className="rounded-lg bg-bad-soft/40 p-2 text-[11px] text-bad tabular-nums">
+                        <div className="rounded-ctl bg-bad-soft p-2 text-[11px] text-bad-deep tabular-nums">
                           {t('finance.attemptsDrawer.failureReason', 'Lý do lỗi')}: {att.failureReason}
                         </div>
                       )}

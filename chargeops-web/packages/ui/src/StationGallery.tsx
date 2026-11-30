@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ImageKitImage } from './ImageKitImage';
 import { ImageUploadDropzone, type ImageUploadResult } from './ImageUploadDropzone';
 import { Button } from './Button';
 import { Modal } from './Modal';
 import { Checkbox } from './Checkbox';
+import { IconX } from './icons';
 
 export interface StationGalleryAsset {
   id?: string;
@@ -44,6 +46,7 @@ export const StationGallery: React.FC<StationGalleryProps> = ({
   readOnly = false,
   className = '',
 }) => {
+  const { t } = useTranslation('ui');
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [uploadAsPrimary, setUploadAsPrimary] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -241,9 +244,10 @@ export const StationGallery: React.FC<StationGalleryProps> = ({
             <button
               type="button"
               onClick={() => setIsUploadModalOpen(false)}
-              className="text-faint hover:text-ink text-sm p-1 rounded-md transition-colors"
+              aria-label={t('drawer.close')}
+              className="text-faint hover:text-ink p-1 rounded-md transition-colors"
             >
-              ✕
+              <IconX size={16} />
             </button>
           </div>
           <ImageUploadDropzone

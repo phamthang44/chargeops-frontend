@@ -139,14 +139,14 @@ function StaffGuardScreen({
       className="flex min-h-screen items-center justify-center bg-canvas p-8"
       style={{ animation: 'fadeIn .25s ease' }}
     >
-      <div className="w-full max-w-[480px] rounded-panel border border-line bg-surface p-8 text-center shadow-subtle">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-card bg-danger-soft text-danger">
+      <div className="w-full max-w-[480px] rounded-panel border border-line bg-surface p-8 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-card bg-bad-soft text-bad">
           <IconAlertTriangle size={24} />
         </div>
         <h2 className="mb-2 text-[18px] font-bold text-ink">{title}</h2>
         <p className="mb-6 text-[13px] leading-relaxed text-muted">{body}</p>
         {detail ? (
-          <p className="mb-6 rounded-xl bg-canvas px-4 py-3 text-[12px] leading-relaxed text-muted">
+          <p className="mb-6 rounded-card bg-canvas px-4 py-3 text-[12px] leading-relaxed text-muted">
             {detail}
           </p>
         ) : null}

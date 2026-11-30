@@ -14,7 +14,10 @@ import {
   Button,
   Card,
   FilterTabs,
+  IconChevronDown,
+  IconChevronUp,
   IconInfo,
+  IconInfoCircle,
   IconRefreshCw,
   MetricCard,
   MetricStrip,
@@ -281,7 +284,11 @@ export function TicketsPage({
         >
           <IconInfo size={14} className="text-brand" />
           <span>{t('statusExplains.title', 'Ý nghĩa các trạng thái sự cố & Quy trình xử lý')}</span>
-          <span className="text-[10px] text-faint">({showStatusGuide ? '▲' : '▼'})</span>
+          {showStatusGuide ? (
+            <IconChevronUp size={13} className="text-faint" aria-hidden="true" />
+          ) : (
+            <IconChevronDown size={13} className="text-faint" aria-hidden="true" />
+          )}
         </button>
 
         {showStatusGuide && (
@@ -350,7 +357,7 @@ export function TicketsPage({
 
           {workstream === 'platform' && (
             <div className="flex items-start gap-2 rounded-xl border border-brand-line/60 bg-brand-soft/30 p-2.5 text-[11.5px] text-brand-deep">
-              <span className="font-bold">ℹ️</span>
+              <IconInfoCircle size={14} className="mt-px shrink-0" />
               <span>{t('workstream.platformHelp', 'Admin trực tiếp tiếp nhận và xử lý các sự cố liên quan đến tài khoản tài xế, app lỗi, nạp rút tiền cọc và thanh toán toàn nền tảng.')}</span>
             </div>
           )}

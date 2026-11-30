@@ -14,6 +14,8 @@ import {
   IconAlertCircle,
   IconShield,
   IconPin,
+  IconX,
+  IconArrowRight,
 } from '@chargeops/ui';
 
 interface AssignTicketDrawerProps {
@@ -114,9 +116,10 @@ export function AssignTicketDrawer({
         <button
           type="button"
           onClick={onClose}
+          aria-label={t('ui:drawer.close')}
           className="rounded-lg p-1 text-muted hover:bg-surface-2 hover:text-ink transition-colors"
         >
-          <span className="text-sm font-bold">✕</span>
+          <IconX size={16} />
         </button>
       </div>
 
@@ -169,7 +172,8 @@ export function AssignTicketDrawer({
                       navigate('/admin/users');
                     }}
                   >
-                    {t('assignModal.goToUsers', 'Quản lý người dùng toàn hệ thống →')}
+                    {t('assignModal.goToUsers', 'Quản lý người dùng toàn hệ thống')}
+                    <IconArrowRight size={13} className="ml-1" aria-hidden="true" />
                   </Button>
                 </div>
               ) : (
@@ -251,7 +255,8 @@ export function AssignTicketDrawer({
                       navigate('/owner/staff');
                     }}
                   >
-                    {t('assignModal.goToStaff', 'Quản lý nhân viên trạm →')}
+                    {t('assignModal.goToStaff', 'Quản lý nhân viên trạm')}
+                    <IconArrowRight size={13} className="ml-1" aria-hidden="true" />
                   </Button>}
                 </div>
               ) : (

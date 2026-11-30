@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { formatVnd, SYSTEM_BOOKING_RULES, type PricingConfig } from '@chargeops/api';
-import { Button, IconAlertTriangle, IconCheck, IconClock, Modal } from '@chargeops/ui';
+import { Button, IconAlertTriangle, IconArrowRight, IconCheck, IconClock, Modal } from '@chargeops/ui';
 
 export interface PricingConfirmModalProps {
   open: boolean;
@@ -142,7 +142,7 @@ export function PricingConfirmModal({
               {initialConfig && basePriceChanged && (
                 <>
                   <span className="text-faint line-through">{formatVnd(initialConfig.basePriceVnd)}</span>
-                  <span className="text-faint">→</span>
+                  <IconArrowRight size={12} className="shrink-0 text-faint" />
                 </>
               )}
               <span className={`font-bold ${basePriceChanged ? 'text-owner-deep font-extrabold' : 'text-ink'}`}>
@@ -162,7 +162,7 @@ export function PricingConfirmModal({
                   <span className="text-faint line-through">
                     {initialConfig.minBookingDurationMin} {t('pricing.confirmModal.minutesUnit', { defaultValue: 'phút' })}
                   </span>
-                  <span className="text-faint">→</span>
+                  <IconArrowRight size={12} className="shrink-0 text-faint" />
                 </>
               )}
               <span className={`font-bold ${minDurationChanged ? 'text-owner-deep font-extrabold' : 'text-ink'}`}>
@@ -195,7 +195,7 @@ export function PricingConfirmModal({
                     <span className="font-semibold text-ink">{diff.dayLabel}:</span>
                     <div className="flex items-center gap-1.5 tabular-nums">
                       <span className="text-faint line-through">{diff.fromText}</span>
-                      <span className="text-faint">→</span>
+                      <IconArrowRight size={12} className="shrink-0 text-faint" />
                       <span className="font-bold text-owner-deep">{diff.toText}</span>
                     </div>
                   </div>
@@ -218,7 +218,7 @@ export function PricingConfirmModal({
                       defaultValue: `${initialConfig.touRules.length} khung`,
                     })}
                   </span>
-                  <span className="text-faint">→</span>
+                  <IconArrowRight size={12} className="shrink-0 text-faint" />
                 </>
               )}
               <span className={`font-bold ${touRulesChanged ? 'text-owner-deep font-extrabold' : 'text-ink'}`}>

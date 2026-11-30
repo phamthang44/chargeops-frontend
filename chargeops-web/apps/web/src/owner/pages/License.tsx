@@ -13,6 +13,7 @@ import {
 import {
   Card,
   IconAlertTriangle,
+  IconArrowRight,
   IconBolt,
   IconClock,
   IconInfo,
@@ -75,7 +76,7 @@ export function License() {
 
       {/* High-End Station Selector Bar */}
       {stationList.length > 1 ? (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-card border border-line bg-surface p-3.5 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-card border border-line bg-surface p-3.5">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-owner-soft text-owner-deep">
               <IconBolt size={20} />
@@ -116,7 +117,7 @@ export function License() {
           </div>
         </div>
       ) : currentStation ? (
-        <div className="flex items-center gap-3 rounded-card border border-line bg-surface p-3 px-4 shadow-sm">
+        <div className="flex items-center gap-3 rounded-card border border-line bg-surface p-3 px-4">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-owner-soft text-owner-deep">
             <IconBolt size={18} />
           </div>
@@ -224,29 +225,25 @@ function Body({ license, station, history }: { license: License; station: Statio
           <MetricCard
             label={t('license.metrics.validityStatus', { defaultValue: 'Trạng thái hiệu lực' })}
             value={statusLabel}
-            accent={isActive ? (daysLeft <= 30 ? '#9a6b16' : '#0d8a5a') : isExpired ? '#c0392b' : '#5b54e8'}
           />
         </div>
         <MetricCard
           label={t('license.metrics.subscriptionPlan', { defaultValue: 'Gói Subscription' })}
           value={planShort}
-          accent="#5b54e8"
         />
         <MetricCard
           label={t('license.metrics.remainingTime', { defaultValue: 'Thời hạn còn lại' })}
           value={remainingValue}
-          accent={daysLeft <= 15 ? '#c0392b' : daysLeft <= 30 ? '#9a6b16' : '#0d8a5a'}
         />
         <MetricCard
           label={t('license.metrics.subscriptionFee', { defaultValue: 'Phí subscription' })}
           value={fee > 0 ? formatVnd(fee) : '—'}
-          accent="#10111a"
         />
       </div>
 
       {/* Advisory Banners */}
       {isPendingApproval && isActive && (
-        <div className="flex items-start gap-3 rounded-[11px] border border-brand-border bg-brand-soft/30 p-4 text-[13px] leading-relaxed text-ink shadow-sm">
+        <div className="flex items-start gap-3 rounded-[11px] border border-brand-border bg-brand-soft/30 p-4 text-[13px] leading-relaxed text-ink">
           <IconShieldCheck size={20} className="mt-0.5 shrink-0 text-brand" />
           <div>
             <div className="font-bold text-brand-strong">
@@ -265,7 +262,7 @@ function Body({ license, station, history }: { license: License; station: Statio
       )}
 
       {isActive && daysLeft <= 30 && (
-        <div className="flex items-start gap-3 rounded-[11px] border border-warn-border bg-warn-soft p-4 text-[13px] leading-relaxed text-warn-deep shadow-sm">
+        <div className="flex items-start gap-3 rounded-[11px] border border-warn-border bg-warn-soft p-4 text-[13px] leading-relaxed text-warn-deep">
           <IconClock size={20} className="mt-0.5 shrink-0 text-warn" />
           <div>
             <div className="font-bold">
@@ -290,7 +287,7 @@ function Body({ license, station, history }: { license: License; station: Statio
       )}
 
       {isSuspended && (
-        <div className="flex items-start gap-3 rounded-[11px] border border-warn-border bg-warn-soft p-4 text-[13px] leading-relaxed text-warn-deep shadow-sm">
+        <div className="flex items-start gap-3 rounded-[11px] border border-warn-border bg-warn-soft p-4 text-[13px] leading-relaxed text-warn-deep">
           <IconAlertTriangle size={20} className="mt-0.5 shrink-0 text-warn" />
           <div>
             <div className="font-bold text-ink">
@@ -315,7 +312,7 @@ function Body({ license, station, history }: { license: License; station: Statio
       )}
 
       {isExpired && (
-        <div className="flex items-start gap-3 rounded-[11px] border border-bad-border bg-bad-soft p-4 text-[13px] leading-relaxed text-bad-deep shadow-sm">
+        <div className="flex items-start gap-3 rounded-[11px] border border-bad-border bg-bad-soft p-4 text-[13px] leading-relaxed text-bad-deep">
           <IconAlertTriangle size={20} className="mt-0.5 shrink-0 text-bad" />
           <div>
             <div className="font-bold">
@@ -387,9 +384,10 @@ function Body({ license, station, history }: { license: License; station: Statio
             </div>
           </div>
 
-          <div className="mt-5 rounded-[8px] bg-surface-2 p-2.5 text-[11.5px] text-muted">
-            {t('license.details.currentTerm', { defaultValue: 'Kỳ hạn hiện tại:' })}{' '}
-            <span className="font-semibold text-ink">{startDate ? formatDateVn(startDate) : '—'}</span> →{' '}
+          <div className="mt-5 flex flex-wrap items-center gap-1.5 rounded-[8px] bg-surface-2 p-2.5 text-[11.5px] text-muted">
+            <span>{t('license.details.currentTerm', { defaultValue: 'Kỳ hạn hiện tại:' })}</span>
+            <span className="font-semibold text-ink">{startDate ? formatDateVn(startDate) : '—'}</span>
+            <IconArrowRight size={12} className="shrink-0 text-faint" />
             <span className="font-semibold text-ink">{expiryDate ? formatDateVn(expiryDate) : '—'}</span>
           </div>
         </Card>
@@ -411,7 +409,10 @@ function Body({ license, station, history }: { license: License; station: Statio
                   {t('license.guidelines.monthlyTitle', { defaultValue: 'Gói Tháng (1 tháng)' })}
                 </div>
                 <div className="mt-0.5 text-[13px] font-extrabold text-ink">
-                  {t('license.guidelines.monthlyPrice', { defaultValue: '500.000 đ' })}
+                  {t('license.guidelines.monthlyPrice', {
+                    price: formatVnd(500_000),
+                    defaultValue: formatVnd(500_000),
+                  })}
                 </div>
                 <div className="text-[10px] text-muted">
                   {t('license.guidelines.monthlyFlex', { defaultValue: 'Linh hoạt theo tháng' })}
@@ -425,10 +426,16 @@ function Body({ license, station, history }: { license: License; station: Statio
                   {t('license.guidelines.yearlyTitle', { defaultValue: 'Gói Năm (1 năm)' })}
                 </div>
                 <div className="mt-0.5 text-[13px] font-extrabold text-brand">
-                  {t('license.guidelines.yearlyPrice', { defaultValue: '5.000.000 đ' })}
+                  {t('license.guidelines.yearlyPrice', {
+                    price: formatVnd(5_000_000),
+                    defaultValue: formatVnd(5_000_000),
+                  })}
                 </div>
                 <div className="text-[10px] text-brand-strong">
-                  {t('license.guidelines.yearlySave', { defaultValue: 'Tiết kiệm 1.000.000 đ' })}
+                  {t('license.guidelines.yearlySave', {
+                    price: formatVnd(1_000_000),
+                    defaultValue: `Tiết kiệm ${formatVnd(1_000_000)}`,
+                  })}
                 </div>
               </div>
             </div>
@@ -511,8 +518,10 @@ function Body({ license, station, history }: { license: License; station: Statio
                     <span className="rounded bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-body">
                       {hPlanLabel}
                     </span>
-                    <span className="text-muted">
-                      {hStart ? formatDateVn(hStart) : '—'} → <span className="font-semibold text-ink">{hExp ? formatDateVn(hExp) : '—'}</span>
+                    <span className="inline-flex items-center gap-1.5 text-muted">
+                      <span>{hStart ? formatDateVn(hStart) : '—'}</span>
+                      <IconArrowRight size={12} className="shrink-0 text-faint" />
+                      <span className="font-semibold text-ink">{hExp ? formatDateVn(hExp) : '—'}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-3">

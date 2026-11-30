@@ -27,15 +27,14 @@ export function ChargerStatsStrip({ groups }: { groups: ChargePointGroup[] }) {
 
   return (
     <MetricStrip className="mb-4">
-      <MetricCard label={t('connectors.stats.chargePoints', 'TỔNG TRỤ SẠC')} value={String(totalChargePoints)} accent="#5b54e8" />
-      <MetricCard label={t('connectors.stats.available', 'SẴN SÀNG')} value={String(available)} accent="#12a150" />
-      <MetricCard label={t('connectors.stats.inuse', 'ĐANG SẠC')} value={String(inuse)} accent="#3b82f6" />
-      <MetricCard label={t('connectors.stats.offline', 'NGOẠI TUYẾN')} value={String(offline)} accent="#f59e0b" />
+      <MetricCard label={t('connectors.stats.chargePoints', 'TỔNG TRỤ SẠC')} value={String(totalChargePoints)} />
+      <MetricCard label={t('connectors.stats.available', 'SẴN SÀNG')} value={String(available)} />
+      <MetricCard label={t('connectors.stats.inuse', 'ĐANG SẠC')} value={String(inuse)} />
+      <MetricCard label={t('connectors.stats.offline', 'NGOẠI TUYẾN')} value={String(offline)} />
       <MetricCard
         label={t('connectors.stats.incidents', 'CÓ SỰ CỐ')}
         value={String(incidentCount)}
         sub={incidentCount > 0 ? t('connectors.stats.needAction', 'Cần khắc phục') : t('connectors.stats.allNormal', 'Bình thường')}
-        accent={incidentCount > 0 ? '#ef4444' : '#64748b'}
       />
     </MetricStrip>
   );

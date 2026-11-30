@@ -9,6 +9,7 @@ import {
 import {
   Drawer,
   EmptyState,
+  IconArrowRight,
   IconBolt,
   IconClock,
   IconHistory,
@@ -230,7 +231,7 @@ export function EquipmentStatusHistoryDrawer({
                       {/* Transition: From Status -> To Status */}
                       <div className="flex flex-wrap items-center gap-2 text-[12px]">
                         <StatusPill tone={fromMeta.tone} label={fromMeta.label} />
-                        <span className="text-faint font-bold tabular-nums">→</span>
+                        <IconArrowRight size={12} className="text-faint" aria-hidden="true" />
                         <StatusPill tone={toMeta.tone} label={toMeta.label} />
                       </div>
 

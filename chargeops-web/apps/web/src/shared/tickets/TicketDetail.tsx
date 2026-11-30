@@ -4,6 +4,7 @@ import { formatDateVn } from '@chargeops/api';
 import {
   Card,
   IconArrowLeft,
+  IconArrowRight,
   IconHistory,
   IconPin,
   IconRefreshCw,
@@ -280,7 +281,8 @@ export function TicketDetail({
               onClick={() => setMobileTab('records')}
               className="text-[11px] font-semibold text-brand hover:underline shrink-0"
             >
-              {t('detail.mobileTabs.viewRecords', 'Chi tiết hồ sơ →')}
+              {t('detail.mobileTabs.viewRecords', 'Chi tiết hồ sơ')}
+              <IconArrowRight size={12} className="ml-1 inline-block align-[-1px]" aria-hidden="true" />
             </button>
           </div>
         )}

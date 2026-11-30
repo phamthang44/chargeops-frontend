@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  USER_ROLE_BADGE,
   USER_STATUS,
   formatDateVn,
   useApi,
@@ -11,6 +10,7 @@ import {
   type AdminUserStatusValue,
 } from '@chargeops/api';
 import {
+  Avatar,
   Card,
   EmptyState,
   FilterTabs,
@@ -35,11 +35,6 @@ type StatusFilter = 'all' | AdminUserStatusValue;
 
 const GRID_COLS = '1.6fr 0.9fr 1fr 0.9fr';
 const PAGE_SIZE = 10;
-
-function initialsOf(name: string) {
-  const p = name.trim().split(/\s+/);
-  return ((p[0]?.[0] ?? '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
-}
 
 function newCommandId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -218,10 +213,10 @@ export function Users() {
       ) : (
         <>
           <MetricStrip className="mb-4">
-            <MetricCard label={t('users.kpi.total')} value={String(summary?.totalProfiles ?? total)} accent="#5b54e8" />
-            <MetricCard label={t('users.kpi.drivers')} value={String(summary?.byRole?.DRIVER ?? 0)} accent="#0d8a5a" />
-            <MetricCard label={t('users.kpi.staff')} value={String(summary?.byRole?.STAFF ?? 0)} accent="#b7791f" />
-            <MetricCard label={t('users.kpi.suspended')} value={String(summary?.byStatus?.SUSPENDED ?? 0)} accent="#c0392b" />
+            <MetricCard label={t('users.kpi.total')} value={String(summary?.totalProfiles ?? total)} />
+            <MetricCard label={t('users.kpi.drivers')} value={String(summary?.byRole?.DRIVER ?? 0)} />
+            <MetricCard label={t('users.kpi.staff')} value={String(summary?.byRole?.STAFF ?? 0)} />
+            <MetricCard label={t('users.kpi.suspended')} value={String(summary?.byStatus?.SUSPENDED ?? 0)} />
           </MetricStrip>
 
           <div className="mb-3.5 flex flex-wrap items-center gap-2">
@@ -313,16 +308,8 @@ export function Users() {
 
 function RoleBadge({ role }: { role: string }) {
   const { t } = useTranslation('admin');
-  const meta = USER_ROLE_BADGE[role as keyof typeof USER_ROLE_BADGE] ?? USER_ROLE_BADGE.UNKNOWN;
   const label = t(`users.roles.${role}`, t('users.roles.UNKNOWN', 'Chưa xác định'));
-  return (
-    <span
-      className="inline-block rounded-[6px] px-[9px] py-[3px] text-[10px] font-semibold uppercase tracking-[0.06em]"
-      style={{ background: meta.bg, color: meta.fg }}
-    >
-      {label}
-    </span>
-  );
+  return <StatusPill tone={role === 'ADMIN' ? 'ink' : role === 'OWNER' ? 'good' : 'neutral'} label={label} />;
 }
 
 function UserRow({ user, onSelect }: { user: AdminUserProfile; onSelect: () => void }) {
@@ -335,9 +322,7 @@ function UserRow({ user, onSelect }: { user: AdminUserProfile; onSelect: () => v
       style={{ gridTemplateColumns: GRID_COLS }}
     >
       <span className="flex items-center gap-2.5">
-        <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-brand-soft tabular-nums text-[11.5px] font-semibold text-brand">
-          {initialsOf(user.displayName)}
-        </span>
+        <Avatar name={user.displayName} size="sm" tone="brand" />
         <span className="flex min-w-0 flex-col">
           <span className="truncate font-semibold">{user.displayName}</span>
           <span className="truncate tabular-nums text-[11px] text-faint">{user.email}</span>

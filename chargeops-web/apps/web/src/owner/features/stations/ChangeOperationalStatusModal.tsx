@@ -5,8 +5,10 @@ import {
   Button,
   IconAlertTriangle,
   IconCheck,
+  IconCheckCircle,
   IconClock,
   Modal,
+  StatusPill,
   useToast,
 } from '@chargeops/ui';
 import {
@@ -129,22 +131,22 @@ export function ChangeOperationalStatusModal({
             }}
             className={`flex items-start gap-3 rounded-[10px] border p-3 cursor-pointer transition-all ${
               selectedStatus === 'OPERATING'
-                ? 'border-emerald-500/70 bg-emerald-500/5'
+                ? 'border-owner bg-owner-soft/50'
                 : 'border-line bg-surface hover:bg-surface-2'
             }`}
           >
             <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-line">
-              {selectedStatus === 'OPERATING' && <span className="h-2 w-2 rounded-full bg-emerald-500" />}
+              {selectedStatus === 'OPERATING' && <span className="h-2 w-2 rounded-full bg-good" />}
             </span>
             <div className="flex-1">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[13px] font-bold text-ink">
                   {t('stations.operationalStatus.OPERATING', { defaultValue: 'Đang vận hành (Tiếp nhận khách)' })}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.2 text-[10.5px] font-bold text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  {t('stations.operationalModal.standardBadge', { defaultValue: 'Chuẩn' })}
-                </span>
+                <StatusPill
+                  tone="good"
+                  label={t('stations.operationalModal.standardBadge', { defaultValue: 'Chuẩn' })}
+                />
               </div>
               <div className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
                 {t('stations.operationalModal.operatingDesc', {
@@ -162,21 +164,22 @@ export function ChangeOperationalStatusModal({
             }}
             className={`flex items-start gap-3 rounded-[10px] border p-3 cursor-pointer transition-all ${
               selectedStatus === 'PAUSED'
-                ? 'border-rose-500/70 bg-rose-500/5'
+                ? 'border-bad bg-bad-soft/60'
                 : 'border-line bg-surface hover:bg-surface-2'
             }`}
           >
             <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-line">
-              {selectedStatus === 'PAUSED' && <span className="h-2 w-2 rounded-full bg-rose-500" />}
+              {selectedStatus === 'PAUSED' && <span className="h-2 w-2 rounded-full bg-bad" />}
             </span>
             <div className="flex-1">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[13px] font-bold text-ink">
                   {t('stations.operationalStatus.PAUSED', { defaultValue: 'Tạm dừng đón khách (Paused)' })}
                 </span>
-                <span className="inline-flex items-center rounded-full bg-rose-500/10 px-2 py-0.2 text-[10.5px] font-bold text-rose-600 dark:text-rose-300 border border-rose-500/20">
-                  {t('stations.operationalModal.ownerPausedBadge', { defaultValue: 'Chủ động ngưng' })}
-                </span>
+                <StatusPill
+                  tone="bad"
+                  label={t('stations.operationalModal.ownerPausedBadge', { defaultValue: 'Chủ động ngưng' })}
+                />
               </div>
               <div className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
                 {t('stations.operationalModal.pausedDesc', {
@@ -194,21 +197,22 @@ export function ChangeOperationalStatusModal({
             }}
             className={`flex items-start gap-3 rounded-[10px] border p-3 cursor-pointer transition-all ${
               selectedStatus === 'MAINTENANCE'
-                ? 'border-amber-500/70 bg-amber-500/5'
+                ? 'border-warn bg-warn-soft/60'
                 : 'border-line bg-surface hover:bg-surface-2'
             }`}
           >
             <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-line">
-              {selectedStatus === 'MAINTENANCE' && <span className="h-2 w-2 rounded-full bg-amber-500" />}
+              {selectedStatus === 'MAINTENANCE' && <span className="h-2 w-2 rounded-full bg-warn" />}
             </span>
             <div className="flex-1">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[13px] font-bold text-ink">
                   {t('stations.operationalStatus.MAINTENANCE', { defaultValue: 'Đang bảo trì trạm (Maintenance)' })}
                 </span>
-                <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.2 text-[10.5px] font-bold text-amber-600 dark:text-amber-300 border border-amber-500/20">
-                  {t('stations.operationalModal.technicalBadge', { defaultValue: 'Kỹ thuật' })}
-                </span>
+                <StatusPill
+                  tone="warn"
+                  label={t('stations.operationalModal.technicalBadge', { defaultValue: 'Kỹ thuật' })}
+                />
               </div>
               <div className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
                 {t('stations.operationalModal.maintenanceDesc', {
@@ -268,7 +272,7 @@ export function ChangeOperationalStatusModal({
             </div>
 
             {validationError && (
-              <div className="text-[11.5px] font-semibold text-rose-600 dark:text-rose-300">
+              <div className="text-[11.5px] font-semibold text-bad">
                 {validationError}
               </div>
             )}
@@ -277,8 +281,8 @@ export function ChangeOperationalStatusModal({
 
         {/* Reassurance Callout */}
         {selectedStatus === 'OPERATING' ? (
-          <div className="mb-5 flex items-start gap-2 rounded-[9px] border border-emerald-500/20 bg-emerald-500/10 p-2.5 text-[11.5px] leading-relaxed text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-200">
-            <span className="shrink-0 text-emerald-600 dark:text-emerald-300 font-bold">✓</span>
+          <div className="mb-5 flex items-start gap-2 rounded-[9px] border border-owner-border bg-owner-soft p-2.5 text-[11.5px] leading-relaxed text-owner-deep">
+            <IconCheckCircle size={15} className="mt-0.5 shrink-0 text-good" />
             <div>
               {t('stations.operationalModal.operatingNotice', {
                 defaultValue:

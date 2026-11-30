@@ -4,6 +4,7 @@ import { useApi, formatDateTimeVn, type StaffEquipmentHistoryItem } from '@charg
 import {
   Drawer,
   EmptyState,
+  IconArrowRight,
   IconClock,
   IconHistory,
   IconShield,
@@ -89,7 +90,7 @@ export function StaffStatusHistoryDrawer({
       onClose={onClose}
       title={
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-soft text-brand">
+          <span className="flex h-7 w-7 items-center justify-center rounded-ctl bg-brand-soft text-brand">
             <IconHistory size={16} />
           </span>
           <div>
@@ -104,11 +105,11 @@ export function StaffStatusHistoryDrawer({
       }
       width="500px"
     >
-      <div className="flex flex-col gap-4 p-4 text-[13px] text-body">
+      <div className="flex flex-col gap-4 text-[13px] text-body">
         {isLoading && (
           <div className="flex flex-col gap-3">
-            <Skeleton className="h-20 w-full rounded-xl" />
-            <Skeleton className="h-20 w-full rounded-xl" />
+            <Skeleton className="h-20 w-full rounded-card" />
+            <Skeleton className="h-20 w-full rounded-card" />
           </div>
         )}
 
@@ -136,9 +137,8 @@ export function StaffStatusHistoryDrawer({
         )}
 
         {!isLoading && !error && events.length > 0 && (
-          <div className="flex flex-col">
+          <div className="divide-y divide-hairline">
             {events.map((evt, idx) => {
-              const isLast = idx === events.length - 1;
               const actorKey = evt.actorType ? evt.actorType.toLowerCase() : '';
               const actorLabel = t(`equipmentHistory.actor.${actorKey}`, {
                 defaultValue: evt.actorType || '',
@@ -152,74 +152,64 @@ export function StaffStatusHistoryDrawer({
                     : 'border-line bg-surface-2 text-faint';
 
               return (
-                <div key={evt.id || idx} className="flex items-stretch gap-3">
-                  <div className="flex flex-col items-center">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-surface bg-brand ring-2 ring-brand/20 shadow-xs">
-                      <div className="h-1.5 w-1.5 rounded-full bg-white" />
-                    </div>
-                    {!isLast && <div className="my-1 w-[2px] flex-1 bg-line-2" />}
-                  </div>
-
-                  <div className={`flex-1 ${isLast ? 'pb-2' : 'pb-4'}`}>
-                    <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3.5 shadow-xs transition hover:border-brand/30 hover:shadow-sm">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2 text-[11px]">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-bold ${actorBadgeClass}`}
-                        >
-                          {evt.actorType === 'SYSTEM' ? (
-                            <IconWrench size={11} />
-                          ) : evt.actorType === 'ADMIN' ? (
-                            <IconShield size={11} />
-                          ) : (
-                            <IconUsers size={11} />
-                          )}
-                          <span>{actorLabel}</span>
-                        </span>
-                        <span className="flex items-center gap-1 tabular-nums text-faint">
-                          <IconClock size={11} />
-                          <span>{formatDateTimeVn(evt.performedAt)}</span>
-                        </span>
-                      </div>
-
-                      <div className="text-[12px] font-medium text-muted">
+                <div key={evt.id || idx} className="flex flex-col gap-2 py-3.5 first:pt-0 last:pb-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-medium ${actorBadgeClass}`}
+                      >
+                        {evt.actorType === 'SYSTEM' ? (
+                          <IconWrench size={11} />
+                        ) : evt.actorType === 'ADMIN' ? (
+                          <IconShield size={11} />
+                        ) : (
+                          <IconUsers size={11} />
+                        )}
+                        <span>{actorLabel}</span>
+                      </span>
+                      <span className="text-[12px] text-muted">
                         {evt.dimension === 'CHARGE_POINT'
                           ? t('equipmentHistory.chargePointLabel', 'Trụ sạc')
                           : t('equipmentHistory.connectorLabel', 'Súng sạc')}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                        <StatusPill
-                          tone={toneFor(evt.fromStatus)}
-                          label={t(`equipmentHistory.status.${evt.fromStatus}`, {
-                            defaultValue: evt.fromStatus,
-                          })}
-                        />
-                        <span className="tabular-nums font-bold text-faint">→</span>
-                        <StatusPill
-                          tone={toneFor(evt.toStatus)}
-                          label={t(`equipmentHistory.status.${evt.toStatus}`, {
-                            defaultValue: evt.toStatus,
-                          })}
-                        />
-                      </div>
-
-                      {evt.reason && (
-                        <div className="rounded-[8px] bg-surface-2 px-2.5 py-1.5 text-[11.5px] leading-relaxed text-body">
-                          <span className="font-semibold text-faint">
-                            {t('equipmentHistory.reasonLabel', 'Lý do:')}{' '}
-                          </span>
-                          <span className="font-medium text-ink">{formatStatusReason(evt.reason, t, evt)}</span>
-                        </div>
-                      )}
-
-                      {evt.performedByDisplayName && (
-                        <div className="text-[11px] text-faint">
-                          {t('equipmentHistory.performedBy', 'Thực hiện bởi:')}{' '}
-                          <span className="font-semibold text-muted">{evt.performedByDisplayName}</span>
-                        </div>
-                      )}
+                      </span>
                     </div>
+                    <span className="flex items-center gap-1 tabular-nums text-faint">
+                      <IconClock size={11} />
+                      <span>{formatDateTimeVn(evt.performedAt)}</span>
+                    </span>
                   </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-[12px]">
+                    <StatusPill
+                      tone={toneFor(evt.fromStatus)}
+                      label={t(`equipmentHistory.status.${evt.fromStatus}`, {
+                        defaultValue: evt.fromStatus,
+                      })}
+                    />
+                    <IconArrowRight size={12} className="text-faint" aria-hidden="true" />
+                    <StatusPill
+                      tone={toneFor(evt.toStatus)}
+                      label={t(`equipmentHistory.status.${evt.toStatus}`, {
+                        defaultValue: evt.toStatus,
+                      })}
+                    />
+                  </div>
+
+                  {evt.reason && (
+                    <div className="rounded-ctl bg-surface-2 px-2.5 py-1.5 text-[12px] leading-relaxed text-body">
+                      <span className="font-medium text-muted">
+                        {t('equipmentHistory.reasonLabel', 'Lý do:')}{' '}
+                      </span>
+                      <span className="font-medium text-ink">{formatStatusReason(evt.reason, t, evt)}</span>
+                    </div>
+                  )}
+
+                  {evt.performedByDisplayName && (
+                    <div className="text-[11.5px] text-faint">
+                      {t('equipmentHistory.performedBy', 'Thực hiện bởi:')}{' '}
+                      <span className="font-medium text-muted">{evt.performedByDisplayName}</span>
+                    </div>
+                  )}
                 </div>
               );
             })}

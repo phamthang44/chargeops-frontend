@@ -14,30 +14,30 @@ export function StaffCapabilityMatrix() {
   ] as const;
 
   return (
-    <Card className="p-4 shadow-subtle">
+    <Card className="p-4">
       <div className="mb-1.5 flex items-center gap-2">
         <span className="flex h-6 w-6 items-center justify-center rounded-md bg-warn-soft text-warn-deep">
           <IconLock size={13} />
         </span>
-        <span className="text-[13.5px] font-bold text-ink">{t('staff.matrix.title')}</span>
+        <span className="text-[13.5px] font-semibold text-ink">{t('staff.matrix.title')}</span>
       </div>
-      <p className="mb-3 text-[11.5px] leading-relaxed text-faint">{t('staff.matrix.help')}</p>
+      <p className="mb-3 text-[12px] leading-relaxed text-muted">{t('staff.matrix.help')}</p>
 
-      <div className="overflow-hidden rounded-lg bg-canvas">
+      <div className="overflow-hidden rounded-ctl border border-hairline">
         <div
           className="grid border-b border-hairline bg-surface-2 px-3 py-2 text-[12px] font-medium text-muted"
-          style={{ gridTemplateColumns: '1fr 56px 56px' }}
+          style={{ gridTemplateColumns: '1fr 72px 72px' }}
         >
           <span>{t('staff.matrix.capability')}</span>
-          <span className="text-center font-bold text-owner">{t('staff.matrix.owner')}</span>
-          <span className="text-center font-bold text-muted">{t('staff.matrix.staff')}</span>
+          <span className="whitespace-nowrap text-center font-semibold text-owner">{t('staff.matrix.owner')}</span>
+          <span className="whitespace-nowrap text-center font-semibold text-muted">{t('staff.matrix.staff')}</span>
         </div>
 
         {capabilities.map(([key, staffAllowed]) => (
           <div
             key={key}
-            className="grid items-center border-b border-hairline px-3 py-2.5 text-[12px] font-medium last:border-b-0 hover:bg-surface-2/40 transition-colors"
-            style={{ gridTemplateColumns: '1fr 56px 56px' }}
+            className="grid items-center border-b border-hairline px-3 py-2.5 text-[12px] font-medium last:border-b-0"
+            style={{ gridTemplateColumns: '1fr 72px 72px' }}
           >
             <span className="text-ink pr-2">{t(`staff.matrix.rows.${key}`)}</span>
             <span className="flex justify-center">

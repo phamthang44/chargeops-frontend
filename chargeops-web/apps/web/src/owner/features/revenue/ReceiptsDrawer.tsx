@@ -2,8 +2,7 @@ import { useTranslation } from 'react-i18next';
 import {
   Drawer,
   Button,
-  IconCheck,
-  IconCopy,
+  CodeText,
   IconClock,
   IconCard,
 } from '@chargeops/ui';
@@ -13,7 +12,6 @@ import {
   formatVnd,
   type OwnerFinanceBooking,
 } from '@chargeops/api';
-import { useState } from 'react';
 
 export interface ReceiptsDrawerProps {
   open: boolean;
@@ -23,15 +21,8 @@ export interface ReceiptsDrawerProps {
 
 export function ReceiptsDrawer({ open, onClose, booking }: ReceiptsDrawerProps) {
   const { t } = useTranslation(['owner', 'common']);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   if (!booking) return null;
-
-  const handleCopy = (text: string) => {
-    navigator.clipboard?.writeText(text);
-    setCopiedId(text);
-    setTimeout(() => setCopiedId(null), 1500);
-  };
 
   const receipts = booking.receipts || [];
 
@@ -44,8 +35,10 @@ export function ReceiptsDrawer({ open, onClose, booking }: ReceiptsDrawerProps) 
           <div className="text-[14px] font-bold text-ink">
             {t('finance.receiptsDrawer.title', 'Chứng từ thanh toán')}
           </div>
-          <div className="text-[11px] font-medium text-muted">
-            {booking.bookingCode || booking.bookingId} · {booking.stationName}
+          <div className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-muted">
+            <CodeText className="relative" value={booking.bookingCode || booking.bookingId} tone="ink" />
+            <span aria-hidden="true">·</span>
+            <span className="truncate">{booking.stationName}</span>
           </div>
         </div>
       }
@@ -53,7 +46,7 @@ export function ReceiptsDrawer({ open, onClose, booking }: ReceiptsDrawerProps) 
     >
       <div className="space-y-4 p-5">
         {/* Transparent Evidence Banner */}
-        <div className="rounded-xl border border-hairline bg-surface-2/60 p-3 text-[12px] text-muted">
+        <div className="rounded-card bg-surface-2 p-3 text-[12px] text-muted">
           <div className="font-semibold text-ink flex items-center gap-1.5 mb-1">
             <IconCard size={14} className="text-brand" />
             <span>{t('finance.receiptsDrawer.simulatorNotice', 'Simulator payment evidence')}</span>
@@ -67,14 +60,16 @@ export function ReceiptsDrawer({ open, onClose, booking }: ReceiptsDrawerProps) 
         </div>
 
         {/* Summary Card */}
-        <div className="rounded-card border border-line bg-surface p-4 shadow-2xs space-y-2">
+        <div className="rounded-card border border-line bg-surface p-4 space-y-2">
           <div className="flex justify-between text-[12px]">
             <span className="text-muted">{t('finance.receiptsDrawer.collected', 'Thu ghi nhận')}:</span>
             <span className="tabular-nums font-bold text-good">+{formatVnd(booking.collectedAmount)}</span>
           </div>
           <div className="flex justify-between text-[12px]">
             <span className="text-muted">{t('finance.receiptsDrawer.refunded', 'Đã hoàn trả')}:</span>
-            <span className="tabular-nums font-bold text-bad">−{formatVnd(booking.refundedAmount)}</span>
+            <span className={`tabular-nums ${booking.refundedAmount > 0 ? 'font-bold text-bad' : 'text-faint'}`}>
+              {booking.refundedAmount > 0 ? `−${formatVnd(booking.refundedAmount)}` : '—'}
+            </span>
           </div>
           <div className="border-t border-hairline pt-2 flex justify-between text-[13px] font-bold">
             <span className="text-ink">{t('finance.receiptsDrawer.net', 'Thu ròng ghi nhận')}:</span>
@@ -89,32 +84,18 @@ export function ReceiptsDrawer({ open, onClose, booking }: ReceiptsDrawerProps) 
           </h4>
 
           {receipts.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-hairline py-8 text-center text-[12px] text-muted">
+            <div className="rounded-card border border-dashed border-line py-8 text-center text-[12px] text-muted">
               {t('finance.receiptsDrawer.empty', 'Chưa có chứng từ giao dịch được ghi nhận.')}
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="divide-y divide-hairline rounded-card border border-line">
               {receipts.map((r, idx) => (
                 <div
                   key={r.receiptId || idx}
-                  className="rounded-xl border border-hairline bg-surface p-3 text-[12px] transition hover:border-line shadow-2xs"
+                  className="px-3.5 py-3 text-[12px]"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="tabular-nums font-bold text-brand text-[11.5px]">
-                      {r.transactionRef || r.receiptId}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(r.transactionRef || r.receiptId)}
-                      className="p-1 text-faint hover:text-ink rounded transition"
-                      title={t('finance.receiptsDrawer.copyTxTitle', 'Sao chép mã giao dịch')}
-                    >
-                      {copiedId === (r.transactionRef || r.receiptId) ? (
-                        <IconCheck size={12} className="text-good" />
-                      ) : (
-                        <IconCopy size={12} />
-                      )}
-                    </button>
+                    <CodeText className="relative" value={r.transactionRef || r.receiptId} tone="brand" />
                   </div>
 
                   <div className="flex items-center justify-between text-[11px] text-muted">

@@ -72,7 +72,7 @@ export function Revenue() {
           <IconLifebuoy size={15} />
           <span>{t('revenue.tabs.refunds', 'Quản lý hoàn tiền')}</span>
           {actionRequiredCount > 0 && (
-            <span className="rounded-full bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-rose-500">
+            <span className="rounded-full bg-bad-soft px-1.5 py-0.5 text-[10px] font-semibold text-bad">
               {actionRequiredCount}
             </span>
           )}

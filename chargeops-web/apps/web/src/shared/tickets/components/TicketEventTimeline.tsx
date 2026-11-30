@@ -7,7 +7,7 @@ import {
   useApi,
   type TicketEvent,
 } from '@chargeops/api';
-import { Avatar, Skeleton, StatusPill, IconHistory, IconAlertCircle } from '@chargeops/ui';
+import { Avatar, Skeleton, StatusPill, IconHistory, IconAlertCircle, IconArrowRight } from '@chargeops/ui';
 
 interface TicketEventTimelineProps {
   ticketId: string;
@@ -96,7 +96,7 @@ export function TicketEventTimeline({ ticketId, role }: TicketEventTimelineProps
                   <div className="flex items-center gap-1.5 text-[11.5px]">
                     <span className="font-medium text-faint">{t('timeline.statusTransition', 'Trạng thái:')}</span>
                     <span className="font-semibold text-ink">{t(`status.${evt.fromStatus}`, evt.fromStatus)}</span>
-                    <span>→</span>
+                    <IconArrowRight size={12} className="text-faint" aria-hidden="true" />
                     <span className="font-semibold text-brand">{t(`status.${evt.toStatus}`, evt.toStatus)}</span>
                   </div>
                 )}

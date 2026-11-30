@@ -127,7 +127,7 @@ export function ResourceStateCard({
 
         {eyebrow && (
           <div
-            className={`mt-4 text-[9.5px] font-bold uppercase tracking-[0.18em] ${meta.eyebrow}`}
+            className={`mt-4 text-[12px] font-medium ${meta.eyebrow}`}
             style={stagger(80)}
           >
             {eyebrow}

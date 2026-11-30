@@ -10,6 +10,7 @@ import {
   type Station,
 } from '@chargeops/api';
 import {
+  IconChevronRight,
   Button,
   Card,
   EmptyState,
@@ -222,7 +223,7 @@ export function StationProvisioningWorkspace({
           { step: 3, title: t('provisioning.workspace.steps.step3') },
         ].map((item, idx) => (
           <span key={item.step} className="flex items-center gap-2">
-            {idx > 0 && <span className="text-[12px] text-disabled">→</span>}
+            {idx > 0 && <IconChevronRight size={13} className="shrink-0 text-muted" />}
             <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-brand-soft text-[10px] font-bold text-brand">
               {item.step}
             </span>
@@ -259,8 +260,8 @@ export function StationProvisioningWorkspace({
 
       {isCpsLoading ? (
         <div className="flex flex-col gap-3">
-          <Skeleton className="h-32 w-full rounded-[10px]" />
-          <Skeleton className="h-32 w-full rounded-[10px]" />
+          <Skeleton className="h-32 w-full rounded-ctl" />
+          <Skeleton className="h-32 w-full rounded-ctl" />
         </div>
       ) : cps.length === 0 ? (
         <Card className="p-8">

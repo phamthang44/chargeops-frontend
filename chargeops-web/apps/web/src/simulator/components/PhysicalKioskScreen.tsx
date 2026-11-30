@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { QrCodeRenderer } from '@chargeops/ui';
-import type { Connector, Station } from '@chargeops/api';
+import { IconAlertTriangle, IconBolt, IconCheck, QrCodeRenderer } from '@chargeops/ui';
+import { formatVnd, type Connector, type Station } from '@chargeops/api';
 import { RadialCountdown } from './RadialCountdown';
 
 export type SimulatorScreenState =
@@ -287,10 +287,17 @@ export function PhysicalKioskScreen({
                               setCopiedUuid(true);
                               setTimeout(() => setCopiedUuid(false), 2000);
                             }}
-                            className="text-emerald-400 hover:text-emerald-300 cursor-pointer font-sans text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 transition-all"
+                            className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 cursor-pointer font-sans text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 transition-all"
                             title={t('kiosk.ready.copyIdTitle', 'Sao chép UUID để dán vào tìm kiếm hoặc kiểm tra')}
                           >
-                            {copiedUuid ? t('kiosk.ready.copiedId', '✓ Đã chép') : t('kiosk.ready.copyId', 'Chép ID')}
+                            {copiedUuid ? (
+                              <>
+                                <IconCheck size={11} strokeWidth={2.4} aria-hidden />
+                                {t('kiosk.ready.copiedId', 'Đã chép')}
+                              </>
+                            ) : (
+                              t('kiosk.ready.copyId', 'Chép ID')
+                            )}
                           </button>
                         </div>
                       ) : null}
@@ -442,9 +449,10 @@ export function PhysicalKioskScreen({
                   <button
                     type="button"
                     onClick={() => onStateChange('CHARGING')}
-                    className="rounded-full bg-emerald-500 px-6 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-400 transition-all active:scale-95 cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-400 transition-all active:scale-95 cursor-pointer"
                   >
-                    {t('kiosk.checkedIn.simulatePlugIn', '⚡ Giả lập: Đã cắm súng sạc (Bắt đầu sạc)')}
+                    <IconBolt size={14} aria-hidden />
+                    {t('kiosk.checkedIn.simulatePlugIn', 'Giả lập: Đã cắm súng sạc (Bắt đầu sạc)')}
                   </button>
                   <button
                     type="button"
@@ -568,7 +576,7 @@ export function PhysicalKioskScreen({
                       {t('kiosk.charging.totalCost', 'Tổng chi phí')}
                     </span>
                     <div className="mt-1 text-base font-bold text-emerald-400 tabular-nums">
-                      {estimatedCostVnd.toLocaleString('vi-VN')} đ
+                      {formatVnd(estimatedCostVnd)}
                     </div>
                   </div>
                 </div>
@@ -623,13 +631,14 @@ export function PhysicalKioskScreen({
                   </div>
                   <div className="flex justify-between pt-1 text-sm">
                     <span className="text-slate-300 font-sans font-bold">{t('kiosk.completed.totalCost', 'Tổng thanh toán:')}</span>
-                    <span className="text-emerald-400 font-bold tabular-nums">{(estimatedCostVnd || 71225).toLocaleString('vi-VN')} đ</span>
+                    <span className="text-emerald-400 font-bold tabular-nums">{formatVnd(estimatedCostVnd || 71225)}</span>
                   </div>
                 </div>
 
                 <div className="mt-6 flex flex-col gap-3">
-                  <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 p-3 text-xs text-amber-300 text-center font-medium">
-                    {t('kiosk.completed.unhookNotice', '⚠️ Vui lòng rút súng sạc và gác lại đúng vị trí trên trụ sạc.')}
+                  <div className="flex items-center justify-center gap-2 rounded-xl bg-amber-500/10 border border-amber-500/20 p-3 text-xs text-amber-300 text-center font-medium">
+                    <IconAlertTriangle size={14} className="shrink-0" aria-hidden />
+                    {t('kiosk.completed.unhookNotice', 'Vui lòng rút súng sạc và gác lại đúng vị trí trên trụ sạc.')}
                   </div>
                   <button
                     type="button"

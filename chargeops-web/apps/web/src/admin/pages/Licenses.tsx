@@ -14,18 +14,18 @@ import {
 import {
   Button,
   Card,
+  CodeText,
   EmptyState,
   FilterTabs,
   IconAlertTriangle,
-  IconCheck,
   IconCheckCircle,
   IconClock,
-  IconCopy,
   IconInfo,
   IconRefreshCw,
   IconShield,
   IconX,
-  MetricCard, MetricStrip,
+  MetricCard,
+  MetricStrip,
   MoreMenu,
   PageHeader,
   Pagination,
@@ -219,22 +219,18 @@ export function Licenses() {
               <MetricCard
                 label={t('licenses.kpi.total', 'Tổng số License')}
                 value={String(total)}
-                accent="#5b54e8"
               />
               <MetricCard
                 label={t('licenses.kpi.active', 'Đang hoạt động')}
                 value={String(activeCount)}
-                accent="#0d8a5a"
               />
               <MetricCard
                 label={t('licenses.kpi.renewalQueue', 'Cần gia hạn / Xử lý')}
                 value={String(renewalQueue.length)}
-                accent="#9a6b16"
               />
               <MetricCard
                 label={t('licenses.kpi.totalFee', 'Phí License đã ghi nhận')}
                 value={formatVndCompact(totalFeeRecorded)}
-                accent="#10111a"
               />
             </MetricStrip>
 
@@ -270,20 +266,20 @@ export function Licenses() {
                         return (
                           <div
                             key={l.id}
-                            className="flex items-center justify-between gap-2.5 rounded-[9px] bg-surface-2 p-2.5 transition-colors"
+                            className="flex items-center justify-between gap-2.5 rounded-ctl bg-surface-2 p-2.5 transition-colors"
                           >
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
                                 <span className="truncate text-[12.5px] font-semibold text-ink">
                                   {l.stationName || l.stationId}
                                 </span>
-                                <span className="tabular-nums text-[11.5px] text-faint">
+                                <span className="shrink-0 whitespace-nowrap tabular-nums text-[11.5px] text-faint">
                                   ({l.stationCode || l.stationId})
                                 </span>
                               </div>
-                              <div className="mt-0.5 text-[11px] text-muted">
-                                <span className="tabular-nums text-brand font-bold">{l.licenseCode || l.id}</span> ·{' '}
-                                {l.ownerName || t('licenses.queue.defaultOwner', 'Chủ trạm')} · {isYear ? t('licenses.queue.planYear', 'Gói Năm') : t('licenses.queue.planMonth', 'Gói Tháng')}
+                              <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
+                                <CodeText value={l.licenseCode || l.id} tone="brand" />
+                                <span>· {l.ownerName || t('licenses.queue.defaultOwner', 'Chủ trạm')} · {isYear ? t('licenses.queue.planYear', 'Gói Năm') : t('licenses.queue.planMonth', 'Gói Tháng')}</span>
                               </div>
                             </div>
                             <div className="flex shrink-0 items-center gap-2">
@@ -366,7 +362,7 @@ export function Licenses() {
                   </div>
                 </div>
 
-                <div className="mt-3 rounded-[8px] bg-surface-2 p-2.5 text-[11px] text-faint">
+                <div className="mt-3 rounded-ctl bg-surface-2 p-2.5 text-[11px] text-faint">
                   {t('licenses.policyCard.totalFeeRecorded', 'Tổng phí đã ghi nhận:')}{' '}
                   <span className="font-semibold text-ink">{formatVnd(totalFeeRecorded)}</span>
                 </div>
@@ -404,7 +400,7 @@ export function Licenses() {
                   {isLoading ? (
                     <div className="flex flex-col gap-2 p-4">
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <Skeleton key={i} className="h-12 w-full rounded-[8px]" />
+                        <Skeleton key={i} className="h-12 w-full rounded-ctl" />
                       ))}
                     </div>
                   ) : rows.length === 0 ? (
@@ -503,8 +499,6 @@ function LicenseRow({
   onCancel: () => void;
 }) {
   const { t } = useTranslation('admin');
-  const toast = useToast();
-  const [copied, setCopied] = useState(false);
 
   const normStatus = String(l.status).toUpperCase() as LicenseStatus;
   const meta = LICENSE_STATUS[normStatus] || { label: normStatus, tone: 'neutral' };
@@ -517,14 +511,6 @@ function LicenseRow({
   const days = l.daysLeft ?? 999;
   const canRenew = isExpired || (isActive && (days <= 30 || l.expiringSoon));
   const displayCode = l.licenseCode || l.id;
-
-  const handleCopy = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigator.clipboard.writeText(displayCode);
-    setCopied(true);
-    toast(t('licenses.row.copiedCode', { code: displayCode, defaultValue: 'Đã sao chép mã License' }), 'success');
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const menuItems = useMemo<MoreMenuItem[]>(() => {
     const items: MoreMenuItem[] = [
@@ -583,16 +569,8 @@ function LicenseRow({
       style={{ gridTemplateColumns: GRID_COLS }}
     >
       {/* License Code & Quick Copy */}
-      <div className="flex items-center gap-1.5 min-w-0 pr-2">
-        <span className="tabular-nums text-[11.5px] font-bold text-brand truncate">{displayCode}</span>
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-faint hover:bg-chip hover:text-ink transition"
-          title={t('licenses.row.copyCode', 'Sao chép mã')}
-        >
-          {copied ? <IconCheck size={12} className="text-good" /> : <IconCopy size={12} />}
-        </button>
+      <div className="min-w-0 pr-2">
+        <CodeText value={displayCode} tone="brand" />
       </div>
 
       {/* Station Name & Code */}
@@ -606,7 +584,7 @@ function LicenseRow({
 
       {/* Plan */}
       <div>
-        <span className="rounded-[6px] bg-surface-2 px-2 py-0.5 text-[11.5px] font-semibold text-body">
+        <span className="rounded-ctl bg-surface-2 px-2 py-0.5 text-[11.5px] font-semibold text-body">
           {isYear ? t('licenses.row.planYearly', 'Gói Năm') : t('licenses.row.planMonthly', 'Gói Tháng')}
         </span>
       </div>

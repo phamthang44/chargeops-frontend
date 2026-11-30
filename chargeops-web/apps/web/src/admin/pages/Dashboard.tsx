@@ -12,6 +12,9 @@ import {
   type AdminUserSummary,
 } from '@chargeops/api';
 import {
+  MetricStrip,
+  IconCheckCircle,
+  IconChevronDown,
   Button,
   IconRefreshCw,
   IconClock,
@@ -209,13 +212,13 @@ export function Dashboard() {
 
   return (
     <div className="space-y-6 pb-12">
-      {/* Page Header with High-End Eyebrow and Reference Timestamp */}
+     
       <PageHeader
         title={t('dashboard.title', { defaultValue: 'Điều phối nền tảng' })}
         subtitle={
           <div className="flex flex-wrap items-center gap-2 pt-1 text-[12.5px] text-muted">
             <span>{t('dashboard.subtitle', { defaultValue: 'Hàng đợi điều phối hồ sơ, ticket nền tảng và các vụ việc leo thang cần xử lý.' })}</span>
-            <span className="hidden sm:inline text-line">•</span>
+            <span className="hidden sm:inline text-line">·</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-medium text-faint border border-line">
               <IconClock size={11.5} className="text-brand" />
               <span>{t('dashboard.generatedAt', { time: formattedRefTime, defaultValue: `Dữ liệu tính đến ${formattedRefTime}` })}</span>
@@ -229,7 +232,7 @@ export function Dashboard() {
             onClick={handleGlobalRefresh}
             disabled={isGlobalFetching}
             icon={<IconRefreshCw size={13} className={isGlobalFetching ? 'animate-spin text-brand' : ''} />}
-            className="rounded-full hover:shadow-xs"
+            className="rounded-ctl"
           >
             <span>
               {isGlobalFetching
@@ -251,121 +254,44 @@ export function Dashboard() {
         />
       )}
 
-      {/* 4 Operations KPI Cards Strip (Clean Single-Border Architecture) */}
-      <div className="grid grid-cols-2 gap-3.5 xl:grid-cols-4">
-        {/* KPI 1: Approvals */}
-        <div
-          onClick={() => scrollToQueue('approvals', 'queue-approvals')}
-          className="group relative flex flex-col justify-between cursor-pointer overflow-hidden rounded-card border border-line bg-surface p-4 transition-all duration-300 hover:border-line-hover"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-muted">
-              {t('dashboard.kpi.approvals', { defaultValue: 'Hồ sơ chờ duyệt' })}
-            </span>
-          </div>
-          <div className="mt-3 flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
-            <div className="text-[28px] font-semibold tracking-tight text-ink tabular-nums">
+      <MetricStrip>
+        {([
+          { label: t('dashboard.kpi.approvals'), value: summaryQ.data?.pendingApprovals, onClick: () => scrollToQueue('approvals', 'queue-approvals') },
+          { label: t('dashboard.kpi.platformTickets'), value: summaryQ.data?.platformOpenTickets, onClick: () => scrollToQueue('platform', 'queue-platform') },
+          { label: t('dashboard.kpi.escalatedCases'), value: summaryQ.data?.escalatedOpenCases, onClick: () => scrollToQueue('escalated', 'queue-escalated') },
+          { label: t('dashboard.kpi.activeStations'), value: summaryQ.data?.activeStations, onClick: () => navigate('/admin/stations?status=ACTIVE'), link: true },
+        ]).map(({ label, value, onClick, link }) => (
+          <button key={label} type="button" onClick={onClick}
+            className="bg-surface px-4 py-3 text-left hover:bg-surface-2 focus-visible:outline-offset-[-2px]">
+            <span className="block text-[12px] font-medium text-muted">{label}</span>
+            <span className="mt-0.5 block text-[20px] font-semibold tabular-nums text-ink">
               {summaryQ.isLoading ? (
-                <Skeleton className="h-8 w-14 rounded-md" />
+                <span className="inline-block h-7 w-12 animate-pulse rounded-md bg-chip" aria-hidden="true" />
               ) : (
-                summaryQ.data?.pendingApprovals ?? 0
+                value ?? 0
               )}
-            </div>
-            <div className="flex items-center gap-1 whitespace-nowrap text-[12px] text-muted transition-colors group-hover:text-ink">
-              <span>{t('dashboard.kpi.clickToFocus', { defaultValue: 'Xem hàng đợi' })}</span>
-              <span className="transition-transform group-hover:translate-y-0.5">↓</span>
-            </div>
-          </div>
-        </div>
-
-        {/* KPI 2: Platform Tickets */}
-        <div
-          onClick={() => scrollToQueue('platform', 'queue-platform')}
-          className="group relative flex flex-col justify-between cursor-pointer overflow-hidden rounded-card border border-line bg-surface p-4 transition-all duration-300 hover:border-line-hover"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-muted">
-              {t('dashboard.kpi.platformTickets', { defaultValue: 'Ticket nền tảng' })}
             </span>
-          </div>
-          <div className="mt-3 flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
-            <div className="text-[28px] font-semibold tracking-tight text-ink tabular-nums">
-              {summaryQ.isLoading ? (
-                <Skeleton className="h-8 w-14 rounded-md" />
-              ) : (
-                summaryQ.data?.platformOpenTickets ?? 0
-              )}
-            </div>
-            <div className="flex items-center gap-1 whitespace-nowrap text-[12px] text-muted transition-colors group-hover:text-ink">
-              <span>{t('dashboard.kpi.clickToFocus', { defaultValue: 'Xem hàng đợi' })}</span>
-              <span className="transition-transform group-hover:translate-y-0.5">↓</span>
-            </div>
-          </div>
-        </div>
-
-        {/* KPI 3: Escalated Cases */}
-        <div
-          onClick={() => scrollToQueue('escalated', 'queue-escalated')}
-          className="group relative flex flex-col justify-between cursor-pointer overflow-hidden rounded-card border border-line bg-surface p-4 transition-all duration-300 hover:border-line-hover"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-muted">
-              {t('dashboard.kpi.escalatedCases', { defaultValue: 'Case escalation' })}
+            <span className="mt-1 inline-flex items-center gap-1 text-[12px] text-brand">
+              {link ? t('dashboard.queues.viewAll') : t('dashboard.kpi.clickToFocus')}
+              {link ? <IconArrowRight size={13} /> : <IconChevronDown size={13} />}
             </span>
-          </div>
-          <div className="mt-3 flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
-            <div className="text-[28px] font-semibold tracking-tight text-ink tabular-nums">
-              {summaryQ.isLoading ? (
-                <Skeleton className="h-8 w-14 rounded-md" />
-              ) : (
-                summaryQ.data?.escalatedOpenCases ?? 0
-              )}
-            </div>
-            <div className="flex items-center gap-1 whitespace-nowrap text-[12px] text-muted transition-colors group-hover:text-ink">
-              <span>{t('dashboard.kpi.clickToFocus', { defaultValue: 'Xem hàng đợi' })}</span>
-              <span className="transition-transform group-hover:translate-y-0.5">↓</span>
-            </div>
-          </div>
-        </div>
-
-        {/* KPI 4: Active Stations */}
-        <div
-          onClick={() => navigate('/admin/stations?status=ACTIVE')}
-          className="group relative flex flex-col justify-between cursor-pointer overflow-hidden rounded-card border border-line bg-surface p-4 transition-all duration-300 hover:border-line-hover"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-muted">
-              {t('dashboard.kpi.activeStations', { defaultValue: 'Trạm hoạt động' })}
-            </span>
-          </div>
-          <div className="mt-3 flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
-            <div className="text-[28px] font-semibold tracking-tight text-ink tabular-nums">
-              {summaryQ.isLoading ? (
-                <Skeleton className="h-8 w-14 rounded-md" />
-              ) : (
-                summaryQ.data?.activeStations ?? 0
-              )}
-            </div>
-            <div className="flex items-center gap-1 whitespace-nowrap text-[12px] text-muted transition-colors group-hover:text-ink">
-              <span>{t('dashboard.queues.viewAll', { defaultValue: 'Xem tất cả →' })}</span>
-            </div>
-          </div>
-        </div>
-      </div>
+          </button>
+        ))}
+      </MetricStrip>
 
       {/* Mobile Tab Switcher (<1024px) */}
-      <div className="flex lg:hidden overflow-x-auto rounded-[14px] border border-line bg-surface p-1">
+      <div className="flex lg:hidden overflow-x-auto rounded-card border border-line bg-surface p-1">
         <button
           type="button"
           onClick={() => updateParam('queue', 'approvals')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-[10px] text-[12px] font-semibold transition-all ${
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-ctl text-[12px] font-semibold transition-all ${
             activeTab === 'approvals'
-              ? 'bg-surface-2 text-ink shadow-xs border border-line'
+              ? 'bg-surface-2 text-ink border border-line'
               : 'text-muted hover:text-ink'
           }`}
         >
           <span>{t('dashboard.kpi.approvals', { defaultValue: 'Hồ sơ chờ duyệt' })}</span>
-          <span className="rounded-full bg-warn-pill px-1.5 py-0.2 text-[10px] font-bold text-warn tabular-nums">
+          <span className="rounded-full bg-warn-pill px-1.5 py-0.5 text-[10px] font-bold text-warn tabular-nums">
             {approvalsQ.data?.total ?? summaryQ.data?.pendingApprovals ?? 0}
           </span>
         </button>
@@ -373,14 +299,14 @@ export function Dashboard() {
         <button
           type="button"
           onClick={() => updateParam('queue', 'platform')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-[10px] text-[12px] font-semibold transition-all ${
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-ctl text-[12px] font-semibold transition-all ${
             activeTab === 'platform'
-              ? 'bg-surface-2 text-ink shadow-xs border border-line'
+              ? 'bg-surface-2 text-ink border border-line'
               : 'text-muted hover:text-ink'
           }`}
         >
           <span>{t('dashboard.kpi.platformTickets', { defaultValue: 'Ticket nền tảng' })}</span>
-          <span className="rounded-full bg-brand-soft px-1.5 py-0.2 text-[10px] font-bold text-brand tabular-nums">
+          <span className="rounded-full bg-brand-soft px-1.5 py-0.5 text-[10px] font-bold text-brand tabular-nums">
             {platformQ.data?.total ?? summaryQ.data?.platformOpenTickets ?? 0}
           </span>
         </button>
@@ -388,14 +314,14 @@ export function Dashboard() {
         <button
           type="button"
           onClick={() => updateParam('queue', 'escalated')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-[10px] text-[12px] font-semibold transition-all ${
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-ctl text-[12px] font-semibold transition-all ${
             activeTab === 'escalated'
-              ? 'bg-surface-2 text-ink shadow-xs border border-line'
+              ? 'bg-surface-2 text-ink border border-line'
               : 'text-muted hover:text-ink'
           }`}
         >
           <span>{t('dashboard.kpi.escalatedCases', { defaultValue: 'Escalation' })}</span>
-          <span className="rounded-full bg-bad-soft px-1.5 py-0.2 text-[10px] font-bold text-bad tabular-nums">
+          <span className="rounded-full bg-bad-soft px-1.5 py-0.5 text-[10px] font-bold text-bad tabular-nums">
             {escalatedQ.data?.total ?? summaryQ.data?.escalatedOpenCases ?? 0}
           </span>
         </button>
@@ -411,11 +337,11 @@ export function Dashboard() {
             className={`${activeTab === 'approvals' ? 'block' : 'hidden lg:block'} rounded-card border border-line bg-surface p-4 sm:p-5 space-y-4`}
           >
             {/* Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/50 pb-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-[15px] font-bold text-ink">
+                      <h2 className="text-[15px] font-semibold text-ink">
                         {t('dashboard.queues.approvals', { defaultValue: 'Hồ sơ trạm chờ duyệt' })}
                       </h2>
                       <span className="rounded-full bg-warn-pill px-2 py-0.5 text-[11px] font-bold text-warn tabular-nums">
@@ -443,14 +369,15 @@ export function Dashboard() {
                     onClick={() => navigate('/admin/approvals')}
                     className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand hover:underline"
                   >
-                    <span>{t('dashboard.queues.viewAll', { defaultValue: 'Xem tất cả →' })}</span>
+                    <span>{t('dashboard.queues.viewAll', { defaultValue: 'Xem tất cả' })}</span>
+                    <IconArrowRight size={13} />
                   </button>
                 </div>
               </div>
 
               {/* Content / Queue List */}
               {approvalsQ.error ? (
-                <div className="rounded-card border border-bad/30 bg-bad-soft/30 p-4 text-center">
+                <div className="p-4 text-center">
                   <p className="text-[12.5px] text-bad font-medium">{t('dashboard.error', { defaultValue: 'Không thể tải danh sách hồ sơ' })}</p>
                   <Button size="sm" variant="secondary" onClick={() => approvalsQ.refetch()} className="mt-2 text-[11.5px]">
                     {t('dashboard.retry', { defaultValue: 'Thử lại' })}
@@ -463,9 +390,9 @@ export function Dashboard() {
                   ))}
                 </div>
               ) : !approvalsQ.data?.items?.length ? (
-                <div className="rounded-card border border-line/60 bg-surface-2 p-8 text-center text-muted">
+                <div className="p-8 text-center text-muted">
                   <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-good-soft text-good mb-2">
-                    ✓
+                    <IconCheckCircle size={18} />
                   </div>
                   <p className="text-[13px] font-medium text-ink">
                     {t('dashboard.queues.emptyApprovals', { defaultValue: 'Không có hồ sơ nào đang chờ duyệt' })}
@@ -475,13 +402,13 @@ export function Dashboard() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2.5">
+                <div className="divide-y divide-hairline">
                   {approvalsQ.data.items.map((item) => {
                     const ageInfo = formatQueueAge(approvalsQ.data?.meta?.generatedAt, item.submittedAt, i18n.language);
                     return (
                       <div
                         key={item.stationId}
-                        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-card border border-line/60 bg-surface p-3.5 transition-all duration-200 hover:border-brand/40 hover:bg-surface-2 hover:shadow-2xs"
+                        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3"
                       >
                         <div className="space-y-1 min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
@@ -510,22 +437,19 @@ export function Dashboard() {
                               <span className="font-medium text-body">{item.ownerDisplayName || '—'}</span>
                             </span>
                             {item.provinceName && (
-                              <span className="text-faint">• {item.provinceName}</span>
+                              <span className="text-faint">· {item.provinceName}</span>
                             )}
                           </div>
                         </div>
 
-                        {/* CTA Button-in-Button */}
                         <div className="flex sm:flex-col items-end justify-between gap-1 self-end sm:self-center shrink-0">
                           <button
                             type="button"
                             onClick={() => navigate(`/admin/approvals?stationId=${item.stationId}`)}
-                            className="group/btn inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[12px] font-semibold text-ink transition-all duration-200 hover:border-line-hover hover:bg-brand-soft hover:text-brand active:scale-[0.98]"
+                            className="inline-flex items-center gap-1.5 rounded-ctl py-1.5 text-[12px] font-medium text-brand hover:underline"
                           >
                             <span>{t('dashboard.queues.openApproval', { defaultValue: 'Mở hồ sơ' })}</span>
-                            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-line-3 text-muted group-hover/btn:bg-brand group-hover/btn:text-white transition-all">
-                              <IconArrowRight size={10} strokeWidth={2.5} />
-                            </div>
+                            <IconArrowRight size={13} />
                           </button>
                         </div>
                       </div>
@@ -553,7 +477,7 @@ export function Dashboard() {
                       type="button"
                       disabled={approvalsPage <= 1}
                       onClick={() => updateParam('approvalsPage', Math.max(1, approvalsPage - 1))}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
+                      className="flex h-7 w-7 items-center justify-center rounded-ctl border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
                       title={t('dashboard.queues.prev', { defaultValue: 'Trang trước' })}
                     >
                       <IconChevronLeft size={13} />
@@ -565,7 +489,7 @@ export function Dashboard() {
                       type="button"
                       disabled={approvalsPage >= approvalsQ.data.meta.totalPages}
                       onClick={() => updateParam('approvalsPage', approvalsPage + 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
+                      className="flex h-7 w-7 items-center justify-center rounded-ctl border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
                       title={t('dashboard.queues.next', { defaultValue: 'Trang tiếp' })}
                     >
                       <IconChevronRight size={13} />
@@ -581,11 +505,11 @@ export function Dashboard() {
             className={`${activeTab === 'platform' ? 'block' : 'hidden lg:block'} rounded-card border border-line bg-surface p-4 sm:p-5 space-y-4`}
           >
             {/* Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/50 pb-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-[15px] font-bold text-ink">
+                      <h2 className="text-[15px] font-semibold text-ink">
                         {t('dashboard.queues.platform', { defaultValue: 'Ticket nền tảng cần hỗ trợ' })}
                       </h2>
                       <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand tabular-nums">
@@ -613,14 +537,15 @@ export function Dashboard() {
                     onClick={() => navigate('/admin/tickets?scope=PLATFORM&status=OPEN')}
                     className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand hover:underline"
                   >
-                    <span>{t('dashboard.queues.viewAll', { defaultValue: 'Xem tất cả →' })}</span>
+                    <span>{t('dashboard.queues.viewAll', { defaultValue: 'Xem tất cả' })}</span>
+                    <IconArrowRight size={13} />
                   </button>
                 </div>
               </div>
 
               {/* Content / Queue List */}
               {platformQ.error ? (
-                <div className="rounded-card border border-bad/30 bg-bad-soft/30 p-4 text-center">
+                <div className="p-4 text-center">
                   <p className="text-[12.5px] text-bad font-medium">{t('dashboard.error', { defaultValue: 'Không thể tải danh sách ticket nền tảng' })}</p>
                   <Button size="sm" variant="secondary" onClick={() => platformQ.refetch()} className="mt-2 text-[11.5px]">
                     {t('dashboard.retry', { defaultValue: 'Thử lại' })}
@@ -633,9 +558,9 @@ export function Dashboard() {
                   ))}
                 </div>
               ) : !platformQ.data?.items?.length ? (
-                <div className="rounded-card border border-line/60 bg-surface-2 p-8 text-center text-muted">
+                <div className="p-8 text-center text-muted">
                   <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-good-soft text-good mb-2">
-                    ✓
+                    <IconCheckCircle size={18} />
                   </div>
                   <p className="text-[13px] font-medium text-ink">
                     {t('dashboard.queues.emptyPlatform', { defaultValue: 'Không có ticket nền tảng nào cần xử lý' })}
@@ -645,7 +570,7 @@ export function Dashboard() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2.5">
+                <div className="divide-y divide-hairline">
                   {platformQ.data.items.map((item) => {
                     const ageInfo = formatQueueAge(platformQ.data?.meta?.generatedAt, item.createdAt, i18n.language);
                     const handlerText = item.assignedHandlerName
@@ -657,7 +582,7 @@ export function Dashboard() {
                     return (
                       <div
                         key={item.ticketId}
-                        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-card border border-line/60 bg-surface p-3.5 transition-all duration-200 hover:border-brand/40 hover:bg-surface-2 hover:shadow-2xs"
+                        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3"
                       >
                         <div className="space-y-1 min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
@@ -687,7 +612,7 @@ export function Dashboard() {
                             {item.reporterName && (
                               <span className="text-body font-medium">{item.reporterName}</span>
                             )}
-                            <span className="text-faint">•</span>
+                            <span className="text-faint">·</span>
                             <span
                               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
                                 item.assignedHandlerId
@@ -700,17 +625,14 @@ export function Dashboard() {
                           </div>
                         </div>
 
-                        {/* CTA Button-in-Button */}
                         <div className="flex sm:flex-col items-end justify-between gap-1 self-end sm:self-center shrink-0">
                           <button
                             type="button"
                             onClick={() => navigate(`/admin/tickets/${item.ticketId}`)}
-                            className="group/btn inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[12px] font-semibold text-ink transition-all duration-200 hover:border-line-hover hover:bg-brand-soft hover:text-brand active:scale-[0.98]"
+                            className="inline-flex items-center gap-1.5 rounded-ctl py-1.5 text-[12px] font-medium text-brand hover:underline"
                           >
                             <span>{t('dashboard.queues.openTicket', { defaultValue: 'Mở ticket' })}</span>
-                            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-line-3 text-muted group-hover/btn:bg-brand group-hover/btn:text-white transition-all">
-                              <IconArrowRight size={10} strokeWidth={2.5} />
-                            </div>
+                            <IconArrowRight size={13} />
                           </button>
                         </div>
                       </div>
@@ -738,7 +660,7 @@ export function Dashboard() {
                       type="button"
                       disabled={platformPage <= 1}
                       onClick={() => updateParam('platformPage', Math.max(1, platformPage - 1))}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
+                      className="flex h-7 w-7 items-center justify-center rounded-ctl border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
                       title={t('dashboard.queues.prev', { defaultValue: 'Trang trước' })}
                     >
                       <IconChevronLeft size={13} />
@@ -750,7 +672,7 @@ export function Dashboard() {
                       type="button"
                       disabled={platformPage >= platformQ.data.meta.totalPages}
                       onClick={() => updateParam('platformPage', platformPage + 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
+                      className="flex h-7 w-7 items-center justify-center rounded-ctl border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
                       title={t('dashboard.queues.next', { defaultValue: 'Trang tiếp' })}
                     >
                       <IconChevronRight size={13} />
@@ -769,14 +691,14 @@ export function Dashboard() {
             className={`${activeTab === 'escalated' ? 'block' : 'hidden lg:block'} rounded-card border border-line bg-surface p-4 sm:p-5 space-y-4`}
           >
             {/* Header */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/50 pb-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3.5">
                 <div className="flex items-center gap-2">
                   <div>
                     <div className="flex items-center gap-1.5">
                       <h2 className="text-[14.5px] font-bold text-ink">
                         {t('dashboard.queues.escalated', { defaultValue: 'Vụ việc leo thang' })}
                       </h2>
-                      <span className="rounded-full bg-bad-soft px-1.5 py-0.2 text-[10.5px] font-bold text-bad tabular-nums">
+                      <span className="rounded-full bg-bad-soft px-1.5 py-0.5 text-[10.5px] font-bold text-bad tabular-nums">
                         {escalatedQ.data?.total ?? 0}
                       </span>
                     </div>
@@ -799,16 +721,17 @@ export function Dashboard() {
                   <button
                     type="button"
                     onClick={() => navigate('/admin/tickets?escalated=true')}
-                    className="text-[11.5px] font-semibold text-bad hover:underline"
+                    className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand hover:underline"
                   >
-                    <span>{t('dashboard.queues.viewAll', { defaultValue: 'Xem tất cả →' })}</span>
+                    <span>{t('dashboard.queues.viewAll', { defaultValue: 'Xem tất cả' })}</span>
+                    <IconArrowRight size={13} />
                   </button>
                 </div>
               </div>
 
               {/* Content / Queue List */}
               {escalatedQ.error ? (
-                <div className="rounded-card border border-bad/30 bg-bad-soft/30 p-4 text-center">
+                <div className="p-4 text-center">
                   <p className="text-[12px] text-bad font-medium">{t('dashboard.error', { defaultValue: 'Không thể tải case leo thang' })}</p>
                   <Button size="sm" variant="secondary" onClick={() => escalatedQ.refetch()} className="mt-2 text-[11px]">
                     {t('dashboard.retry', { defaultValue: 'Thử lại' })}
@@ -821,9 +744,9 @@ export function Dashboard() {
                   ))}
                 </div>
               ) : !escalatedQ.data?.items?.length ? (
-                <div className="rounded-card border border-line/60 bg-surface-2 p-6 text-center text-muted">
+                <div className="p-6 text-center text-muted">
                   <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-good-soft text-good mb-2">
-                    ✓
+                    <IconCheckCircle size={18} />
                   </div>
                   <p className="text-[12.5px] font-medium text-ink">
                     {t('dashboard.queues.emptyEscalated', { defaultValue: 'Không có vụ việc leo thang nào' })}
@@ -833,7 +756,7 @@ export function Dashboard() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2.5">
+                <div className="divide-y divide-hairline">
                   {escalatedQ.data.items.map((item) => {
                     // Strict: Use requestedAt for escalation age calculation!
                     const ageInfo = formatQueueAge(
@@ -850,7 +773,7 @@ export function Dashboard() {
                     return (
                       <div
                         key={item.ticketId}
-                        className="group flex flex-col justify-between gap-2.5 rounded-card border border-line/60 bg-surface p-3.5 transition-all duration-200 hover:border-bad/40 hover:bg-surface-2 hover:shadow-2xs"
+                        className="group flex flex-col justify-between gap-2.5 py-3"
                       >
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between gap-2">
@@ -859,7 +782,7 @@ export function Dashboard() {
                             </span>
                             {ageInfo && (
                               <span
-                                className="inline-flex items-center gap-1 rounded-full bg-bad-soft px-2 py-0.2 text-[10px] font-semibold text-bad border border-bad/20"
+                                className="inline-flex items-center gap-1 rounded-full bg-bad-soft px-2 py-0.5 text-[10px] font-semibold text-bad border border-bad/20"
                                 title={t('dashboard.queues.waitingSince', { time: ageInfo.full, defaultValue: `Chờ từ ${ageInfo.full}` })}
                               >
                                 <IconClock size={9.5} />
@@ -868,7 +791,7 @@ export function Dashboard() {
                             )}
                           </div>
 
-                          <div className="font-bold text-ink text-[13px] leading-snug group-hover:text-bad transition-colors">
+                          <div className="font-bold text-ink text-[13px] leading-snug group-hover:text-ink transition-colors">
                             {item.subject}
                           </div>
 
@@ -879,7 +802,7 @@ export function Dashboard() {
                           )}
 
                           {item.escalationReason && (
-                            <div className="rounded-md bg-bad-soft/40 p-2 text-[11px] text-bad border border-bad/15 leading-relaxed line-clamp-2">
+                            <div className="text-[12px] text-bad leading-relaxed line-clamp-2">
                               {item.escalationReason}
                             </div>
                           )}
@@ -901,7 +824,7 @@ export function Dashboard() {
                         </div>
 
                         {/* CTA Button */}
-                        <div className="pt-1 border-t border-line/40 flex justify-end">
+                        <div className="pt-1 flex justify-end">
                           <button
                             type="button"
                             onClick={() =>
@@ -911,10 +834,10 @@ export function Dashboard() {
                                 }`,
                               )
                             }
-                            className="group/btn inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-[11.5px] font-semibold text-bad hover:bg-bad-soft transition-all active:scale-[0.98]"
+                            className="inline-flex items-center gap-1.5 rounded-ctl py-1.5 text-[12px] font-medium text-brand hover:underline"
                           >
                             <span>{t('dashboard.queues.openCase', { defaultValue: 'Mở case' })}</span>
-                            <IconArrowRight size={10} className="transition-transform group-hover/btn:translate-x-0.5" />
+                            <IconArrowRight size={13} />
                           </button>
                         </div>
                       </div>
@@ -935,7 +858,7 @@ export function Dashboard() {
                       type="button"
                       disabled={escalatedPage <= 1}
                       onClick={() => updateParam('escalatedPage', Math.max(1, escalatedPage - 1))}
-                      className="flex h-6 w-6 items-center justify-center rounded-md border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
+                      className="flex h-6 w-6 items-center justify-center rounded-ctl border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
                     >
                       <IconChevronLeft size={11} />
                     </button>
@@ -946,7 +869,7 @@ export function Dashboard() {
                       type="button"
                       disabled={escalatedPage >= escalatedQ.data.meta.totalPages}
                       onClick={() => updateParam('escalatedPage', escalatedPage + 1)}
-                      className="flex h-6 w-6 items-center justify-center rounded-md border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
+                      className="flex h-6 w-6 items-center justify-center rounded-ctl border border-line bg-surface text-body transition hover:bg-canvas disabled:opacity-40 disabled:pointer-events-none"
                     >
                       <IconChevronRight size={11} />
                     </button>
@@ -957,7 +880,7 @@ export function Dashboard() {
 
           {/* Widget 4: Platform User Overview (UM-01) */}
           <div className="rounded-card border border-line bg-surface p-4 sm:p-5 space-y-3.5">
-            <div className="flex items-center justify-between border-b border-line/50 pb-3">
+            <div className="flex items-center justify-between border-b border-hairline pb-3">
                 <div className="flex items-center gap-2">
                   <div>
                     <h2 className="text-[14px] font-bold text-ink">
@@ -969,24 +892,25 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => navigate('/admin/users')}
-                  className="text-[11.5px] font-semibold text-brand hover:underline"
+                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand hover:underline"
                 >
-                  {t('dashboard.usersOverview.viewAll', { defaultValue: 'Quản lý →' })}
+                  {t('dashboard.usersOverview.viewAll', { defaultValue: 'Quản lý' })}
+                    <IconArrowRight size={13} />
                 </button>
               </div>
 
               {/* Grid of 4 User Metric Cards */}
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="divide-y divide-hairline [&>button]:w-full">
                 {/* Total Profiles */}
                 <button
                   type="button"
                   onClick={() => navigate('/admin/users')}
-                  className="group flex flex-col justify-between rounded-card border border-line/60 bg-surface p-3 text-left transition-all duration-200 hover:border-brand/40 hover:bg-surface-2"
+                  className="group flex flex-row items-center justify-between gap-2 py-2.5 text-left hover:text-brand"
                 >
                   <span className="text-[12px] font-medium text-muted">
                     {t('dashboard.usersOverview.total', { defaultValue: 'Tổng tài khoản' })}
                   </span>
-                  <div className="mt-2 text-[20px] font-semibold text-ink tabular-nums group-hover:text-brand transition-colors">
+                  <div className="text-[16px] font-semibold text-ink tabular-nums group-hover:text-brand transition-colors">
                     {userSummaryQ.isLoading ? '…' : userSummaryQ.data?.totalProfiles ?? 0}
                   </div>
                 </button>
@@ -995,12 +919,12 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => navigate('/admin/users?role=DRIVER')}
-                  className="group flex flex-col justify-between rounded-card border border-line/60 bg-surface p-3 text-left transition-all duration-200 hover:border-good/40 hover:bg-good-soft/20"
+                  className="group flex flex-row items-center justify-between gap-2 py-2.5 text-left hover:text-brand"
                 >
                   <span className="text-[12px] font-medium text-muted">
                     {t('dashboard.usersOverview.drivers', { defaultValue: 'Tài xế' })}
                   </span>
-                  <div className="mt-2 text-[20px] font-semibold text-ink tabular-nums group-hover:text-good transition-colors">
+                  <div className="text-[16px] font-semibold text-ink tabular-nums group-hover:text-good transition-colors">
                     {userSummaryQ.isLoading ? '…' : userSummaryQ.data?.byRole?.DRIVER ?? 0}
                   </div>
                 </button>
@@ -1009,12 +933,12 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => navigate('/admin/users?role=STAFF')}
-                  className="group flex flex-col justify-between rounded-card border border-line/60 bg-surface p-3 text-left transition-all duration-200 hover:border-warn/40 hover:bg-warn-soft/20"
+                  className="group flex flex-row items-center justify-between gap-2 py-2.5 text-left hover:text-brand"
                 >
                   <span className="text-[12px] font-medium text-muted">
                     {t('dashboard.usersOverview.staff', { defaultValue: 'Nhân viên trạm' })}
                   </span>
-                  <div className="mt-2 text-[20px] font-semibold text-ink tabular-nums group-hover:text-warn transition-colors">
+                  <div className="text-[16px] font-semibold text-ink tabular-nums group-hover:text-warn transition-colors">
                     {userSummaryQ.isLoading ? '…' : userSummaryQ.data?.byRole?.STAFF ?? 0}
                   </div>
                 </button>
@@ -1023,12 +947,12 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => navigate('/admin/users?role=OWNER')}
-                  className="group flex flex-col justify-between rounded-card border border-line/60 bg-surface p-3 text-left transition-all duration-200 hover:border-brand/40 hover:bg-brand-soft/20"
+                  className="group flex flex-row items-center justify-between gap-2 py-2.5 text-left hover:text-brand"
                 >
                   <span className="text-[12px] font-medium text-muted">
                     {t('dashboard.usersOverview.owners', { defaultValue: 'Chủ trạm' })}
                   </span>
-                  <div className="mt-2 text-[20px] font-semibold text-ink tabular-nums group-hover:text-brand transition-colors">
+                  <div className="text-[16px] font-semibold text-ink tabular-nums group-hover:text-brand transition-colors">
                     {userSummaryQ.isLoading ? '…' : userSummaryQ.data?.byRole?.OWNER ?? 0}
                   </div>
                 </button>

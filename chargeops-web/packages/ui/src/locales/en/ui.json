@@ -8,6 +8,11 @@
       "info": "Information"
     }
   },
+  "codeText": {
+    "copied": "Code copied",
+    "copyAria": "Copy code {{code}}",
+    "copyFailed": "Could not copy the code"
+  },
   "avatarMenu": {
     "settings": "Settings",
     "logout": "Logout",

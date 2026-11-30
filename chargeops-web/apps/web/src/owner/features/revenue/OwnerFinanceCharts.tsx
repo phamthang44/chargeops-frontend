@@ -1,8 +1,14 @@
-import { useState, useId } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@chargeops/auth';
-import { useApi, type OwnerDashboardPeriod, type OwnerFinanceAnalytics } from '@chargeops/api';
+import {
+  formatVnd,
+  formatVndCompact,
+  useApi,
+  type OwnerDashboardPeriod,
+  type OwnerFinanceAnalytics,
+} from '@chargeops/api';
 import {
   Button,
   Card,
@@ -14,6 +20,7 @@ import {
   IconChevronRight,
   IconPin,
   IconRefreshCw,
+  MetricStrip,
   Skeleton,
 } from '@chargeops/ui';
 import { ApiErrorState } from '../../../shared/components/ApiErrorState';
@@ -40,8 +47,10 @@ export function OwnerFinanceCharts({ stationId, period, onSelectStation }: Owner
   });
 
   const locale = i18n.language.startsWith('en') ? 'en-US' : 'vi-VN';
-  const money = (value: number) =>
-    new Intl.NumberFormat(locale, { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(value);
+  // Same money format as every other owner screen (formatVnd from @chargeops/api).
+  const money = (value: number) => formatVnd(value);
+  const signedGross = (value: number) => (value > 0 ? `+${money(value)}` : money(value));
+  const signedRefund = (value: number) => (value > 0 ? `−${money(value)}` : money(value));
   const date = (value: string) =>
     new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' }).format(
       new Date(`${value}T12:00:00+07:00`),
@@ -93,13 +102,23 @@ export function OwnerFinanceCharts({ stationId, period, onSelectStation }: Owner
 
           {/* Main Dual Analytics Cards */}
           <div className="grid gap-4 xl:grid-cols-2">
-            <CashFlowCard daily={report.data.daily} money={money} date={date} fullDate={fullDate} t={t} />
+            <CashFlowCard
+              daily={report.data.daily}
+              money={money}
+              signedGross={signedGross}
+              signedRefund={signedRefund}
+              date={date}
+              fullDate={fullDate}
+              t={t}
+            />
             <StationRankingCard
               stations={report.data.stations}
               stationCount={report.data.stationCount}
               selectedStationId={stationId}
               onSelectStation={onSelectStation}
               money={money}
+              signedGross={signedGross}
+              signedRefund={signedRefund}
               t={t}
             />
           </div>
@@ -126,11 +145,7 @@ export function OwnerFinanceCharts({ stationId, period, onSelectStation }: Owner
 function FinanceSkeleton() {
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Skeleton className="h-28 rounded-card" />
-        <Skeleton className="h-28 rounded-card" />
-        <Skeleton className="h-28 rounded-card" />
-      </div>
+      <Skeleton className="h-[84px] rounded-card" />
       <div className="grid gap-4 xl:grid-cols-2">
         <Skeleton className="h-80 rounded-card" />
         <Skeleton className="h-80 rounded-card" />
@@ -152,23 +167,23 @@ function FinanceKpis({
     data.grossVnd > 0 ? ((data.refundedVnd / data.grossVnd) * 100).toFixed(1) : '0';
   const isNetPositive = data.netVnd >= 0;
 
-  // Same tile as every other KPI row: label, figure, one quiet line. Colour only when net goes negative.
+  // MetricStrip cell, same markup as MetricCard; colour only when net goes negative.
   const tile = (label: string, value: string, note?: string, negative = false) => (
-    <Card className="p-4 sm:p-5">
-      <div className="text-[12.5px] font-medium text-muted">{label}</div>
-      <p
-        className={`mt-1.5 break-words text-[26px] font-semibold tracking-tight tabular-nums ${
+    <div className="bg-surface px-4 py-3">
+      <div className="text-[12px] font-medium text-muted">{label}</div>
+      <div
+        className={`mt-0.5 break-words text-[20px] font-semibold tracking-[-0.01em] tabular-nums ${
           negative ? 'text-bad' : 'text-ink'
         }`}
       >
         {value}
-      </p>
-      {note && <p className={`mt-1 text-[12px] ${negative ? 'text-bad' : 'text-muted'}`}>{note}</p>}
-    </Card>
+      </div>
+      {note && <div className={`mt-0.5 text-[12px] ${negative ? 'text-bad' : 'text-faint'}`}>{note}</div>}
+    </div>
   );
 
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <MetricStrip>
       {tile(t('finance.grossVnd'), money(data.grossVnd))}
       {tile(t('finance.refundedVnd'), money(data.refundedVnd), t('finance.refundRate', { rate: refundRate }))}
       {tile(
@@ -177,7 +192,7 @@ function FinanceKpis({
         isNetPositive ? undefined : t('finance.negativeCashflow'),
         !isNetPositive,
       )}
-    </div>
+    </MetricStrip>
   );
 }
 
@@ -185,25 +200,28 @@ function FinanceKpis({
 function CashFlowCard({
   daily,
   money,
+  signedGross,
+  signedRefund,
   date,
   fullDate,
   t,
 }: {
   daily: OwnerFinanceAnalytics['daily'];
   money: (n: number) => string;
+  signedGross: (n: number) => string;
+  signedRefund: (n: number) => string;
   date: (s: string) => string;
   fullDate: (s: string) => string;
   t: (key: string, opts?: any) => string;
 }) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [showTable, setShowTable] = useState(false);
-  const gradientId = useId();
 
   const activeRow = hoveredIndex !== null && daily[hoveredIndex] ? daily[hoveredIndex] : null;
   const hasData = daily.some((r) => r.grossVnd > 0 || r.refundedVnd > 0);
 
   return (
-    <Card className="flex flex-col justify-between p-4 sm:p-6 border-line/80">
+    <Card className="flex flex-col justify-between p-4 sm:p-6">
       <div>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -214,18 +232,18 @@ function CashFlowCard({
           {/* Legend */}
           <div className="flex flex-wrap items-center gap-3 text-xs text-body">
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-owner shadow-xs" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-owner" />
               {t('finance.receiptsLegend')}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-warn shadow-xs" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-warn" />
               {t('finance.refundsLegend')}
             </span>
           </div>
         </div>
 
         {/* Live Inspection Bar */}
-        <div className="mt-3 min-h-[38px] rounded-ctl bg-surface-2 px-3 py-1.5 border border-line/50 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="mt-3 min-h-[38px] rounded-ctl bg-surface-2 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           {activeRow ? (
             <>
               <span className="inline-flex items-center gap-1.5 font-medium text-ink">
@@ -234,10 +252,10 @@ function CashFlowCard({
               </span>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="text-owner-deep">
-                  +{money(activeRow.grossVnd)}
+                  {signedGross(activeRow.grossVnd)}
                 </span>
                 <span className="text-warn-deep">
-                  -{money(activeRow.refundedVnd)}
+                  {signedRefund(activeRow.refundedVnd)}
                 </span>
                 <span
                   className={`font-semibold tabular-nums ${
@@ -249,7 +267,7 @@ function CashFlowCard({
               </div>
             </>
           ) : (
-            <span className="text-faint italic">{t('finance.inspectHint')}</span>
+            <span className="text-muted">{t('finance.inspectHint')}</span>
           )}
         </div>
 
@@ -266,7 +284,6 @@ function CashFlowCard({
               date={date}
               hoveredIndex={hoveredIndex}
               onHover={setHoveredIndex}
-              gradientId={gradientId}
             />
           </div>
         )}
@@ -287,7 +304,7 @@ function CashFlowCard({
         </button>
 
         {showTable && (
-          <div className="mt-3 max-h-64 overflow-y-auto rounded-card border border-line bg-surface-2/40">
+          <div className="mt-3 max-h-64 overflow-y-auto rounded-card border border-line">
             <table className="w-full text-right text-xs tabular-nums">
               <thead className="sticky top-0 bg-surface-2 text-muted text-[12px] border-b border-line">
                 <tr>
@@ -337,14 +354,12 @@ function CashFlowSvg({
   date,
   hoveredIndex,
   onHover,
-  gradientId,
 }: {
   daily: OwnerFinanceAnalytics['daily'];
   money: (n: number) => string;
   date: (s: string) => string;
   hoveredIndex: number | null;
   onHover: (index: number | null) => void;
-  gradientId: string;
 }) {
   const max = Math.max(1, ...daily.flatMap((row) => [row.grossVnd, row.refundedVnd]));
   const count = daily.length;
@@ -369,17 +384,6 @@ function CashFlowSvg({
       role="img"
       onMouseLeave={() => onHover(null)}
     >
-      <defs>
-        <linearGradient id={`gross-${gradientId}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#12a150" />
-          <stop offset="100%" stopColor="#0c7a3e" />
-        </linearGradient>
-        <linearGradient id={`warn-${gradientId}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f59e0b" />
-          <stop offset="100%" stopColor="#d97706" />
-        </linearGradient>
-      </defs>
-
       {/* Grid horizontal guidelines & Y-axis labels */}
       {ticks.map((ratio) => {
         const y = baselineY - ratio * plotHeight;
@@ -403,7 +407,7 @@ function CashFlowSvg({
               fill="currentColor"
               className="text-muted tabular-nums"
             >
-              {money(max * ratio)}
+              {formatVndCompact(max * ratio)}
             </text>
           </g>
         );
@@ -450,7 +454,7 @@ function CashFlowSvg({
               width={barWidth}
               height={Math.max(grossH > 0 ? 3 : 0, grossH)}
               rx="3"
-              fill={`url(#gross-${gradientId})`}
+              fill="var(--color-owner)"
               className={`transition-opacity ${isHovered ? 'opacity-100' : 'opacity-90'}`}
             />
 
@@ -461,7 +465,7 @@ function CashFlowSvg({
               width={barWidth}
               height={Math.max(refundH > 0 ? 3 : 0, refundH)}
               rx="3"
-              fill={`url(#warn-${gradientId})`}
+              fill="var(--color-warn)"
               className={`transition-opacity ${isHovered ? 'opacity-100' : 'opacity-90'}`}
             />
 
@@ -493,6 +497,8 @@ function StationRankingCard({
   selectedStationId,
   onSelectStation,
   money,
+  signedGross,
+  signedRefund,
   t,
 }: {
   stations: OwnerFinanceAnalytics['stations'];
@@ -500,12 +506,14 @@ function StationRankingCard({
   selectedStationId?: string;
   onSelectStation?: (stationId: string) => void;
   money: (n: number) => string;
+  signedGross: (n: number) => string;
+  signedRefund: (n: number) => string;
   t: (key: string, opts?: any) => string;
 }) {
   const max = Math.max(1, ...stations.map((row) => Math.abs(row.netVnd)));
 
   return (
-    <Card className="flex flex-col justify-between p-4 sm:p-6 border-line/80">
+    <Card className="flex flex-col justify-between p-4 sm:p-6">
       <div>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -521,7 +529,7 @@ function StationRankingCard({
             {t('finance.emptyStation')}
           </p>
         ) : (
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-3 divide-y divide-hairline">
             {stations.map((row, index) => {
               const rank = index + 1;
               const isSelected = selectedStationId === row.stationId;
@@ -532,30 +540,20 @@ function StationRankingCard({
                 <li
                   key={row.stationId}
                   onClick={() => onSelectStation?.(isSelected ? '' : row.stationId)}
-                  className={`group rounded-card p-3 transition-all duration-200 border cursor-pointer ${
-                    isSelected
-                      ? 'border-owner bg-owner-soft/40 shadow-xs'
-                      : 'border-line/60 bg-surface-2/40 hover:bg-surface-2 hover:border-line'
+                  className={`-mx-2 cursor-pointer rounded-ctl px-2 py-3 transition-colors ${
+                    isSelected ? 'bg-owner-soft' : 'hover:bg-row-hover'
                   }`}
                   title={isSelected ? t('finance.clearStationFilter') : t('finance.filterToStation')}
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
-                      <span
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
-                          rank === 1
-                            ? 'bg-owner text-white'
-                            : rank === 2
-                            ? 'bg-chip text-ink'
-                            : 'bg-surface text-muted'
-                        }`}
-                      >
+                      <span className="w-4 shrink-0 text-center tabular-nums text-[12px] font-semibold text-muted">
                         {rank}
                       </span>
                       <span className="truncate font-medium text-ink text-sm">
                         {row.stationName}
                       </span>
-                      <span className="shrink-0 rounded bg-chip px-1.5 py-0.5 tabular-nums text-[11.5px] text-muted">
+                      <span className="shrink-0 tabular-nums text-[11.5px] text-faint">
                         {row.stationCode}
                       </span>
                     </div>
@@ -572,25 +570,21 @@ function StationRankingCard({
                   </div>
 
                   {/* Flow breakdown pill */}
-                  <div className="mt-1 flex items-center justify-between text-[11px] text-muted">
-                    <div className="flex items-center gap-2">
-                      <span className="text-owner">+{money(row.grossVnd)}</span>
-                      <span>·</span>
-                      <span className="text-warn">-{money(row.refundedVnd)}</span>
+                  <div className="mt-1 flex items-center justify-between pl-6 text-[12px] text-muted">
+                    <div className="flex items-center gap-1.5 tabular-nums">
+                      <span>{signedGross(row.grossVnd)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{signedRefund(row.refundedVnd)}</span>
                     </div>
                     <span className="tabular-nums text-[11.5px] text-faint">
                       {t('finance.stationShare', { share: barPercent })}
                     </span>
                   </div>
 
-                  {/* High-end gradient progress bar */}
-                  <div className="relative mt-2 h-1.5 w-full overflow-hidden rounded-full bg-line/60" aria-hidden="true">
+                  {/* Share bar: flat fill, no track (the share % is printed above). */}
+                  <div className="mt-2 pl-6" aria-hidden="true">
                     <div
-                      className={`h-full rounded-full transition-all duration-500 ease-out ${
-                        isNetPositive
-                          ? 'bg-gradient-to-r from-owner to-owner-strong'
-                          : 'bg-gradient-to-r from-bad to-bad-strong'
-                      }`}
+                      className={`h-1 rounded-full ${isNetPositive ? 'bg-owner' : 'bg-bad'}`}
                       style={{ width: `${barPercent}%` }}
                     />
                   </div>

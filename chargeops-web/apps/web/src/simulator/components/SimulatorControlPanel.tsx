@@ -2,7 +2,21 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Connector, Station } from '@chargeops/api';
 import type { SimulatorScreenState } from './PhysicalKioskScreen';
-import { IconBolt, IconCheck, IconChevronDown, IconSearch, IconX } from '@chargeops/ui';
+import {
+  IconAlertTriangle,
+  IconArrowRight,
+  IconBolt,
+  IconCheck,
+  IconCheckCircle,
+  IconChevronDown,
+  IconClipboardCheck,
+  IconCopy,
+  IconRefreshCw,
+  IconSearch,
+  IconSettings,
+  IconWifi,
+  IconX,
+} from '@chargeops/ui';
 
 export interface SimulatorLogItem {
   id: string;
@@ -314,7 +328,7 @@ function ConnectorPickerDropdown({
       >
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400 text-xs font-bold">
-            ⚡
+            <IconBolt size={15} aria-hidden />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 truncate text-xs font-bold text-slate-900 dark:text-white">
@@ -409,7 +423,10 @@ function ConnectorPickerDropdown({
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400'
                   }`}
                 >
-                  ⚡ {t('controlPanel.connectorPicker.availableOnly', 'Khả dụng')}
+                  <span className="inline-flex items-center gap-1">
+                    <IconBolt size={11} aria-hidden />
+                    {t('controlPanel.connectorPicker.availableOnly', 'Khả dụng')}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -571,7 +588,7 @@ export function SimulatorControlPanel({
         <div>
           <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 tracking-tight">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500 text-white text-xs">
-              ⚙️
+              <IconSettings size={14} aria-hidden />
             </span>
             {t('controlPanel.title', 'Bảng Điều Khiển Simulator (Testing Sandbox)')}
           </h2>
@@ -585,8 +602,8 @@ export function SimulatorControlPanel({
       <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 dark:border-emerald-500/30 dark:bg-emerald-950/25">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-2">
-            <span className="text-emerald-500 font-bold text-sm">⚡</span>
-            <span className="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider">
+            <IconBolt size={15} className="text-emerald-500" aria-hidden />
+            <span className="text-xs font-bold text-slate-800 dark:text-white">
               {t('controlPanel.quickSync.title', 'Tìm Nhanh & Đồng Bộ Theo App Mobile')}
             </span>
           </div>
@@ -612,8 +629,9 @@ export function SimulatorControlPanel({
                   setSyncFeedback(null);
                 }}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs cursor-pointer"
+                aria-label={t('controlPanel.quickSync.clear', 'Xóa')}
               >
-                ✕
+                <IconX size={14} aria-hidden />
               </button>
             ) : null}
           </div>
@@ -621,9 +639,16 @@ export function SimulatorControlPanel({
             type="button"
             disabled={syncLoading}
             onClick={() => handleRunSync()}
-            className="rounded-xl bg-emerald-500 hover:bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
           >
-            {syncLoading ? t('logs.syncScanning', 'Đang tìm...') : t('controlPanel.quickSync.button', '🔍 Tìm & Đồng bộ')}
+            {syncLoading ? (
+              t('logs.syncScanning', 'Đang tìm...')
+            ) : (
+              <>
+                <IconSearch size={14} aria-hidden />
+                {t('controlPanel.quickSync.button', 'Tìm & Đồng bộ')}
+              </>
+            )}
           </button>
           <button
             type="button"
@@ -639,10 +664,11 @@ export function SimulatorControlPanel({
                 // ignore
               }
             }}
-            className="rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-all cursor-pointer"
             title={t('controlPanel.quickSync.pasteTooltip', 'Dán nhanh nội dung từ Clipboard và đồng bộ ngay')}
           >
-            📋 {t('controlPanel.quickSync.pasteClipboard', 'Dán từ Clipboard')}
+            <IconClipboardCheck size={14} aria-hidden />
+            {t('controlPanel.quickSync.pasteClipboard', 'Dán từ Clipboard')}
           </button>
         </div>
         {syncFeedback && (
@@ -663,7 +689,7 @@ export function SimulatorControlPanel({
         
         {/* Column 1: Station & Connector Picker */}
         <div className="flex flex-col gap-3.5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500">
             {t('controlPanel.section1Title', '1. Chọn Điểm Sạc & Súng Sạc')}
           </h3>
           
@@ -694,7 +720,7 @@ export function SimulatorControlPanel({
 
         {/* Column 2: Challenge Token Management */}
         <div className="flex flex-col gap-3.5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500">
             {t('controlPanel.challenge.label', '2. Dynamic QR Challenge Token')}
           </h3>
 
@@ -714,16 +740,27 @@ export function SimulatorControlPanel({
               <button
                 type="button"
                 onClick={copyToken}
-                className="flex-1 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-white transition-all active:scale-95 text-center cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-white transition-all active:scale-95 text-center cursor-pointer"
               >
-                {copied ? t('kiosk.ready.copied', '✓ Đã sao chép') : t('kiosk.ready.copy', '📋 Copy Token')}
+                {copied ? (
+                  <>
+                    <IconCheck size={13} strokeWidth={2.4} aria-hidden />
+                    {t('kiosk.ready.copied', 'Đã sao chép')}
+                  </>
+                ) : (
+                  <>
+                    <IconCopy size={13} aria-hidden />
+                    {t('kiosk.ready.copy', 'Copy Token')}
+                  </>
+                )}
               </button>
               <button
                 type="button"
                 onClick={onRefreshChallenge}
-                className="rounded-xl bg-emerald-500 hover:bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-all active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-all active:scale-95 cursor-pointer"
               >
-                🔄 {t('controlPanel.challenge.refreshBtn', 'Đổi mã')}
+                <IconRefreshCw size={13} aria-hidden />
+                {t('controlPanel.challenge.refreshBtn', 'Đổi mã')}
               </button>
             </div>
 
@@ -744,7 +781,7 @@ export function SimulatorControlPanel({
 
         {/* Column 3: Hardware State Overrides */}
         <div className="flex flex-col gap-3.5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500">
             {t('controlPanel.screenState.label', '3. Trạng Thái Trụ Sạc')}
           </h3>
 
@@ -752,73 +789,79 @@ export function SimulatorControlPanel({
             <button
               type="button"
               onClick={() => onStateChange('AVAILABLE')}
-              className={`rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                 screenState === 'AVAILABLE'
                   ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >
-              🟢 {t('controlPanel.screenState.available', 'Sẵn sàng (QR)')}
+              <IconCheckCircle size={14} className="shrink-0" aria-hidden />
+              {t('controlPanel.screenState.available', 'Sẵn sàng (QR)')}
             </button>
 
             <button
               type="button"
               onClick={() => onStateChange('CHECKED_IN')}
-              className={`rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                 screenState === 'CHECKED_IN'
                   ? 'border-cyan-500 bg-cyan-50 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-400'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >
-              🔵 {t('controlPanel.screenState.checkedIn', 'Đã Check-in')}
+              <IconClipboardCheck size={14} className="shrink-0" aria-hidden />
+              {t('controlPanel.screenState.checkedIn', 'Đã Check-in')}
             </button>
 
             <button
               type="button"
               onClick={() => onStateChange('CHARGING')}
-              className={`rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                 screenState === 'CHARGING'
                   ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >
-              ⚡ {t('controlPanel.screenState.charging', 'Đang sạc')}
+              <IconBolt size={14} className="shrink-0" aria-hidden />
+              {t('controlPanel.screenState.charging', 'Đang sạc')}
             </button>
 
             <button
               type="button"
               onClick={() => onStateChange('COMPLETED')}
-              className={`rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                 screenState === 'COMPLETED'
                   ? 'border-purple-500 bg-purple-50 text-purple-700 dark:bg-purple-500/20 dark:text-purple-400'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >
-              🏁 {t('controlPanel.screenState.completed', 'Hoàn tất')}
+              <IconCheck size={14} className="shrink-0" aria-hidden />
+              {t('controlPanel.screenState.completed', 'Hoàn tất')}
             </button>
 
             <button
               type="button"
               onClick={() => onStateChange('FAULTED')}
-              className={`rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                 screenState === 'FAULTED'
                   ? 'border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >
-              🔴 {t('controlPanel.screenState.faulted', 'Báo lỗi (Fault)')}
+              <IconAlertTriangle size={14} className="shrink-0" aria-hidden />
+              {t('controlPanel.screenState.faulted', 'Báo lỗi (Fault)')}
             </button>
 
             <button
               type="button"
               onClick={() => onStateChange('OFFLINE')}
-              className={`rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                 screenState === 'OFFLINE'
                   ? 'border-slate-500 bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-white'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >
-              ⚪ {t('controlPanel.screenState.offline', 'Ngoại tuyến')}
+              <IconWifi size={14} className="shrink-0" aria-hidden />
+              {t('controlPanel.screenState.offline', 'Ngoại tuyến')}
             </button>
           </div>
 
@@ -826,12 +869,9 @@ export function SimulatorControlPanel({
           <button
             type="button"
             onClick={onSimulateDriverScan}
-            className="mt-1 w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-500/20 hover:from-emerald-500 hover:to-teal-500 transition-all active:scale-95 text-center flex items-center justify-center gap-2 cursor-pointer"
+            className="mt-1 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition-all active:scale-95 text-center flex items-center justify-center gap-2 cursor-pointer"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M5 12h14" />
-              <path d="M12 5l7 7-7 7" />
-            </svg>
+            <IconArrowRight size={15} aria-hidden />
             {t('controlPanel.actions.simulateScan', 'Giả lập Tài xế Quét Mã Check-in')}
           </button>
         </div>
@@ -841,7 +881,7 @@ export function SimulatorControlPanel({
       {/* Activity Log Feed */}
       <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
             {t('controlPanel.logs.title', 'Nhật Ký Sự Kiện Simulator (Event Log)')}
           </span>
           <button

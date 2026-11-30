@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDateTimeVn, type OperatingHour } from '@chargeops/api';
-import { IconClock, IconCopy, Toggle, TimeSelect } from '@chargeops/ui';
+import { IconCheckCircle, IconClock, IconCopy, StatusPill, Toggle, TimeSelect } from '@chargeops/ui';
 import { StepHeader } from './StepHeader';
 import { Open247WarningModal } from './Open247WarningModal';
 
@@ -112,10 +112,10 @@ export function OperatingHoursStep({
                   : 'border border-line bg-surface text-owner hover:border-owner/40 hover:bg-owner-soft/40'
               }`}
             >
-              <IconClock size={13} strokeWidth={2.2} />
+              {isOpen247 ? <IconCheckCircle size={13} strokeWidth={2.2} /> : <IconClock size={13} strokeWidth={2.2} />}
               <span>
                 {isOpen247
-                  ? t('pricing.steps.step2.is247', { defaultValue: '✓ Đang mở 24/7' })
+                  ? t('pricing.steps.step2.is247', { defaultValue: 'Đang mở 24/7' })
                   : t('pricing.steps.step2.toggle247', { defaultValue: 'Đặt mở 24/7' })}
               </span>
             </button>
@@ -127,30 +127,30 @@ export function OperatingHoursStep({
         {/* Effective Version Status & Reassurance Policies */}
         <div className="flex flex-col gap-2 rounded-[10px] bg-surface-2/70 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {scheduleStatus === 'UNCONFIGURED' ? (
                 <>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11.5px] font-bold text-amber-600 border border-amber-500/25">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                    {t('pricing.steps.step2.unconfigured', { defaultValue: 'Chưa cấu hình' })}
-                  </span>
-                  <span className="text-[12px] text-amber-700/90 dark:text-amber-300/90 italic">
+                  <StatusPill
+                    tone="warn"
+                    label={t('pricing.steps.step2.unconfigured', { defaultValue: 'Chưa cấu hình' })}
+                  />
+                  <span className="text-[12px] text-warn-deep">
                     {t('pricing.steps.step2.unconfiguredHint', { defaultValue: 'Trạm chưa lưu cấu hình giá & lịch. Vui lòng thiết lập và lưu để bắt đầu nhận lịch sạc.' })}
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11.5px] font-bold text-emerald-600 border border-emerald-500/25">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    {t('pricing.steps.step2.activeSchedule', { defaultValue: 'Đang áp dụng' })}
-                  </span>
+                  <StatusPill
+                    tone="good"
+                    label={t('pricing.steps.step2.activeSchedule', { defaultValue: 'Đang áp dụng' })}
+                  />
                   {effectiveFrom ? (
                     <span className="inline-flex items-center gap-1 text-[12px] text-muted tabular-nums">
                       {t('pricing.steps.step2.effectiveFrom', { defaultValue: 'Có hiệu lực từ:' })}{' '}
                       <strong className="text-ink font-semibold">{formatDateTimeVn(effectiveFrom)}</strong>
                     </span>
                   ) : (
-                    <span className="text-[12px] text-muted italic">
+                    <span className="text-[12px] text-muted">
                       {t('pricing.steps.step2.defaultSchedule', { defaultValue: 'Đang áp dụng lịch mặc định hệ thống' })}
                     </span>
                   )}
@@ -209,7 +209,7 @@ export function OperatingHoursStep({
                 {/* Time inputs or Closed / 24-7 banner */}
                 <div className="flex-1 min-w-0">
                   {isOpen247 ? (
-                    <div className="flex h-[36px] items-center justify-center gap-2 rounded-[9px] border border-owner-border bg-owner-soft/80 px-3 text-center tabular-nums text-[12.5px] font-bold text-owner-deep shadow-2xs">
+                    <div className="flex h-[36px] items-center justify-center gap-2 rounded-[9px] border border-owner-border bg-owner-soft/80 px-3 text-center tabular-nums text-[12.5px] font-bold text-owner-deep">
                       <IconClock size={14} className="text-owner-deep" />
                       <span>{t('pricing.steps.step2.open247Row', { defaultValue: 'Mở liên tục 24/7 (00:00 – 24:00)' })}</span>
                     </div>

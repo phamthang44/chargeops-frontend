@@ -7,10 +7,11 @@ import {
   EmptyState,
   FilterTabs,
   IconAlertTriangle,
-  IconCheck,
   IconCheckCircle,
   IconClock,
-  IconCopy,
+  CodeText,
+  MetricCard,
+  MetricStrip,
   Pagination,
   SearchInput,
   Skeleton,
@@ -32,7 +33,7 @@ import { OwnerRefundRetryModal } from './OwnerRefundRetryModal';
 
 const PAGE_SIZE = 10;
 type FilterKey = RefundStatus | 'all' | 'ACTION_REQUIRED';
-const GRID = '1.1fr 1.2fr 1.2fr 1.1fr 1fr 1.1fr 0.9fr 1.2fr';
+const GRID = '124px 124px 1fr 1.1fr 1fr 1.1fr 0.8fr 1.2fr';
 
 export function OwnerRefundsTab() {
   const { t } = useTranslation(['owner', 'common']);
@@ -48,7 +49,6 @@ export function OwnerRefundsTab() {
   const [isAttemptsDrawerOpen, setIsAttemptsDrawerOpen] = useState(false);
   const [isRetryModalOpen, setIsRetryModalOpen] = useState(false);
   const [loadingAttemptsRefundId, setLoadingAttemptsRefundId] = useState<string | null>(null);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Dedicated Summary Query with 30s auto polling
   const summaryQuery = useQuery({
@@ -75,14 +75,6 @@ export function OwnerRefundsTab() {
 
   const s = summaryQuery.data;
   const data = listQuery.data;
-
-  const handleCopy = (text: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigator.clipboard?.writeText(text);
-    setCopiedId(text);
-    toast(t('common:copied', 'Đã sao chép!'), 'success');
-    setTimeout(() => setCopiedId(null), 1500);
-  };
 
   const handleOpenAttempts = async (r: OwnerRefund) => {
     setLoadingAttemptsRefundId(r.refundId);
@@ -145,89 +137,47 @@ export function OwnerRefundsTab() {
 
   return (
     <>
-      {/* 1. Bento KPI Cards (clean single-border cards) */}
+      {/* 1. Summary strip (same MetricStrip as the ledger tab and the Chargers screen) */}
       {s ? (
-        <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-          {/* Card 1: Pending */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-card border border-line bg-surface p-4 shadow-2xs transition-all duration-300 hover:border-warn/40">
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-[12px] font-medium text-muted">
-                  {t('finance.refunds.kpi.pending', 'ĐANG CHỜ XỬ LÝ')}
-                </span>
-              </div>
-              <div className="text-[23px] font-semibold text-ink tracking-tight tabular-nums">
-                {s.totalPendingCount}
-              </div>
+        <MetricStrip className="mb-5">
+          <MetricCard
+            label={t('finance.refunds.kpi.pending', 'Đang chờ xử lý')}
+            value={String(s.totalPendingCount)}
+            sub={`${t('finance.refunds.kpi.pendingNotice', 'Nghĩa vụ mở')} · ${formatVndCompact(s.pendingRefundAmountVnd)}`}
+          />
+          <MetricCard
+            label={t('finance.refunds.kpi.succeeded', 'Đã hoàn tất')}
+            value={String(s.totalSucceededCount)}
+            sub={formatVndCompact(s.totalRefundAmountVnd)}
+          />
+          {/* Same cell markup as MetricCard; the count turns red only when the owner must act. */}
+          <div className="bg-surface px-4 py-3">
+            <div className="text-[12px] font-medium text-muted">
+              {t('finance.refunds.kpi.actionRequired', 'Cần owner thử lại')}
             </div>
-            <div className="mt-3 flex items-center justify-between text-[11px] border-t border-hairline pt-2.5">
-              <span className="text-warn font-semibold">{t('finance.refunds.kpi.pendingNotice', 'Nghĩa vụ mở')}</span>
-              <span className="text-faint">{formatVndCompact(s.pendingRefundAmountVnd)}</span>
+            <div
+              className={`mt-0.5 text-[20px] font-semibold tabular-nums tracking-[-0.01em] ${s.requiresOwnerActionCount > 0 ? 'text-bad' : 'text-ink'}`}
+            >
+              {s.requiresOwnerActionCount}
             </div>
-          </div>
-
-          {/* Card 2: Succeeded */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-card border border-line bg-surface p-4 shadow-2xs transition-all duration-300 hover:border-good/40">
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-[12px] font-medium text-muted">
-                  {t('finance.refunds.kpi.succeeded', 'ĐÃ HOÀN TẤT')}
-                </span>
-              </div>
-              <div className="text-[23px] font-semibold text-ink tracking-tight tabular-nums">
-                {s.totalSucceededCount}
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between text-[11px] border-t border-hairline pt-2.5">
-              <span className="text-good font-semibold">{t('finance.refunds.kpi.succeededNotice', 'Thành công')}</span>
-              <span className="text-faint">{formatVndCompact(s.totalRefundAmountVnd)}</span>
-            </div>
-          </div>
-
-          {/* Card 3: Action Required (Failed Attempts) */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-card border border-line bg-surface p-4 shadow-2xs transition-all duration-300 hover:border-bad/40">
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-[12px] font-medium text-muted">
-                  {t('finance.refunds.kpi.actionRequired', 'CẦN OWNER RETRY')}
-                </span>
-              </div>
-              <div className={`text-[23px] font-extrabold tracking-tight tabular-nums ${s.requiresOwnerActionCount > 0 ? 'text-bad' : 'text-ink'}`}>
-                {s.requiresOwnerActionCount}
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between text-[11px] border-t border-hairline pt-2.5">
-              <span className={s.requiresOwnerActionCount > 0 ? 'text-bad font-semibold' : 'text-muted'}>
-                {s.requiresOwnerActionCount > 0 ? t('finance.refunds.kpi.needsIntervention', 'Cần can thiệp') : t('finance.refunds.kpi.noErrors', 'Không có lỗi')}
+            <div className="mt-0.5 text-[12px] text-faint">
+              <span className={s.requiresOwnerActionCount > 0 ? 'font-medium text-bad' : ''}>
+                {s.requiresOwnerActionCount > 0
+                  ? t('finance.refunds.kpi.needsIntervention', 'Cần can thiệp')
+                  : t('finance.refunds.kpi.noErrors', 'Không có lỗi')}
               </span>
-              <span className="text-faint">{s.totalFailedAttemptsCount} {t('finance.refunds.kpi.failedAttemptsSuffix', 'lần thử lỗi')}</span>
+              {' · '}
+              {s.totalFailedAttemptsCount} {t('finance.refunds.kpi.failedAttemptsSuffix', 'lần thử lỗi')}
             </div>
           </div>
-
-          {/* Card 4: Total Refund Amount */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-card border border-line bg-surface p-4 shadow-2xs transition-all duration-300 hover:border-brand/40">
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-[12px] font-medium text-muted">
-                  {t('finance.refunds.kpi.totalAmount', 'TỔNG TIỀN HOÀN')}
-                </span>
-              </div>
-              <div className="text-[23px] font-semibold text-ink tracking-tight tabular-nums">
-                {formatVndCompact(s.totalRefundAmountVnd)}
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between text-[11px] border-t border-hairline pt-2.5">
-              <span className="text-body font-semibold">{t('finance.refunds.kpi.allStationsNotice', 'Toàn bộ trạm')}</span>
-              <span className="text-faint">{formatVnd(s.totalRefundAmountVnd)}</span>
-            </div>
-          </div>
-        </div>
+          <MetricCard
+            label={t('finance.refunds.kpi.totalAmount', 'Tổng tiền hoàn')}
+            value={formatVndCompact(s.totalRefundAmountVnd)}
+            sub={formatVnd(s.totalRefundAmountVnd)}
+          />
+        </MetricStrip>
       ) : (
-        <div className="mb-5 grid grid-cols-2 gap-3.5 xl:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-[105px] rounded-card" />
-          ))}
-        </div>
+        <Skeleton className="mb-5 h-[84px] rounded-card" />
       )}
 
       {/* 2. Controls & Search Toolbar */}
@@ -255,7 +205,7 @@ export function OwnerRefundsTab() {
       </div>
 
       {/* 3. Table Card (single outline) */}
-      <Card className="overflow-hidden rounded-card shadow-xs">
+      <Card className="overflow-hidden">
         {listQuery.isLoading || !data ? (
           <div className="p-4 space-y-2">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -297,28 +247,12 @@ export function OwnerRefundsTab() {
                         className="grid items-center border-b border-hairline px-4 py-3 text-[12.5px] font-medium transition-colors hover:bg-surface-2/60 group"
                         style={{ gridTemplateColumns: GRID }}
                       >
-                        {/* Refund ID with copy */}
-                        <div className="flex items-center gap-1.5 min-w-0 pr-2">
-                          <span className="tabular-nums text-[11px] font-bold text-brand truncate">
-                            {r.refundId}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) => handleCopy(r.refundId, e)}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity p-0.5 text-faint hover:text-ink rounded"
-                            title="Sao chép mã"
-                          >
-                            {copiedId === r.refundId ? (
-                              <IconCheck size={11} className="text-good" />
-                            ) : (
-                              <IconCopy size={11} />
-                            )}
-                          </button>
+                        {/* Refund id + booking code: shortened, full value in title + copy button */}
+                        <div className="min-w-0 pr-2">
+                          <CodeText className="relative" value={r.refundId} tone="brand" />
                         </div>
-
-                        {/* Booking Code */}
-                        <div className="tabular-nums text-[11.5px] font-semibold text-body truncate pr-2">
-                          {r.bookingCode || r.bookingId}
+                        <div className="min-w-0 pr-2">
+                          <CodeText className="relative" value={r.bookingCode || r.bookingId} tone="ink" />
                         </div>
 
                         {/* Station */}
@@ -375,7 +309,7 @@ export function OwnerRefundsTab() {
                               size="sm"
                               variant="secondary"
                               onClick={() => handleOpenRetry(r)}
-                              className="h-7 px-2 text-[11px] font-bold border-bad/30 text-bad hover:bg-bad-soft/30 rounded-lg shadow-2xs"
+                              className="h-7 px-2 text-[11px] font-semibold border-bad/30 text-bad hover:bg-bad-soft/30"
                             >
                               {t('finance.refunds.table.retryBtn', 'Thử lại')}
                             </Button>

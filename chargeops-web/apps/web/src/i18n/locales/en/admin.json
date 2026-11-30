@@ -40,11 +40,11 @@
         "revenue": "Revenue"
       },
       "stationRevenue": "Revenue by Station · Jun",
-      "stationRevenueLink": "Analytics →"
+      "stationRevenueLink": "Analytics"
     },
     "actionQueue": {
       "title": "Action Queue",
-      "link": "Station Approvals →",
+      "link": "Station Approvals",
       "pendingStations": "Pending station registrations",
       "expiringLicenses": "Licenses expiring soon",
       "expiringLicensesVal": "{{count}} · {{days}} days",
@@ -58,7 +58,7 @@
       "noPendingStations": "No pending station approvals",
       "noPlatformTickets": "No open platform tickets",
       "noEscalatedCases": "No escalated cases",
-      "seeAll": "See all →",
+      "seeAll": "See all",
       "actionNeeded": "Action needed"
     },
     "queues": {
@@ -76,7 +76,7 @@
       "unassigned": "Unassigned",
       "unnamedHandler": "Handler name unavailable",
       "unknownTime": "Timestamp unavailable",
-      "viewAll": "View all →",
+      "viewAll": "View all",
       "sortOldest": "Oldest first",
       "sortNewest": "Newest first",
       "pageInfo": "Page {{current}} of {{total}}",
@@ -86,7 +86,7 @@
     },
     "usersOverview": {
       "title": "Platform users",
-      "viewAll": "User management →",
+      "viewAll": "User management",
       "total": "Total accounts",
       "drivers": "Drivers",
       "staff": "Station staff",
@@ -378,22 +378,22 @@
     "emptyDesc": "All registered stations have been processed.",
     "table": {
       "cols": {
-        "id": "ID",
-        "station": "STATION",
-        "owner": "OWNER",
-        "city": "CITY",
-        "chargers": "CHARGERS"
+        "id": "Code",
+        "station": "Station",
+        "owner": "Owner",
+        "city": "City",
+        "chargers": "Chargers"
       }
     },
     "detail": {
-      "title": "REVIEW · {{id}}",
+      "title": "Review · {{id}}",
       "statusPending": "Pending",
       "address": "Address",
       "proposedChargers": "Proposed Chargers",
       "proposedChargersVal": "{{count}} ports",
       "license": "Business License",
       "submittedAt": "Submitted At",
-      "submittedVal": "Active ✓",
+      "submittedVal": "Active",
       "documents": "Documents & Images",
       "issueBtn": "Record & activate license",
       "issuing": "Recording…",
@@ -532,14 +532,14 @@
       "refresh": "Refresh",
       "cols": {
         "code": "License code",
-        "station": "STATION",
-        "owner": "OWNER",
-        "plan": "PLAN",
-        "expiry": "EXPIRES",
-        "status": "STATUS",
+        "station": "Station",
+        "owner": "Owner",
+        "plan": "Plan",
+        "expiry": "Expires",
+        "status": "Status",
         "period": "Validity period",
-        "fee": "FEE",
-        "actions": "ACTIONS"
+        "fee": "Fee",
+        "actions": "Actions"
       },
       "emptyTitle": "No Licenses Found",
       "empty": "No license plans found in this section.",
@@ -601,10 +601,10 @@
       "cancelledNote": "This license has been permanently cancelled and cannot be operated on.",
       "tabStatusEvents": "Status Audit Log",
       "tabStationPeriods": "Station License Periods",
-      "timelineSortAsc": "Lifecycle Flow (Oldest → Newest):",
+      "timelineSortAsc": "Lifecycle Flow (oldest first):",
       "timelineSortDesc": "Event Log (Newest First):",
       "toggleToDesc": "Switch: Newest First",
-      "toggleToAsc": "Switch: Oldest → Newest",
+      "toggleToAsc": "Switch: oldest first",
       "emptyStatusEvents": "No status transition events recorded for this license.",
       "currentState": "Current",
       "stateTransition": "Status Transition:",
@@ -753,10 +753,10 @@
       "cols": {
         "title": "Title / slug",
         "type": "Doc type",
-        "audience": "AUDIENCE",
+        "audience": "Audience",
         "version": "Version / effective",
-        "status": "STATUS",
-        "actions": "ACTIONS"
+        "status": "Status",
+        "actions": "Actions"
       },
       "empty": "No policies match your search or filter."
     },
@@ -881,8 +881,8 @@
       "title": "Equipment Status Reference Guide",
       "subtitle": "Two-tier status architecture: Administrative Provisioning (Admin) vs Operational Telemetry",
       "badge": "2-Tier Architecture",
-      "toggleOpen": "View Detailed Guide ▼",
-      "toggleClose": "Collapse Guide ▲",
+      "toggleOpen": "View Detailed Guide",
+      "toggleClose": "Collapse Guide",
       "cpSection": "1. Charge Point Statuses",
       "cpAdminGroup": "A. Admin Provisioning Lifecycle:",
       "cpPendingDesc": "Draft state, configuring connectors & power, not yet open to drivers.",
@@ -940,7 +940,7 @@
     },
     "workspace": {
       "backToList": "Back to station list",
-      "viewLicense": "View License ↗",
+      "viewLicense": "View License",
       "fr14Badge": "Charge Point Provisioning",
       "ownerLabel": "Owner:",
       "ownerFallback": "Station owner",
@@ -1129,7 +1129,7 @@
       "pending": "Pending processing",
       "pendingDelta": "{{count}} pending obligations",
       "pendingCountLabel": "No pending obligations",
-      "succeeded": "COMPLETED",
+      "succeeded": "Completed",
       "succeededDelta": "{{count}} completed",
       "succeededCountLabel": "Successfully processed",
       "total": "Total obligations",
@@ -1161,13 +1161,13 @@
     "table": {
       "cols": {
         "id": "Refund ID",
-        "booking": "BOOKING",
-        "station": "STATION",
-        "reason": "REASON",
-        "amount": "AMOUNT",
-        "status": "STATUS",
+        "booking": "Booking",
+        "station": "Station",
+        "reason": "Reason",
+        "amount": "Amount",
+        "status": "Status",
         "date": "Occurred at",
-        "actions": "ACTIONS"
+        "actions": "Actions"
       },
       "empty": "No refunds match the current filter.",
       "attemptsTitle": "{{count}} attempts",
@@ -1284,19 +1284,19 @@
     "error": "Failed to load users",
     "kpi": {
       "total": "Total accounts",
-      "drivers": "DRIVERS",
-      "staff": "STAFF",
-      "owners": "OWNERS",
-      "suspended": "SUSPENDED"
+      "drivers": "Drivers",
+      "staff": "Staff",
+      "owners": "Owners",
+      "suspended": "Suspended"
     },
     "searchPlaceholder": "Search name, email...",
     "table": {
       "cols": {
-        "account": "ACCOUNT",
-        "role": "ROLE",
-        "joined": "JOINED",
-        "status": "STATUS",
-        "action": "ACTION"
+        "account": "Account",
+        "role": "Role",
+        "joined": "Joined",
+        "status": "Status",
+        "action": "Action"
       },
       "emptyTitle": "No users found",
       "emptyDesc": "Try a different keyword or role/status filter.",
@@ -1374,7 +1374,7 @@
     "monthlyDesc": "Valid for 1 calendar month",
     "yearly": "Yearly Plan",
     "yearlyBadge": "-16.7% (Save 1M)",
-    "yearlyDesc": "Valid for 1 calendar year · 5,000,000 VND",
+    "yearlyDesc": "Valid for 1 calendar year · {{price}}",
     "feeLabel": "Listed fee by plan:",
     "effectiveStartLabel": "New effective start date: ",
     "effectiveStartHint": "This action records a new license period; it does not directly overwrite the current license.",
@@ -1414,11 +1414,11 @@
         "code": "Station code",
         "nameAndAddress": "Station name & address",
         "host": "Host / operator",
-        "province": "PROVINCE",
+        "province": "Province",
         "chargers": "Chargers / ports",
-        "status": "STATUS",
+        "status": "Status",
         "createdAt": "Created date",
-        "actions": "ACTIONS"
+        "actions": "Actions"
       },
     "chargersCount": "{{chargePoints}} EVSEs · {{connectors}} ports",
     "empty": "No stations match your search or filter.",
@@ -1505,7 +1505,7 @@
         "phone": "Contact Phone:",
         "uuid": "Cpo uuid:",
         "licenseTitle": "Subscription License",
-        "manageLicense": "Manage License ↗",
+        "manageLicense": "Manage License",
         "planYearly": "Yearly Plan (12 Months)",
         "planMonthly": "Monthly Plan (30 Days)",
         "active": "Active",
@@ -1514,7 +1514,7 @@
       },
       "hardware": {
         "title": "Charge Point Directory ({{current}}/{{planned}})",
-        "configureBtn": "Configure Chargers ↗",
+        "configureBtn": "Configure Chargers",
         "empty": "No charge points configured for this station.",
         "powerSummary": "Power: {{power}} kW · {{count}} Connectors",
         "connectorsTitle": "Connectors / Ports:"

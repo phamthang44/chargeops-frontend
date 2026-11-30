@@ -42,7 +42,7 @@ export function RejectModal({ open, stationName, pending, onClose, onConfirm }: 
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder={t('rejectModal.placeholder')}
-          className={`h-[84px] w-full resize-none rounded-[9px] border px-[11px] py-2.5 text-[13px] ${
+          className={`h-[84px] w-full resize-none rounded-ctl border px-[11px] py-2.5 text-[13px] ${
             err ? 'border-bad' : 'border-line'
           }`}
         />

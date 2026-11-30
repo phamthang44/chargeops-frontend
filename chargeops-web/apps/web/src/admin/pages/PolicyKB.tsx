@@ -14,7 +14,6 @@ import {
   Card,
   EmptyState,
   IconArrowRight,
-  IconBolt,
   IconBook,
   IconCheck,
   IconClock,
@@ -25,11 +24,12 @@ import {
   IconPlusCircle,
   IconRefreshCw,
   IconSearch,
-  IconShieldCheck,
   IconTag,
   IconTrash,
   IconUsers,
   IconX,
+  MetricCard,
+  MetricStrip,
   Modal,
   PageHeader,
   Select,
@@ -430,14 +430,8 @@ export function PolicyKB() {
 
   return (
     <>
-      {/* Top Eyebrow Pill & Header */}
+      {/* Header */}
       <div className="mb-2">
-        <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft/60 px-3 py-1 shadow-2xs backdrop-blur-xs">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" />
-          <span className="tabular-nums text-[11.5px] font-bold text-brand">
-            SSOT Knowledge Architecture · Legal Intelligence
-          </span>
-        </div>
         <PageHeader
           title={t('policyKB.pageTitle', 'Kho Văn Bản Nghiệp Vụ & Pháp Lý (SSOT)')}
           subtitle={t(
@@ -468,60 +462,18 @@ export function PolicyKB() {
         />
       </div>
 
-      {/* KPI Metric Strip - Clean Single-border cards */}
-      <div className="mb-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-        {/* Metric 1: Total Docs */}
-        <div className="group flex items-center gap-3.5 rounded-card border border-line bg-surface p-4 shadow-2xs transition-all duration-300 hover:border-brand/40">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand transition-transform duration-300">
-            <IconBook size={20} />
-          </div>
-          <div>
-            <div className="text-[11.5px] font-medium text-muted">{t('policyKB.kpi.totalDocs', 'Tổng số văn kiện')}</div>
-            <div className="text-[22px] font-semibold tracking-tight text-ink tabular-nums">{allDocs.length}</div>
-          </div>
-        </div>
-
-        {/* Metric 2: Active Docs */}
-        <div className="group flex items-center gap-3.5 rounded-card border border-line bg-surface p-4 shadow-2xs transition-all duration-300 hover:border-good/40">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-good-soft text-good transition-transform duration-300">
-            <IconShieldCheck size={20} />
-          </div>
-          <div>
-            <div className="text-[11.5px] font-medium text-muted">{t('policyKB.kpi.activeDocs', 'Đang hiệu lực')}</div>
-            <div className="text-[22px] font-semibold tracking-tight text-ink tabular-nums">
-              {allDocs.filter((d) => d.active).length}
-            </div>
-          </div>
-        </div>
-
-        {/* Metric 3: Booking & Pricing Category Docs */}
-        <div className="group flex items-center gap-3.5 rounded-card border border-line bg-surface p-4 shadow-2xs transition-all duration-300 hover:border-amber-400/40">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 transition-transform duration-300">
-            <IconBolt size={20} />
-          </div>
-          <div>
-            <div className="text-[11.5px] font-medium text-muted">
-              {t('policyKB.categories.booking', 'Đặt chỗ & Biểu giá')}
-            </div>
-            <div className="text-[22px] font-semibold tracking-tight text-ink tabular-nums">
-              {allDocs.filter((d) => matchDocumentCategory(d.slug, 'booking', d.docType)).length}
-            </div>
-          </div>
-        </div>
-
-        {/* Metric 4: Owner & License Docs */}
-        <div className="group flex items-center gap-3.5 rounded-card border border-line bg-surface p-4 shadow-2xs transition-all duration-300 hover:border-emerald-400/40">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition-transform duration-300">
-            <IconHome size={20} />
-          </div>
-          <div>
-            <div className="text-[11.5px] font-medium text-muted">{t('policyKB.audiences.OWNER', 'Chủ trạm & License')}</div>
-            <div className="text-[22px] font-semibold tracking-tight text-ink tabular-nums">
-              {allDocs.filter((d) => matchDocumentCategory(d.slug, 'license', d.docType)).length}
-            </div>
-          </div>
-        </div>
-      </div>
+      <MetricStrip className="mb-5">
+        <MetricCard label={t('policyKB.kpi.totalDocs', 'Tổng số văn kiện')} value={String(allDocs.length)} />
+        <MetricCard label={t('policyKB.kpi.activeDocs', 'Đang hiệu lực')} value={String(allDocs.filter((d) => d.active).length)} />
+        <MetricCard
+          label={t('policyKB.categories.booking', 'Đặt chỗ & Biểu giá')}
+          value={String(allDocs.filter((d) => matchDocumentCategory(d.slug, 'booking', d.docType)).length)}
+        />
+        <MetricCard
+          label={t('policyKB.audiences.OWNER', 'Chủ trạm & License')}
+          value={String(allDocs.filter((d) => matchDocumentCategory(d.slug, 'license', d.docType)).length)}
+        />
+      </MetricStrip>
 
       {error ? (
         <ApiErrorState
@@ -532,12 +484,12 @@ export function PolicyKB() {
           isRetrying={isFetching}
         />
       ) : isLoading ? (
-        <Skeleton className="h-[420px] rounded-3xl" />
+        <Skeleton className="h-[420px] rounded-card" />
       ) : (
         <div className="flex flex-col gap-5">
-          {/* Category Tabs - Floating Glass Segmented Dock */}
-          <div className="rounded-card bg-surface-2/40 shadow-xs backdrop-blur-xs">
-            <div className="flex items-center gap-1.5 overflow-x-auto rounded-card border border-line/30 bg-surface p-1 scrollbar-none">
+          {/* Category tabs */}
+          <div>
+            <div className="flex items-center gap-1.5 overflow-x-auto rounded-card border border-line bg-surface p-1 scrollbar-none">
               {categoryTabs.map((tab) => {
                 const count = allDocs.filter((d) => matchDocumentCategory(d.slug, tab.id, d.docType)).length;
                 const isActive = activeTab === tab.id;
@@ -546,9 +498,9 @@ export function PolicyKB() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`group flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-[12.5px] font-semibold transition-all duration-200 ${
+                    className={`group flex shrink-0 items-center gap-2 rounded-ctl px-3.5 py-2 text-[12.5px] font-semibold transition-all duration-200 ${
                       isActive
-                        ? 'bg-ink text-surface shadow-xs scale-[1.01]'
+                        ? 'bg-ink text-surface'
                         : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
@@ -569,8 +521,8 @@ export function PolicyKB() {
           </div>
 
           {/* Filter & Search Toolbar - Single-border control bar */}
-          <div className="rounded-card bg-surface-2/40 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-3.5 rounded-card border border-line/40 bg-surface p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3.5 rounded-card border border-line bg-surface p-3.5">
               {/* Search Box with explicit action (click or Enter) */}
               <form
                 onSubmit={(e) => {
@@ -589,7 +541,7 @@ export function PolicyKB() {
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
                     placeholder={t('policyKB.searchPlaceholder', 'Tìm trong nội dung chính sách (tiêu đề, slug, keywords)…')}
-                    className="w-full rounded-xl border border-line bg-canvas py-[9px] pl-9 pr-8 text-[13px] font-medium text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 placeholder:text-faint"
+                    className="w-full rounded-card border border-line bg-canvas py-[9px] pl-9 pr-8 text-[13px] font-medium text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 placeholder:text-faint"
                   />
                   {searchInput && (
                     <button
@@ -610,13 +562,13 @@ export function PolicyKB() {
               {/* Filters & Quick Locale Pill Segmented Control */}
               <div className="flex flex-wrap items-center gap-3">
                 {/* 1-Click Locale Quick Switcher */}
-                <div className="flex items-center gap-1 rounded-xl border border-line bg-canvas p-1 shadow-2xs">
+                <div className="flex items-center gap-1 rounded-card border border-line bg-canvas p-1">
                   <button
                     type="button"
                     onClick={() => setSelectedLocale('all')}
-                    className={`rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition ${
+                    className={`rounded-ctl px-2.5 py-1 text-[11.5px] font-semibold transition ${
                       selectedLocale === 'all'
-                        ? 'bg-ink text-surface shadow-xs'
+                        ? 'bg-ink text-surface'
                         : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -625,9 +577,9 @@ export function PolicyKB() {
                   <button
                     type="button"
                     onClick={() => setSelectedLocale('vi')}
-                    className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition ${
+                    className={`flex items-center gap-1 rounded-ctl px-2.5 py-1 text-[11.5px] font-semibold transition ${
                       selectedLocale === 'vi'
-                        ? 'bg-emerald-600 text-white shadow-xs'
+                        ? 'bg-ink text-surface'
                         : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -637,9 +589,9 @@ export function PolicyKB() {
                   <button
                     type="button"
                     onClick={() => setSelectedLocale('en')}
-                    className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition ${
+                    className={`flex items-center gap-1 rounded-ctl px-2.5 py-1 text-[11.5px] font-semibold transition ${
                       selectedLocale === 'en'
-                        ? 'bg-sky-600 text-white shadow-xs'
+                        ? 'bg-ink text-surface'
                         : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -713,12 +665,10 @@ export function PolicyKB() {
 
           {/* Document Cards Grid - Single-border nested cards */}
           {filteredDocs.length === 0 ? (
-            <div className="rounded-3xl bg-surface-2/40 shadow-xs">
-              <div className="rounded-3xl border border-line/40 bg-surface p-12 text-center">
-                <EmptyState>
-                  Không tìm thấy văn bản pháp lý nào phù hợp với bộ lọc hiện tại. Thử chọn "Tất cả văn bản" hoặc xóa từ khóa tìm kiếm.
-                </EmptyState>
-              </div>
+            <div className="rounded-card border border-line bg-surface p-12 text-center">
+              <EmptyState>
+                Không tìm thấy văn bản pháp lý nào phù hợp với bộ lọc hiện tại. Thử chọn "Tất cả văn bản" hoặc xóa từ khóa tìm kiếm.
+              </EmptyState>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4">
@@ -728,31 +678,31 @@ export function PolicyKB() {
                 const isToS = doc.docType === 'TERMS_OF_SERVICE';
 
                 const badgeBg = isLicense
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  ? 'bg-good-soft text-good border-transparent'
                   : isPrivacy
-                    ? 'bg-purple-50 text-purple-700 border-purple-200'
+                    ? 'bg-info-soft text-info border-transparent'
                     : isToS
-                      ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                      : 'bg-amber-50 text-amber-700 border-amber-200';
+                      ? 'bg-brand-soft text-brand border-transparent'
+                      : 'bg-warn-pill text-warn border-transparent';
 
                 return (
                   <div
                     key={doc.id}
-                    className="group flex flex-col justify-between gap-4 rounded-card border border-line bg-surface p-5 shadow-2xs transition-all duration-300 hover:border-brand/40 lg:flex-row lg:items-start"
+                    className="group flex flex-col justify-between gap-4 rounded-card border border-line bg-surface p-5 transition-all duration-300 hover:border-brand/40 lg:flex-row lg:items-start"
                   >
                     <div className="flex-1">
                         {/* Top Micro-Pills Row */}
                         <div className="mb-2.5 flex flex-wrap items-center gap-2">
                           <span
-                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-0.5 tabular-nums text-[11px] font-bold ${badgeBg}`}
+                            className={`inline-flex items-center gap-1 rounded-ctl border px-2.5 py-0.5 tabular-nums text-[11px] font-bold ${badgeBg}`}
                           >
                             <IconTag size={11} />
                             {docTypeLabels[doc.docType]}
                           </span>
 
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-chip px-2.5 py-0.5 text-[11px] font-medium text-body">
+                          <span className="inline-flex items-center gap-1 rounded-ctl bg-chip px-2.5 py-0.5 text-[11px] font-medium text-body">
                             {doc.targetAudience === 'OWNER' ? (
-                              <IconHome size={11} className="text-emerald-600" />
+                              <IconHome size={11} className="text-good" />
                             ) : (
                               <IconUsers size={11} className="text-muted" />
                             )}
@@ -763,20 +713,19 @@ export function PolicyKB() {
                           <span
                             className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 tabular-nums text-[11.5px] font-bold ${
                               doc.locale === 'en'
-                                ? 'border-sky-300 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300'
-                                : 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+                                ? 'border-transparent bg-info-soft text-info'
+                                : 'border-transparent bg-good-soft text-good'
                             }`}
                           >
                             {doc.locale ? doc.locale.toUpperCase() : 'VI'}
                           </span>
 
-                          <span className="rounded-lg border border-line bg-canvas px-2 py-0.5 tabular-nums text-[11.5px] font-semibold text-muted">
+                          <span className="rounded-ctl border border-line bg-canvas px-2 py-0.5 tabular-nums text-[11.5px] font-semibold text-muted">
                             v{doc.version}
                           </span>
 
                           {doc.active ? (
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-good-soft px-2.5 py-0.5 text-[10.5px] font-bold text-good-deep">
-                              <span className="h-1.5 w-1.5 rounded-full bg-good animate-pulse" />
                               {t('policyKB.statusOptions.active', 'Hiệu lực')}
                             </span>
                           ) : (
@@ -796,7 +745,7 @@ export function PolicyKB() {
                             {doc.eyebrow}
                           </div>
                         )}
-                        <h3 className="mb-1 text-[17px] font-extrabold text-ink transition duration-200 group-hover:text-brand">
+                        <h3 className="mb-1 text-[17px] font-semibold text-ink transition duration-200 group-hover:text-brand">
                           {doc.title}
                         </h3>
 
@@ -805,7 +754,7 @@ export function PolicyKB() {
                           <button
                             type="button"
                             onClick={() => handleCopySlug(doc.slug)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-canvas px-2.5 py-1 tabular-nums text-[11px] font-semibold text-brand-strong transition hover:border-brand/40 hover:bg-brand-soft/30 active:scale-95"
+                            className="inline-flex items-center gap-1.5 rounded-ctl border border-line bg-canvas px-2.5 py-1 tabular-nums text-[11px] font-semibold text-brand-strong transition hover:border-brand/40 hover:bg-brand-soft/30 active:scale-95"
                             title="Nhấn để sao chép slug"
                           >
                             {copiedSlug === doc.slug ? (
@@ -834,7 +783,7 @@ export function PolicyKB() {
                             {doc.keywords.slice(0, 5).map((kw, idx) => (
                               <span
                                 key={idx}
-                                className="rounded-md border border-line bg-canvas px-2 py-0.5 tabular-nums text-[11px] text-body shadow-2xs"
+                                className="rounded-md border border-line bg-canvas px-2 py-0.5 tabular-nums text-[11px] text-body"
                               >
                                 {kw}
                               </span>
@@ -912,15 +861,15 @@ export function PolicyKB() {
                   <span
                     className={`rounded-md border px-2 py-0.5 tabular-nums text-[11.5px] font-bold ${
                       activeDoc.locale === 'en'
-                        ? 'border-sky-300 bg-sky-50 text-sky-700'
-                        : 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                        ? 'border-transparent bg-info-soft text-info'
+                        : 'border-transparent bg-good-soft text-good'
                     }`}
                   >
                     {activeDoc.locale ? activeDoc.locale.toUpperCase() : 'VI'}
                   </span>
                   <span className="tabular-nums text-[11px] text-muted">v{activeDoc.version}</span>
                 </div>
-                <h2 className="text-[21px] font-extrabold text-ink">{activeDoc.title}</h2>
+                <h2 className="text-[21px] font-semibold text-ink">{activeDoc.title}</h2>
                 <div className="text-[12px] text-ghost">
                   Slug: <code className="font-mono text-brand">/{activeDoc.slug}</code> · Hiệu lực từ {formatDateVn(activeDoc.effectiveFrom)}
                 </div>
@@ -943,7 +892,7 @@ export function PolicyKB() {
             </div>
 
             {/* In-document keyword search bar */}
-            <div className="flex items-center gap-2.5 rounded-xl border border-line bg-canvas px-3.5 py-2 shadow-xs">
+            <div className="flex items-center gap-2.5 rounded-card border border-line bg-canvas px-3.5 py-2">
               <IconSearch size={16} className="text-muted shrink-0" />
               <input
                 type="text"
@@ -1017,7 +966,7 @@ export function PolicyKB() {
                   value={formTitle}
                   onChange={(e) => handleTitleChange(e.target.value)}
                   placeholder="Ví dụ: Điều khoản dịch vụ"
-                  className="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-[13px] outline-none focus:border-brand"
+                  className="w-full rounded-card border border-line bg-canvas px-3 py-2 text-[13px] outline-none focus:border-brand"
                 />
               </div>
 
@@ -1032,7 +981,7 @@ export function PolicyKB() {
                   value={formSlug}
                   onChange={(e) => setFormSlug(e.target.value)}
                   placeholder="terms-of-service"
-                  className="w-full rounded-xl border border-line bg-canvas px-3 py-2 tabular-nums text-[12px] disabled:opacity-60 outline-none focus:border-brand"
+                  className="w-full rounded-card border border-line bg-canvas px-3 py-2 tabular-nums text-[12px] disabled:opacity-60 outline-none focus:border-brand"
                 />
               </div>
             </div>
@@ -1046,7 +995,7 @@ export function PolicyKB() {
                   value={formEyebrow}
                   onChange={(e) => setFormEyebrow(e.target.value)}
                   placeholder="ChargeOps Policy"
-                  className="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-[13px] outline-none"
+                  className="w-full rounded-card border border-line bg-canvas px-3 py-2 text-[13px] outline-none"
                 />
               </div>
 
@@ -1087,7 +1036,7 @@ export function PolicyKB() {
                   value={formVersion}
                   onChange={(e) => setFormVersion(e.target.value)}
                   placeholder="4.9.0"
-                  className="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-[13px] outline-none"
+                  className="w-full rounded-card border border-line bg-canvas px-3 py-2 text-[13px] outline-none"
                 />
               </div>
             </div>
@@ -1100,7 +1049,7 @@ export function PolicyKB() {
                 value={formSummary}
                 onChange={(e) => setFormSummary(e.target.value)}
                 placeholder="Tóm tắt 1-2 câu về nội dung và phạm vi của tài liệu..."
-                className="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-[13px] outline-none"
+                className="w-full rounded-card border border-line bg-canvas px-3 py-2 text-[13px] outline-none"
               />
             </div>
 
@@ -1116,11 +1065,11 @@ export function PolicyKB() {
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-line bg-canvas p-2.5 focus-within:border-brand transition shadow-2xs">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-card border border-line bg-canvas p-2.5 focus-within:border-brand transition">
                 {formKeywords.map((kw, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand-soft px-2.5 py-1 text-[12px] font-medium text-brand"
+                    className="inline-flex items-center gap-1.5 rounded-ctl bg-brand-soft px-2.5 py-1 text-[12px] font-medium text-brand"
                   >
                     <span>{kw}</span>
                     <button
@@ -1149,7 +1098,7 @@ export function PolicyKB() {
                   <button
                     type="button"
                     onClick={() => handleAddKeyword()}
-                    className="rounded-lg bg-brand px-3 py-1 text-[11.5px] font-semibold text-white hover:bg-brand/90 transition shadow-xs"
+                    className="rounded-ctl bg-brand px-3 py-1 text-[11.5px] font-semibold text-white hover:bg-brand/90 transition"
                   >
                     Thêm
                   </button>
@@ -1169,12 +1118,12 @@ export function PolicyKB() {
 
                 {/* Editor Tabs */}
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center rounded-lg border border-line bg-canvas p-0.5">
+                  <div className="flex items-center rounded-ctl border border-line bg-canvas p-0.5">
                     <button
                       type="button"
                       onClick={() => setEditorTab('write')}
                       className={`rounded-md px-2.5 py-1 text-[11px] font-semibold ${
-                        editorTab === 'write' ? 'bg-surface text-ink shadow-xs' : 'text-muted'
+                        editorTab === 'write' ? 'bg-surface text-ink' : 'text-muted'
                       }`}
                     >
                       Soạn thảo
@@ -1183,7 +1132,7 @@ export function PolicyKB() {
                       type="button"
                       onClick={() => setEditorTab('preview')}
                       className={`rounded-md px-2.5 py-1 text-[11px] font-semibold ${
-                        editorTab === 'preview' ? 'bg-surface text-ink shadow-xs' : 'text-muted'
+                        editorTab === 'preview' ? 'bg-surface text-ink' : 'text-muted'
                       }`}
                     >
                       Xem trước
@@ -1192,7 +1141,7 @@ export function PolicyKB() {
                       type="button"
                       onClick={() => setEditorTab('split')}
                       className={`rounded-md px-2.5 py-1 text-[11px] font-semibold ${
-                        editorTab === 'split' ? 'bg-surface text-ink shadow-xs' : 'text-muted'
+                        editorTab === 'split' ? 'bg-surface text-ink' : 'text-muted'
                       }`}
                     >
                       Chia đôi
@@ -1202,7 +1151,7 @@ export function PolicyKB() {
               </div>
 
               {/* Formatting Toolbar */}
-              <div className="mb-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-line bg-surface-2 p-1.5 text-[11.5px]">
+              <div className="mb-2 flex flex-wrap items-center gap-1.5 rounded-ctl border border-line bg-surface-2 p-1.5 text-[11.5px]">
                 <button
                   type="button"
                   onClick={() => insertMarkdown('### 1. ')}
@@ -1255,10 +1204,10 @@ export function PolicyKB() {
                   value={formContent}
                   onChange={(e) => setFormContent(e.target.value)}
                   placeholder="# Tiêu đề\n\n### 1. Điều khoản thứ nhất\nNội dung..."
-                  className="w-full rounded-xl border border-line bg-canvas p-3.5 font-mono text-[12.5px] leading-relaxed outline-none focus:border-brand"
+                  className="w-full rounded-card border border-line bg-canvas p-3.5 font-mono text-[12.5px] leading-relaxed outline-none focus:border-brand"
                 />
               ) : editorTab === 'preview' ? (
-                <div className="max-h-[420px] overflow-y-auto rounded-xl border border-line bg-surface p-4">
+                <div className="max-h-[420px] overflow-y-auto rounded-card border border-line bg-surface p-4">
                   <PolicyMarkdownViewer content={formContent || '*Chưa có nội dung soạn thảo*'} showToc={false} />
                 </div>
               ) : (
@@ -1268,9 +1217,9 @@ export function PolicyKB() {
                     required
                     value={formContent}
                     onChange={(e) => setFormContent(e.target.value)}
-                    className="w-full rounded-xl border border-line bg-canvas p-3 font-mono text-[12px] leading-relaxed outline-none focus:border-brand"
+                    className="w-full rounded-card border border-line bg-canvas p-3 font-mono text-[12px] leading-relaxed outline-none focus:border-brand"
                   />
-                  <div className="max-h-[350px] overflow-y-auto rounded-xl border border-line bg-surface p-3 text-[12px]">
+                  <div className="max-h-[350px] overflow-y-auto rounded-card border border-line bg-surface p-3 text-[12px]">
                     <PolicyMarkdownViewer content={formContent || '*Chưa có nội dung soạn thảo*'} showToc={false} />
                   </div>
                 </div>

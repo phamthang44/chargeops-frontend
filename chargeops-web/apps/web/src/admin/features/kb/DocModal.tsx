@@ -68,7 +68,7 @@ export function DocModal({ open, doc, pending, onClose, onSave }: DocModalProps)
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder={t('docModal.placeholder')}
-            className={`h-[110px] w-full resize-none rounded-[9px] border px-[11px] py-2.5 text-[13px] leading-[1.5] ${
+            className={`h-[110px] w-full resize-none rounded-ctl border px-[11px] py-2.5 text-[13px] leading-[1.5] ${
               err ? 'border-bad' : 'border-line'
             }`}
           />

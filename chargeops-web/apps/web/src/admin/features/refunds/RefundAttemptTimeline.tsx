@@ -1,10 +1,8 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  CodeText,
   IconCheckCircle,
   IconAlertTriangle,
-  IconCopy,
-  IconCheck,
   StatusPill,
 } from '@chargeops/ui';
 import { formatDateTimeVn, type RefundAttemptItem } from '@chargeops/api';
@@ -15,17 +13,10 @@ export interface RefundAttemptTimelineProps {
 
 export function RefundAttemptTimeline({ attempts = [] }: RefundAttemptTimelineProps) {
   const { t } = useTranslation('admin');
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-  const copyToClipboard = (text: string, keyId: string) => {
-    navigator.clipboard?.writeText(text);
-    setCopiedKey(keyId);
-    setTimeout(() => setCopiedKey(null), 2000);
-  };
 
   if (!attempts || attempts.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-hairline p-4 text-center text-[12.5px] text-muted">
+      <div className="rounded-ctl border border-dashed border-hairline p-4 text-center text-[12.5px] text-muted">
         {t(
           'refunds.timeline.empty',
           'No refund execution attempts have been recorded yet.'
@@ -51,10 +42,10 @@ export function RefundAttemptTimeline({ attempts = [] }: RefundAttemptTimelinePr
       </div>
 
       {hasFailedAttempt && (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-[11.5px] text-body flex items-start gap-2.5">
-          <IconAlertTriangle size={15} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+        <div className="rounded-card border border-warn-border bg-warn-soft p-3 text-[11.5px] text-body flex items-start gap-2.5">
+          <IconAlertTriangle size={15} className="text-warn shrink-0 mt-0.5" />
           <div className="space-y-0.5">
-            <span className="font-semibold text-amber-800 dark:text-amber-200 block">
+            <span className="font-semibold text-warn-deep block">
               {t('refunds.timeline.failedTitle', 'Failed attempt: review the refund record')}
             </span>
             <span className="text-muted leading-relaxed block">
@@ -90,7 +81,7 @@ export function RefundAttemptTimeline({ attempts = [] }: RefundAttemptTimelinePr
 
               {/* Card content */}
               <div
-                className={`rounded-lg border p-3 text-[12px] transition-all ${
+                className={`rounded-ctl border p-3 text-[12px] transition-all ${
                   isSuccess
                     ? 'border-good-soft bg-good-soft/20'
                     : 'border-bad-soft bg-bad-soft/20'
@@ -105,10 +96,10 @@ export function RefundAttemptTimeline({ attempts = [] }: RefundAttemptTimelinePr
                       })}
                     </span>
                     <span
-                      className={`inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${
+                      className={`inline-block rounded-ctl px-1.5 py-0.5 text-[10.5px] font-semibold ${
                         isSimulator
-                          ? 'bg-brand/10 text-brand border border-brand/20'
-                          : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
+                          ? 'bg-brand-soft text-brand border border-brand-line'
+                          : 'bg-warn-pill text-warn-deep border border-warn-border'
                       }`}
                     >
                       {isSimulator
@@ -116,11 +107,11 @@ export function RefundAttemptTimeline({ attempts = [] }: RefundAttemptTimelinePr
                         : t('refunds.timeline.modeManual', 'Manual record')}
                     </span>
                     {attempt.executionTrigger === 'SYSTEM_POLICY' ? (
-                      <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                      <span className="inline-flex items-center gap-1 rounded-ctl px-1.5 py-0.5 text-[10.5px] font-semibold bg-info-soft text-info border border-info/20">
                         {t('refunds.timeline.triggerSystem', 'Tự động hệ thống')}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                      <span className="inline-flex items-center gap-1 rounded-ctl px-1.5 py-0.5 text-[10.5px] font-semibold bg-brand-soft text-brand border border-brand-line">
                         {t('refunds.timeline.triggerAdmin', 'Admin can thiệp')}
                       </span>
                     )}
@@ -138,23 +129,7 @@ export function RefundAttemptTimeline({ attempts = [] }: RefundAttemptTimelinePr
                   {attempt.transferReference && (
                     <div className="flex items-center gap-1.5">
                       <span className="text-faint">{t('refunds.timeline.reference', 'Mã tham chiếu:')}</span>
-                      <span className="tabular-nums font-medium text-body">
-                        {attempt.transferReference}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          copyToClipboard(attempt.transferReference!, `ref-${attemptKey}`)
-                        }
-                        className="text-faint hover:text-body ml-0.5"
-                        title={t('refunds.timeline.copyTitle', 'Sao chép')}
-                      >
-                        {copiedKey === `ref-${attemptKey}` ? (
-                          <IconCheck size={12} className="text-good" />
-                        ) : (
-                          <IconCopy size={12} />
-                        )}
-                      </button>
+                      <CodeText value={attempt.transferReference} tone="ink" />
                     </div>
                   )}
 
@@ -172,9 +147,9 @@ export function RefundAttemptTimeline({ attempts = [] }: RefundAttemptTimelinePr
                   )}
 
                   {attempt.requestKey && (
-                    <div className="flex items-center gap-1.5 tabular-nums text-[11.5px] text-faint">
+                    <div className="flex items-center gap-1.5 text-[11.5px] text-faint">
                       <span>Idempotency-Key:</span>
-                      <span className="truncate max-w-[200px]">{attempt.requestKey}</span>
+                      <CodeText value={attempt.requestKey} tone="faint" />
                     </div>
                   )}
 

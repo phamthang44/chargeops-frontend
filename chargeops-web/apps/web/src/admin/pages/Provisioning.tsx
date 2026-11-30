@@ -10,6 +10,7 @@ import {
   type Station,
 } from '@chargeops/api';
 import {
+  IconChevronRight,
   Button,
   Card,
   EmptyState,
@@ -136,7 +137,7 @@ function FlowStrip() {
     <Card className="mb-[13px] flex flex-wrap items-center gap-x-2 gap-y-2 px-4 py-3">
       {[1, 2, 3, 4].map((n) => (
         <span key={n} className="flex items-center gap-2">
-          {n > 1 && <span className="text-[12px] text-disabled">→</span>}
+          {n > 1 && <IconChevronRight size={13} className="shrink-0 text-muted" />}
           <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-brand-soft text-[10px] font-bold text-brand">
             {n}
           </span>
@@ -238,7 +239,7 @@ function StationPicker({
               onClick={() => onSelect(station.id)}
               className="flex w-full items-center gap-3 border-b border-hairline px-4 py-3 text-left last:border-b-0 hover:bg-row-hover"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-brand-soft">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-ctl bg-brand-soft">
                 <IconPin size={16} className="text-brand" />
               </span>
 
@@ -468,7 +469,7 @@ function ChargePointCard({
   return (
     <Card className="overflow-hidden">
       <div className="flex items-start gap-3 px-4 py-[13px]">
-        <span className="mt-px flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-brand-soft">
+        <span className="mt-px flex h-9 w-9 shrink-0 items-center justify-center rounded-ctl bg-brand-soft">
           <IconBolt size={17} className="text-brand" />
         </span>
         <div className="min-w-0 flex-1">
@@ -491,7 +492,7 @@ function ChargePointCard({
 
       <div className="border-t border-hairline bg-surface-2 px-3 py-2.5">
         {connectors.length === 0 ? (
-          <div className="flex items-start gap-2 rounded-[9px] bg-warn-soft px-3 py-2.5 text-[11.5px] font-medium leading-[1.5] text-warn-deep">
+          <div className="flex items-start gap-2 rounded-ctl bg-warn-soft px-3 py-2.5 text-[11.5px] font-medium leading-[1.5] text-warn-deep">
             <IconLock size={13} strokeWidth={2} className="mt-px shrink-0" />
             <span>{t('provisioning.noConnectors')}</span>
           </div>
@@ -500,9 +501,9 @@ function ChargePointCard({
             {connectors.map((c) => (
               <div
                 key={c.id}
-                className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[10px] bg-surface px-3 py-2.5"
+                className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-ctl bg-surface px-3 py-2.5"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-surface-2">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-ctl bg-surface-2">
                   <QrGlyph size={22} />
                 </span>
                 <span className="flex min-w-0 flex-col">
@@ -626,7 +627,7 @@ function CreateChargePointModal({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Ví dụ: Trụ A, Khu B, Tầng hầm 1"
-            className="w-full rounded-[9px] border border-line px-[11px] py-[9px] text-[13px] focus:border-brand"
+            className="w-full rounded-ctl border border-line px-[11px] py-[9px] text-[13px] focus:border-brand"
           />
         </Field>
         <Field label={t('provisioning.chargePoint.zoneLabel')}>
@@ -634,7 +635,7 @@ function CreateChargePointModal({
             value={zoneLabel}
             onChange={(e) => setZoneLabel(e.target.value)}
             placeholder={t('provisioning.chargePoint.zonePlaceholder')}
-            className="w-full rounded-[9px] border border-line px-[11px] py-[9px] text-[13px] focus:border-brand"
+            className="w-full rounded-ctl border border-line px-[11px] py-[9px] text-[13px] focus:border-brand"
           />
         </Field>
         <div className="grid grid-cols-3 gap-2.5">
@@ -645,10 +646,10 @@ function CreateChargePointModal({
             <Select value={String(powerKw)} onChange={(value) => setPowerKw(Number(value))} options={POWERS} />
           </Field>
           <Field label="Số lượng súng">
-            <input type="number" min={1} max={8} value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} className="w-full rounded-[9px] border border-line px-[11px] py-[9px] text-[13px] focus:border-brand" />
+            <input type="number" min={1} max={8} value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} className="w-full rounded-ctl border border-line px-[11px] py-[9px] text-[13px] focus:border-brand" />
           </Field>
         </div>
-        <p className="rounded-[9px] bg-chip px-3 py-2.5 text-[11.5px] leading-[1.5] text-muted">
+        <p className="rounded-ctl bg-chip px-3 py-2.5 text-[11.5px] leading-[1.5] text-muted">
           Tạo Trụ và toàn bộ Súng sạc cùng một lần. Mã C-01… và công suất tối đa của Trụ được hệ thống tự suy ra.
         </p>
       </div>
@@ -718,10 +719,10 @@ function AddConnectorModal({ chargePoint, onClose }: { chargePoint: ChargePoint;
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t('provisioning.connector.displayNamePlaceholder')}
-            className="w-full rounded-[9px] border border-line px-[11px] py-[9px] text-[13px] focus:border-brand"
+            className="w-full rounded-ctl border border-line px-[11px] py-[9px] text-[13px] focus:border-brand"
           />
         </Field>
-        <p className="rounded-[9px] bg-chip px-3 py-2.5 text-[11.5px] leading-[1.5] text-muted">
+        <p className="rounded-ctl bg-chip px-3 py-2.5 text-[11.5px] leading-[1.5] text-muted">
           {t('provisioning.connector.createHelp')}
         </p>
       </div>

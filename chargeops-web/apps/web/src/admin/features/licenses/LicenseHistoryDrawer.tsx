@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import { Button, Card, IconShield, Modal, Skeleton, StatusPill } from '@chargeops/ui';
+import { Button, Card, CodeText, IconShield, IconX, Modal, Skeleton, StatusPill } from '@chargeops/ui';
 import { formatDateVn, formatVnd, LICENSE_STATUS, useApi, type License } from '@chargeops/api';
 
 export interface LicenseHistoryDrawerProps {
@@ -33,7 +33,7 @@ export function LicenseHistoryDrawer({
     <Modal open={open} onClose={onClose} maxWidth={640}>
       <div className="flex items-center justify-between border-b border-hairline pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-soft text-brand">
+          <div className="flex h-9 w-9 items-center justify-center rounded-ctl bg-brand-soft text-brand">
             <IconShield size={20} />
           </div>
           <div>
@@ -46,16 +46,16 @@ export function LicenseHistoryDrawer({
             </div>
           </div>
         </div>
-        <Button variant="ghost" size="sm" onClick={onClose}>
-          ✕
+        <Button variant="ghost" size="sm" onClick={onClose} aria-label={t('common:close', 'Đóng')}>
+          <IconX size={16} />
         </Button>
       </div>
 
       <div className="mt-4 flex max-h-[480px] flex-col gap-3 overflow-y-auto pr-1">
         {isLoading ? (
           <div className="flex flex-col gap-2">
-            <Skeleton className="h-20 w-full rounded-[9px]" />
-            <Skeleton className="h-20 w-full rounded-[9px]" />
+            <Skeleton className="h-20 w-full rounded-ctl" />
+            <Skeleton className="h-20 w-full rounded-ctl" />
           </div>
         ) : items.length === 0 ? (
           <div className="py-8 text-center text-[13px] text-faint">
@@ -73,7 +73,7 @@ export function LicenseHistoryDrawer({
               <Card key={l.id} bordered={false} className="bg-surface-2 p-3.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="tabular-nums text-[12px] font-bold text-brand">{l.licenseCode || l.id}</span>
+                    <CodeText value={l.licenseCode || l.id} tone="brand" />
                     <span className="rounded bg-surface px-2 py-0.5 text-[11px] font-semibold text-body">
                       {isYear
                         ? t('licenses.historyDrawer.planYearly', 'Gói Năm (1 năm)')

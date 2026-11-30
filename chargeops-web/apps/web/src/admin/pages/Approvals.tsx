@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { formatDateVn, formatDateTimeVn, useApi, type StationApprovalSummary } from '@chargeops/api';
-import { Button, Card, IconClipboardCheck, IconInfo, IconShieldCheck, PageHeader, Skeleton, StatusPill, useToast } from '@chargeops/ui';
+import { Button, Card, CodeText, IconChevronDown, IconChevronRight, IconChevronUp, IconClipboardCheck, IconInfo, IconShieldCheck, PageHeader, Skeleton, StatusPill, useToast } from '@chargeops/ui';
 import { RejectModal } from '../features/approvals/RejectModal';
 import { ApproveModal } from '../features/approvals/ApproveModal';
 import { IssueLicenseModal } from '../features/approvals/IssueLicenseModal';
@@ -148,10 +148,12 @@ export function Approvals() {
                       style={{
                         gridTemplateColumns: '0.9fr 1.5fr 1.4fr 1fr 0.6fr',
                         background: on ? 'var(--color-row-hover)' : undefined,
-                        borderLeft: `3px solid ${on ? '#5b54e8' : 'transparent'}`,
+                        borderLeft: `3px solid ${on ? 'var(--color-brand)' : 'transparent'}`,
                       }}
                     >
-                      <span className="tabular-nums text-[11.5px] font-semibold text-brand">{s.stationCode || s.id}</span>
+                      <span className="min-w-0">
+                        <CodeText value={s.stationCode || s.id} copyable={false} tone="brand" />
+                      </span>
                       <span className="font-semibold">{s.name}</span>
                       <span className="text-muted">{owner}</span>
                       <span className="text-muted">{city}</span>
@@ -255,7 +257,7 @@ function ApprovalDetail({
   const licenseValue = detailLoading
     ? t('approvals.detail.checkingLicense', { defaultValue: 'Đang kiểm tra…' })
     : hasActiveLicense
-      ? t('approvals.detail.submittedVal', { defaultValue: 'Đang hoạt động ✓' })
+      ? t('approvals.detail.submittedVal', { defaultValue: 'Đang hoạt động' })
       : t('approvals.detail.noActiveLicense', { defaultValue: 'Chưa có license đang hiệu lực' });
   const licenseClass = detailLoading
     ? 'font-medium text-faint'
@@ -295,7 +297,7 @@ function ApprovalDetail({
           {detail?.assets?.length ? ` (${detail.assets.length})` : ''}
         </div>
         {detailLoading ? (
-          <div className="flex h-[54px] items-center justify-center gap-[7px] rounded-[9px] bg-surface-2 tabular-nums text-[11px] text-faint">
+          <div className="flex h-[54px] items-center justify-center gap-[7px] rounded-ctl bg-surface-2 tabular-nums text-[11px] text-faint">
             <span>{t('approvals.detail.loadingDocuments', 'Đang tải danh sách tài liệu...')}</span>
           </div>
         ) : detail?.assets && detail.assets.length > 0 ? (
@@ -306,7 +308,7 @@ function ApprovalDetail({
                 href={asset.assetUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-[8px] bg-surface-2 p-2 text-[11.5px] transition-colors hover:bg-surface-3"
+                className="flex items-center gap-2 rounded-ctl bg-surface-2 p-2 text-[11.5px] transition-colors hover:bg-chip"
               >
                 {asset.assetType === 'IMAGE' ? (
                   <img
@@ -327,7 +329,7 @@ function ApprovalDetail({
             ))}
           </div>
         ) : (
-          <div className="flex h-[54px] items-center justify-center gap-[7px] rounded-[9px] bg-canvas tabular-nums text-[11px] text-ghost">
+          <div className="flex h-[54px] items-center justify-center gap-[7px] rounded-ctl bg-canvas tabular-nums text-[11px] text-ghost">
             <IconClipboardCheck size={15} className="text-ghost" />
             <span>{t('approvals.detail.noDocuments', { defaultValue: 'Chưa có tài liệu đính kèm' })}</span>
           </div>
@@ -342,11 +344,11 @@ function ApprovalDetail({
           className="flex w-full items-center justify-between text-[12px] font-semibold text-brand hover:underline"
         >
           <span>{t('approvals.detail.auditHistory', { defaultValue: 'Lịch sử thay đổi trạng thái' })}</span>
-          <span className="text-[11px] text-faint">{showHistory ? '▲' : '▼'}</span>
+          {showHistory ? <IconChevronUp size={14} className="text-faint" /> : <IconChevronDown size={14} className="text-faint" />}
         </button>
 
         {showHistory && (
-          <div className="mt-2.5 flex flex-col gap-2 rounded-[8px] bg-surface-2 p-2.5 text-[11.5px]">
+          <div className="mt-2.5 flex flex-col gap-2 rounded-ctl bg-surface-2 p-2.5 text-[11.5px]">
             {historyLoading ? (
               <div className="py-2 text-center text-faint">{t('approvals.history.loading', 'Đang tải lịch sử...')}</div>
             ) : !history || history.length === 0 ? (
@@ -382,7 +384,7 @@ function ApprovalDetail({
                     </div>
                     <div className="mt-1 flex items-center gap-1 tabular-nums text-[11.5px] text-faint">
                       <span>{h.fromStatus || '—'}</span>
-                      <span>→</span>
+                      <IconChevronRight size={13} className="shrink-0 text-muted" />
                       <span className="font-bold text-ink">{h.toStatus}</span>
                     </div>
                     {h.reason && (
@@ -415,7 +417,7 @@ function ApprovalDetail({
             <Button fullWidth variant="primary" onClick={onIssue} disabled={issuing || detailLoading}>
               {issuing ? t('approvals.detail.issuing', { defaultValue: 'Đang ghi nhận…' }) : t('approvals.detail.issueBtn', { defaultValue: 'Ghi nhận & kích hoạt license' })}
             </Button>
-            <div className="rounded-[8px] bg-warn-soft/40 p-2.5 text-[11.5px] leading-relaxed text-warn-deep">
+            <div className="rounded-ctl bg-warn-soft/40 p-2.5 text-[11.5px] leading-relaxed text-warn-deep">
               <div className="flex items-center gap-1.5 font-semibold">
                 <IconInfo size={14} className="shrink-0 text-warn" />
                 <span>{t('approvals.detail.noActiveLicenseWarning', { defaultValue: 'Trạm chưa có active license' })}</span>

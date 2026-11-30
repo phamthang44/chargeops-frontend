@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Checkbox, IconClock, IconInfo, Modal } from '@chargeops/ui';
-import { formatDateVn, type License } from '@chargeops/api';
+import { formatDateVn, formatVnd, type License } from '@chargeops/api';
 
 export interface RenewLicenseModalProps {
   open: boolean;
@@ -74,7 +74,7 @@ export function RenewLicenseModal({
         </div>
 
         {/* Current License Details Box (Read-only) */}
-        <div className="mt-4 rounded-[10px] bg-surface-2 p-3 text-[12px]">
+        <div className="mt-4 rounded-ctl bg-surface-2 p-3 text-[12px]">
           <div className="mb-2 text-[12px] font-medium text-muted">
             {t('renewModal.currentInfoTitle', { defaultValue: 'THÔNG TIN LICENSE HIỆN TẠI' })}
           </div>
@@ -110,7 +110,7 @@ export function RenewLicenseModal({
             <button
               type="button"
               onClick={() => handlePlanChange('MONTHLY')}
-              className={`flex flex-col items-start rounded-[9px] border p-3 text-left transition-all ${
+              className={`flex flex-col items-start rounded-ctl border p-3 text-left transition-all ${
                 plan === 'MONTHLY'
                   ? 'border-brand bg-brand-soft/20 text-brand'
                   : 'border-line bg-surface-2 text-body hover:border-line'
@@ -129,7 +129,7 @@ export function RenewLicenseModal({
             <button
               type="button"
               onClick={() => handlePlanChange('YEARLY')}
-              className={`flex flex-col items-start rounded-[9px] border p-3 text-left transition-all ${
+              className={`flex flex-col items-start rounded-ctl border p-3 text-left transition-all ${
                 plan === 'YEARLY'
                   ? 'border-brand bg-brand-soft/20 text-brand'
                   : 'border-line bg-surface-2 text-body hover:border-line'
@@ -137,27 +137,27 @@ export function RenewLicenseModal({
             >
               <div className="flex w-full items-center justify-between">
                 <span className="text-[13px] font-bold">{t('renewModal.yearly', 'Gói Năm')}</span>
-                <span className="rounded bg-good-soft px-1.5 py-0.2 text-[10px] font-bold text-good-deep">
+                <span className="rounded bg-good-soft px-1.5 py-0.5 text-[10px] font-bold text-good-deep">
                   {t('renewModal.yearlyBadge', '-16.7% (Tiết kiệm 1tr)')}
                 </span>
               </div>
               <span className="mt-0.5 text-[11px] text-muted">
-                {t('renewModal.yearlyDesc', 'Hiệu lực 1 năm lịch · 5.000.000đ')}
+                {t('renewModal.yearlyDesc', { price: formatVnd(5_000_000), defaultValue: 'Hiệu lực 1 năm lịch · {{price}}' })}
               </span>
             </button>
           </div>
         </div>
 
         {/* Standard Fee Summary Box */}
-        <div className="mt-3.5 flex items-center justify-between rounded-[9px] bg-surface-2 p-3 text-[12.5px]">
+        <div className="mt-3.5 flex items-center justify-between rounded-ctl bg-surface-2 p-3 text-[12.5px]">
           <span className="text-muted font-medium">{t('renewModal.feeLabel', 'Mức phí niêm yết theo gói:')}</span>
           <span className="tabular-nums font-bold text-ink text-[14px]">
-            {plan === 'YEARLY' ? '5.000.000 đ' : '500.000 đ'}
+            {plan === 'YEARLY' ? formatVnd(5_000_000) : formatVnd(500_000)}
           </span>
         </div>
 
         {/* Effective Start Notice */}
-        <div className="mt-3.5 flex items-start gap-2 rounded-[9px] bg-brand-soft/30 p-3 text-[12px] leading-relaxed text-ink">
+        <div className="mt-3.5 flex items-start gap-2 rounded-ctl bg-brand-soft/30 p-3 text-[12px] leading-relaxed text-ink">
           <IconInfo size={16} className="mt-0.5 shrink-0 text-brand" />
           <div>
             <div>
@@ -174,7 +174,7 @@ export function RenewLicenseModal({
         </div>
 
         {/* Verification Checkbox */}
-        <div className="mt-3.5 rounded-[9px] bg-surface-2 p-3">
+        <div className="mt-3.5 rounded-ctl bg-surface-2 p-3">
           <Checkbox
             checked={verified}
             onChange={(checked) => {

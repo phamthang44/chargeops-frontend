@@ -89,7 +89,7 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
   // 1. In-flight Live Searching Shimmer State
   if (isSearching) {
     return (
-      <div className="flex items-center gap-3 rounded-card border border-line bg-surface p-3.5 shadow-xs animate-fadeIn">
+      <div className="flex items-center gap-3 rounded-card border border-line bg-surface p-3.5 animate-fadeIn">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-owner-soft text-owner">
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-owner border-t-transparent" />
         </span>
@@ -128,7 +128,7 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
     };
 
     return (
-      <div className="rounded-card border border-bad/30 bg-surface p-3.5 shadow-xs animate-fadeIn">
+      <div className="rounded-card border border-bad/30 bg-surface p-3.5 animate-fadeIn">
         {/* Header row: Icon, Category Badge, Code Chip & Retry Action */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0 flex-wrap">
@@ -139,7 +139,7 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
               {category}
             </span>
             {errorCode && (
-              <span className="inline-flex items-center gap-1 tabular-nums text-[11.5px] font-bold text-bad-deep bg-bad-soft border border-bad/25 px-2 py-0.5 rounded-md shadow-2xs">
+              <span className="inline-flex items-center gap-1 tabular-nums text-[11.5px] font-bold text-bad-deep bg-bad-soft border border-bad/25 px-2 py-0.5 rounded-md">
                 {errorCode}
               </span>
             )}
@@ -201,11 +201,11 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
     <div className="animate-fadeIn transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]">
       {/* ELIGIBLE */}
       {data.status === 'ELIGIBLE' && (
-        <div className="flex items-start gap-3.5 rounded-card border border-good/30 bg-surface p-3.5 shadow-xs min-w-0">
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-good text-[14px] font-bold text-white shadow-xs">
+        <div className="flex items-start gap-3.5 rounded-card border border-good/30 bg-surface p-3.5 min-w-0">
+          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-good text-[14px] font-bold text-white">
             {(data.displayName || data.email || 'U').charAt(0).toUpperCase()}
             <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-surface p-0.5">
-              <span className="block h-full w-full rounded-full bg-good animate-pulse" />
+              <span className="block h-full w-full rounded-full bg-good" />
             </span>
           </div>
           <div className="min-w-0 flex-1">
@@ -213,13 +213,13 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
               <span className="truncate text-[14px] font-bold text-ink max-w-[200px] sm:max-w-none">
                 {data.displayName || data.email}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-good-soft px-2.5 py-0.5 text-[11px] font-bold text-good-deep border border-good/25 whitespace-nowrap shadow-2xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-good-soft px-2.5 py-0.5 text-[11px] font-bold text-good-deep border border-good/25 whitespace-nowrap">
                 <IconCheck size={11} strokeWidth={3} /> {t('staff.assign.userFound', { defaultValue: 'Đã xác thực tài khoản' })}
               </span>
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-muted">
               <span className="break-all tabular-nums text-ink/80">{data.email}</span>
-              {data.maskedPhone && <span>• {data.maskedPhone}</span>}
+              {data.maskedPhone && <span>· {data.maskedPhone}</span>}
               <span className="rounded-md bg-surface-3/80 px-2 py-0.5 text-[10px] font-semibold text-body border border-line/60">
                 {t('staff.assign.driverRole', { defaultValue: 'Tài xế / Người dùng' })}
               </span>
@@ -230,7 +230,7 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
 
       {/* NOT_FOUND */}
       {data.status === 'NOT_FOUND' && (
-        <div className="rounded-card border border-warn/30 bg-surface p-3.5 shadow-xs">
+        <div className="rounded-card border border-warn/30 bg-surface p-3.5">
           <div className="flex items-center gap-2.5 font-bold text-warn-deep">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-warn-soft text-warn-deep border border-warn/20">
               <IconAlertCircle size={15} />
@@ -251,7 +251,7 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
 
       {/* SELF_ASSIGNMENT */}
       {data.status === 'SELF_ASSIGNMENT' && (
-        <div className="rounded-card border border-bad/30 bg-surface p-3.5 shadow-xs">
+        <div className="rounded-card border border-bad/30 bg-surface p-3.5">
           <div className="flex items-center gap-2.5 font-bold text-bad-deep">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-bad-soft text-bad-deep border border-bad/20">
               <IconAlertTriangle size={15} />
@@ -266,7 +266,7 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
 
       {/* ALREADY_ASSIGNED */}
       {data.status === 'ALREADY_ASSIGNED' && (
-        <div className="rounded-card border border-warn/30 bg-surface p-3.5 shadow-xs">
+        <div className="rounded-card border border-warn/30 bg-surface p-3.5">
           <div className="flex items-center gap-2.5 font-bold text-warn-deep">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-warn-soft text-warn-deep border border-warn/20">
               <IconAlertTriangle size={15} />
@@ -281,7 +281,7 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
 
       {/* ROLE_NOT_ALLOWED */}
       {data.status === 'ROLE_NOT_ALLOWED' && (
-        <div className="rounded-card border border-bad/30 bg-surface p-3.5 shadow-xs">
+        <div className="rounded-card border border-bad/30 bg-surface p-3.5">
           <div className="flex items-center gap-2.5 font-bold text-bad-deep">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-bad-soft text-bad-deep border border-bad/20">
               <IconShieldAlert size={15} />
@@ -296,7 +296,7 @@ export const StaffLookupFeedback = memo(function StaffLookupFeedback({
 
       {/* ACCOUNT_INACTIVE */}
       {data.status === 'ACCOUNT_INACTIVE' && (
-        <div className="rounded-card border border-bad/30 bg-surface p-3.5 shadow-xs">
+        <div className="rounded-card border border-bad/30 bg-surface p-3.5">
           <div className="flex items-center gap-2.5 font-bold text-bad-deep">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-bad-soft text-bad-deep border border-bad/20">
               <IconAlertTriangle size={15} />

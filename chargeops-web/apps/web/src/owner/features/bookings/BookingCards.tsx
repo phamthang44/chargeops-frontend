@@ -5,7 +5,7 @@ import {
   formatVnd,
   type OwnerBookingListItem,
 } from '@chargeops/api';
-import { Card, EmptyState, StatusPill } from '@chargeops/ui';
+import { Card, CodeText, EmptyState, StatusPill } from '@chargeops/ui';
 
 /** Mobile bookings list (replaces the table below md, BKG-047 / FE-15). */
 export function BookingCards({ rows, onOpen }: { rows: OwnerBookingListItem[]; onOpen: (b: OwnerBookingListItem) => void }) {
@@ -18,8 +18,8 @@ export function BookingCards({ rows, onOpen }: { rows: OwnerBookingListItem[]; o
         const statusLabel = t(`bookings.status.${b.status}`, { defaultValue: meta.label });
         return (
           <Card key={b.bookingId} className="cursor-pointer p-[13px]" onClick={() => onOpen(b)}>
-            <div className="mb-[7px] flex items-center justify-between">
-              <span className="tabular-nums text-[11.5px] font-semibold text-brand">{b.bookingCode || b.bookingId}</span>
+            <div className="mb-[7px] flex items-center justify-between gap-2">
+              <CodeText value={b.bookingCode || b.bookingId} tone="brand" className="relative min-w-0" />
               <StatusPill tone={meta.tone} label={statusLabel} />
             </div>
             <div className="mb-1 text-[14px] font-semibold">{b.driverDisplayName}</div>

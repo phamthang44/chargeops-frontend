@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   AMENITY_CATALOG,
-  AMENITY_EMOJI,
   useApi,
   type Amenity,
   type Station,
 } from '@chargeops/api';
 import { Button, IconCheck, Modal, useToast } from '@chargeops/ui';
+import { AmenityIcon } from './amenityIcons';
 
 /**
  * Owner self-service amenities editor. Owners toggle what their station offers
@@ -69,7 +69,7 @@ export function AmenitiesModal({
                 on ? 'border-owner bg-owner-soft text-owner-deep' : 'border-line text-body hover:border-line'
               }`}
             >
-              <span className="text-[18px] leading-none">{AMENITY_EMOJI[a]}</span>
+              <AmenityIcon amenity={a} size={18} />
               <span className="flex-1">{t(`stations.amenities.${a}`)}</span>
               {on && <IconCheck size={16} className="text-owner" />}
             </button>

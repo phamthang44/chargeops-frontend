@@ -4,8 +4,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import {
   Card,
   EmptyState,
-  IconCheck,
-  IconCopy,
+  CodeText,
   IconClock,
   IconCard,
   Pagination,
@@ -28,7 +27,7 @@ import {
 import { ReceiptsDrawer } from './ReceiptsDrawer';
 
 const PAGE_SIZE = 10;
-const GRID = '1.2fr 1.3fr 1.1fr 1fr 1fr 1.1fr 1fr 0.9fr';
+const GRID = '124px 1.3fr 1fr 1fr 1fr 1.1fr 1fr 0.9fr';
 
 export interface FinanceLedgerTabProps {
   onRefreshRef?: (refetch: () => void) => void;
@@ -44,7 +43,6 @@ export function FinanceLedgerTab() {
   const [selectedBooking, setSelectedBooking] = useState<OwnerFinanceBooking | null>(null);
   const [isReceiptsOpen, setIsReceiptsOpen] = useState(false);
   const [loadingReceiptBookingId, setLoadingReceiptBookingId] = useState<string | null>(null);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Dedicated Summary Query with 30s auto polling
   const summaryQuery = useQuery({
@@ -62,14 +60,6 @@ export function FinanceLedgerTab() {
 
   const s = summaryQuery.data;
   const data = listQuery.data;
-
-  const handleCopy = (val: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigator.clipboard?.writeText(val);
-    setCopiedId(val);
-    toast(t('common:copied', 'Đã sao chép!'), 'success');
-    setTimeout(() => setCopiedId(null), 1500);
-  };
 
   const handleOpenReceipts = async (booking: OwnerFinanceBooking) => {
     setLoadingReceiptBookingId(booking.bookingId);
@@ -152,7 +142,7 @@ export function FinanceLedgerTab() {
       </div>
 
       {/* 3. Table Card (single outline) */}
-      <Card className="overflow-hidden rounded-card shadow-xs">
+      <Card className="overflow-hidden">
         {listQuery.isLoading || !data ? (
           <div className="p-4 space-y-2">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -192,23 +182,9 @@ export function FinanceLedgerTab() {
                         className="grid items-center border-b border-hairline px-4 py-3 text-[12.5px] font-medium transition-colors hover:bg-surface-2/60 group"
                         style={{ gridTemplateColumns: GRID }}
                       >
-                        {/* Booking Code with Copy */}
-                        <div className="flex items-center gap-1.5 min-w-0 pr-2">
-                          <span className="tabular-nums text-[11.5px] font-bold text-brand truncate">
-                            {bookingCode}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) => handleCopy(bookingCode, e)}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity p-0.5 text-faint hover:text-ink rounded"
-                            title={t('finance.table.copyCodeTitle', 'Sao chép mã đơn')}
-                          >
-                            {copiedId === bookingCode ? (
-                              <IconCheck size={11} className="text-good" />
-                            ) : (
-                              <IconCopy size={11} />
-                            )}
-                          </button>
+                        {/* Booking code: shortened, full value in title + copy button */}
+                        <div className="min-w-0 pr-2">
+                          <CodeText className="relative" value={bookingCode} tone="brand" />
                         </div>
 
                         {/* Station Name */}
@@ -217,15 +193,11 @@ export function FinanceLedgerTab() {
                         </div>
 
                         {/* Date & Time */}
-                        <div className="text-[11.5px] text-faint tabular-nums">
-                          {b.paidAt ? (
-                            <>
-                              <div>{formatDateVn(b.paidAt)}</div>
-                              <div className="text-[10px] text-muted">{formatTimeVn(b.paidAt)}</div>
-                            </>
-                          ) : (
-                            '—'
-                          )}
+                        <div
+                          className="whitespace-nowrap text-[12px] text-muted tabular-nums"
+                          title={b.paidAt ? `${formatTimeVn(b.paidAt)} ${formatDateVn(b.paidAt)}` : undefined}
+                        >
+                          {b.paidAt ? `${formatDateVn(b.paidAt).slice(0, 5)} ${formatTimeVn(b.paidAt)}` : <span className="text-faint">—</span>}
                         </div>
 
                         {/* Collected Amount */}
@@ -234,13 +206,17 @@ export function FinanceLedgerTab() {
                         </div>
 
                         {/* Refunded Amount */}
-                        <div className="text-right tabular-nums text-[12.5px] text-bad">
-                          {b.refundedAmount > 0 ? `−${formatVnd(b.refundedAmount)}` : '0₫'}
+                        <div className={`text-right tabular-nums text-[12.5px] ${b.refundedAmount > 0 ? 'text-bad' : 'text-faint'}`}>
+                          {b.refundedAmount > 0 ? `−${formatVnd(b.refundedAmount)}` : '—'}
                         </div>
 
                         {/* Net Amount */}
-                        <div className="text-right tabular-nums font-bold text-[13px] text-ink">
-                          +{formatVnd(b.netRecordedAmount)}
+                        <div className={`text-right tabular-nums text-[13px] ${b.netRecordedAmount === 0 ? 'text-faint' : 'font-bold text-ink'}`}>
+                          {b.netRecordedAmount > 0
+                            ? `+${formatVnd(b.netRecordedAmount)}`
+                            : b.netRecordedAmount < 0
+                              ? `−${formatVnd(Math.abs(b.netRecordedAmount))}`
+                              : '—'}
                         </div>
 
                         {/* Refund Status */}

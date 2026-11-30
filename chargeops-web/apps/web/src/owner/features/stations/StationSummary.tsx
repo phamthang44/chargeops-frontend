@@ -26,14 +26,13 @@ export function StationSummary({ stations }: { stations: Station[] }) {
 
   return (
     <MetricStrip className="mb-4">
-      <MetricCard label={t('stations.summary.total', { defaultValue: 'Tổng số trạm' })} value={String(stations.length)} accent="#5b54e8" />
+      <MetricCard label={t('stations.summary.total', { defaultValue: 'Tổng số trạm' })} value={String(stations.length)} />
       <MetricCard
         label={t('stations.summary.driverEligible', { defaultValue: 'Hiển thị với tài xế' })}
         value={`${eligibleCount}/${active.length}`}
-        accent="#0d8a5a"
       />
-      <MetricCard label={t('stations.summary.pending', { defaultValue: 'Chờ duyệt' })} value={String(pending)} accent="#9a6b16" />
-      <MetricCard label={t('stations.summary.online', { defaultValue: 'Trụ sạc Online' })} value={`${online}/${chargers}`} accent="var(--color-ink)" />
+      <MetricCard label={t('stations.summary.pending', { defaultValue: 'Chờ duyệt' })} value={String(pending)} />
+      <MetricCard label={t('stations.summary.online', { defaultValue: 'Trụ sạc Online' })} value={`${online}/${chargers}`} />
     </MetricStrip>
   );
 }

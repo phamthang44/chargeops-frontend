@@ -10,6 +10,7 @@ import {
 import {
   Button,
   IconAlertTriangle,
+  IconArrowRight,
   IconCheck,
   IconClock,
   IconRefreshCw,
@@ -98,6 +99,7 @@ export function StationTimelineModal({ station, open, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
+            aria-label={t('common:close', 'Đóng')}
             className="rounded-full p-1 text-faint hover:bg-surface-2 hover:text-ink"
           >
             <IconX size={18} />
@@ -159,9 +161,9 @@ export function StationTimelineModal({ station, open, onClose }: Props) {
                 <div key={item.id} className="relative z-10 flex items-start gap-3.5 pb-6 last:pb-1">
                   {/* Event Icon Circle */}
                   <div
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border shadow-xs ${
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${
                       cfg.tone === 'good'
-                        ? 'border-good-border bg-good-soft text-good'
+                        ? 'border-good/30 bg-good-soft text-good'
                         : cfg.tone === 'bad'
                           ? 'border-bad-border bg-bad-soft text-bad-deep'
                           : cfg.tone === 'warn'
@@ -173,7 +175,7 @@ export function StationTimelineModal({ station, open, onClose }: Props) {
                   </div>
 
                   {/* Event Details */}
-                  <div className="flex-1 rounded-[10px] border border-hairline bg-surface p-3 shadow-xs">
+                  <div className="flex-1 rounded-[10px] border border-hairline bg-surface p-3">
                     <div className="flex flex-wrap items-center justify-between gap-1">
                       <div className="text-[13px] font-bold text-ink">
                         {t(cfg.titleKey, { defaultValue: item.eventType })}
@@ -199,7 +201,7 @@ export function StationTimelineModal({ station, open, onClose }: Props) {
                     {/* Status transition badge */}
                     <div className="mt-2 flex items-center gap-1 text-[11px] tabular-nums text-faint">
                       <span>{item.fromStatus || '—'}</span>
-                      <span>→</span>
+                      <IconArrowRight size={12} className="shrink-0 text-faint" />
                       <span className="font-bold text-ink">{item.toStatus}</span>
                     </div>
 

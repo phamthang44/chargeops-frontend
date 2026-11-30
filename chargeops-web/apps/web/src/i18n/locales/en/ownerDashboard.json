@@ -163,7 +163,7 @@
   "panel": {
     "actionItems": "Action items",
     "upcomingBookings": "Upcoming bookings",
-    "allLink": "See all →",
+    "allLink": "See all",
     "noUpcoming": "No upcoming bookings",
     "pendingStations": "Stations pending approval",
     "offlineConnectors": "Offline connectors",

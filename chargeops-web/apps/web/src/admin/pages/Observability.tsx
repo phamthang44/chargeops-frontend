@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PageHeader, StatusPill, IconRefreshCw, IconClock, IconArrowUpRight } from '@chargeops/ui';
+import { PageHeader, StatusPill, IconRefreshCw, IconClock, IconArrowUpRight, IconMaximize, IconMinimize } from '@chargeops/ui';
 
 const configuredGrafanaUrl = import.meta.env.VITE_GRAFANA_URL?.trim() || '/grafana/';
 const grafanaBaseUrl = configuredGrafanaUrl.endsWith('/')
@@ -116,16 +116,12 @@ export function Observability() {
             >
               {isFullscreen ? (
                 <>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
-                  </svg>
+                  <IconMinimize size={13} />
                   <span>{t('observability.fullscreenExit', 'Thu nhỏ')}</span>
                 </>
               ) : (
                 <>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                  </svg>
+                  <IconMaximize size={13} />
                   <span>{t('observability.fullscreenEnter', 'Toàn màn hình')}</span>
                 </>
               )}

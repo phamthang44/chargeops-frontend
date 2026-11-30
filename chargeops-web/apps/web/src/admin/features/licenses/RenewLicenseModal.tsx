@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Checkbox, IconClock, IconInfo, Modal } from '@chargeops/ui';
-import { formatDateVn, formatVnd, type License } from '@chargeops/api';
+import { formatDateVn, formatVnd, formatVndCompact, type License } from '@chargeops/api';
 
 export interface RenewLicenseModalProps {
   open: boolean;
@@ -119,7 +119,10 @@ export function RenewLicenseModal({
               <div className="flex w-full items-center justify-between">
                 <span className="text-[13px] font-bold">{t('renewModal.monthly', 'Gói Tháng')}</span>
                 <span className="tabular-nums text-[11px] font-semibold text-faint">
-                  {t('renewModal.monthlyRate', '500k/tháng')}
+                  {t('renewModal.monthlyRate', {
+                    rate: formatVndCompact(500_000),
+                    defaultValue: `${formatVndCompact(500_000)}/tháng`,
+                  })}
                 </span>
               </div>
               <span className="mt-0.5 text-[11px] text-muted">
@@ -138,7 +141,10 @@ export function RenewLicenseModal({
               <div className="flex w-full items-center justify-between">
                 <span className="text-[13px] font-bold">{t('renewModal.yearly', 'Gói Năm')}</span>
                 <span className="rounded bg-good-soft px-1.5 py-0.5 text-[10px] font-bold text-good-deep">
-                  {t('renewModal.yearlyBadge', '-16.7% (Tiết kiệm 1tr)')}
+                  {t('renewModal.yearlyBadge', {
+                    amount: formatVndCompact(1_000_000),
+                    defaultValue: `-16.7% (Tiết kiệm ${formatVndCompact(1_000_000)})`,
+                  })}
                 </span>
               </div>
               <span className="mt-0.5 text-[11px] text-muted">

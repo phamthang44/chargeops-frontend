@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatVnd } from '@chargeops/api';
 import {
   NotificationCenter,
   NotificationToastStack,
@@ -46,7 +47,7 @@ const INITIAL_MOCK_NOTIFICATIONS: NotificationItem[] = [
     metrics: {
       progressPct: 100,
       powerKw: 120,
-      amount: '+248.600đ',
+      amount: `+${formatVnd(248_600)}`,
     },
     actionLabel: 'Xem hóa đơn sạc',
     onSelect: () => {},
@@ -126,14 +127,14 @@ export function NotificationsShowcase() {
       newNotif = {
         id,
         title: 'Phiên sạc mới hoàn tất #CHG-9990',
-        subtitle: 'Tài xế sạc thành công 38 kWh tại Trụ #01. Doanh thu vừa cộng +190.000đ',
+        subtitle: `Tài xế sạc thành công 38 kWh tại Trụ #01. Doanh thu vừa cộng +${formatVnd(190_000)}`,
         time: 'Vừa xong',
         tone: 'good',
         category: 'session',
         read: false,
         stationName: 'Trạm Hà Đông',
         chargerId: 'CHG-01',
-        metrics: { progressPct: 100, powerKw: 90, amount: '+190.000đ' },
+        metrics: { progressPct: 100, powerKw: 90, amount: `+${formatVnd(190_000)}` },
         actionLabel: 'Xem doanh thu',
         onSelect: () => {},
       };

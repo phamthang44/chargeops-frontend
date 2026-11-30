@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { formatTimeVn, useApi, type OwnerOperationsSummary } from '@chargeops/api';
 import {
   Button,
+  IconArrowRight,
   IconRefreshCw,
   KpiCard,
   PageHeader,
@@ -178,6 +179,13 @@ function DashboardBody({ data }: { data: OwnerOperationsSummary }) {
     });
   }
 
+  const allLinkNode = (
+    <span className="inline-flex items-center gap-1">
+      <span>{t('panel.allLink', { defaultValue: 'Xem tất cả' })}</span>
+      <IconArrowRight size={12} />
+    </span>
+  );
+
   return (
     <>
       {/* KPI row */}
@@ -329,13 +337,13 @@ function DashboardBody({ data }: { data: OwnerOperationsSummary }) {
       <div className="grid gap-[13px] lg:grid-cols-2">
         <SidePanel
           title={t('panel.upcomingBookings', { defaultValue: 'Lịch đặt sắp tới' })}
-          link={t('panel.allLink', { defaultValue: 'Xem tất cả →' })}
+          link={allLinkNode}
           onLink={() => navigate('/owner/bookings')}
           rows={upcomingRows}
         />
         <SidePanel
           title={t('panel.actionItems', { defaultValue: 'Việc cần xử lý' })}
-          link={t('panel.allLink', { defaultValue: 'Xem tất cả →' })}
+          link={allLinkNode}
           onLink={() => {
             if (stations.pendingApproval > 0) {
               navigate('/owner/stations?status=PENDING_APPROVAL');

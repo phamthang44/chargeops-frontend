@@ -211,14 +211,13 @@ export function BaseConfigStep({
             {t('pricing.steps.step1.basePriceLabel', { defaultValue: 'GIÁ SẠC CƠ BẢN' })}
           </div>
           <div className="flex h-[48px] items-center gap-[11px] rounded-[11px] border border-line px-3.5 bg-surface">
-            <span className="tabular-nums text-[16px] font-semibold text-faint">₫</span>
             <input
               value={basePriceVnd}
               onChange={(e) => onBasePrice(Number(e.target.value.replace(/\D/g, '')) || 0)}
               className="min-w-0 flex-1 border-none bg-transparent tabular-nums text-[17px] font-semibold text-ink outline-none"
               placeholder="3400"
             />
-            <span className="tabular-nums text-[11px] font-medium text-faint">/kWh</span>
+            <span className="tabular-nums text-[11px] font-medium text-faint">đ/kWh</span>
             <span className="shrink-0 rounded-full bg-owner-soft px-[11px] py-1 text-[10.5px] font-semibold text-owner-deep">
               {t('pricing.steps.step1.basePriceSub', { defaultValue: 'Giá gốc' })}
             </span>

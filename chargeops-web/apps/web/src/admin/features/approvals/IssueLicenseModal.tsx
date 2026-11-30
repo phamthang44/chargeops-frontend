@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Checkbox, IconInfo, IconShield, Modal } from '@chargeops/ui';
-import { formatVnd, type StationApprovalSummary, type Station } from '@chargeops/api';
+import { formatVnd, formatVndCompact, type StationApprovalSummary, type Station } from '@chargeops/api';
 
 export interface IssueLicenseModalProps {
   open: boolean;
@@ -103,7 +103,12 @@ export function IssueLicenseModal({
                 <span className="text-[13px] font-bold">
                   {t('issueLicenseModal.planMonthly', { defaultValue: 'Gói Tháng' })}
                 </span>
-                <span className="tabular-nums text-[11px] font-semibold text-faint">500k/tháng</span>
+                <span className="tabular-nums text-[11px] font-semibold text-faint">
+                  {t('issueLicenseModal.monthlyRate', {
+                    rate: formatVndCompact(500_000),
+                    defaultValue: `${formatVndCompact(500_000)}/tháng`,
+                  })}
+                </span>
               </div>
               <span className="mt-0.5 text-[11px] text-muted">
                 {t('issueLicenseModal.planMonthlyDesc', { defaultValue: 'Hiệu lực 1 tháng lịch' })}
@@ -123,7 +128,10 @@ export function IssueLicenseModal({
                   {t('issueLicenseModal.planYearly', { defaultValue: 'Gói Năm' })}
                 </span>
                 <span className="rounded bg-good-soft px-1.5 py-0.5 text-[10px] font-bold text-good-deep">
-                  -16.7% (Tiết kiệm 1tr)
+                  {t('issueLicenseModal.yearlyBadge', {
+                    amount: formatVndCompact(1_000_000),
+                    defaultValue: `-16.7% (Tiết kiệm ${formatVndCompact(1_000_000)})`,
+                  })}
                 </span>
               </div>
               <span className="mt-0.5 text-[11px] text-muted">

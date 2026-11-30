@@ -409,7 +409,10 @@ function Body({ license, station, history }: { license: License; station: Statio
                   {t('license.guidelines.monthlyTitle', { defaultValue: 'Gói Tháng (1 tháng)' })}
                 </div>
                 <div className="mt-0.5 text-[13px] font-extrabold text-ink">
-                  {t('license.guidelines.monthlyPrice', { defaultValue: '500.000 đ' })}
+                  {t('license.guidelines.monthlyPrice', {
+                    price: formatVnd(500_000),
+                    defaultValue: formatVnd(500_000),
+                  })}
                 </div>
                 <div className="text-[10px] text-muted">
                   {t('license.guidelines.monthlyFlex', { defaultValue: 'Linh hoạt theo tháng' })}
@@ -423,10 +426,16 @@ function Body({ license, station, history }: { license: License; station: Statio
                   {t('license.guidelines.yearlyTitle', { defaultValue: 'Gói Năm (1 năm)' })}
                 </div>
                 <div className="mt-0.5 text-[13px] font-extrabold text-brand">
-                  {t('license.guidelines.yearlyPrice', { defaultValue: '5.000.000 đ' })}
+                  {t('license.guidelines.yearlyPrice', {
+                    price: formatVnd(5_000_000),
+                    defaultValue: formatVnd(5_000_000),
+                  })}
                 </div>
                 <div className="text-[10px] text-brand-strong">
-                  {t('license.guidelines.yearlySave', { defaultValue: 'Tiết kiệm 1.000.000 đ' })}
+                  {t('license.guidelines.yearlySave', {
+                    price: formatVnd(1_000_000),
+                    defaultValue: `Tiết kiệm ${formatVnd(1_000_000)}`,
+                  })}
                 </div>
               </div>
             </div>

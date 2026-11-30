@@ -132,7 +132,7 @@ export function AddRuleModal({
             </FormField>
           </div>
           <div className="flex-1">
-            <FormField label={t('pricing.addRule.priceLabel', { defaultValue: 'GIÁ SẠC (VNĐ/kWh)' })}>
+            <FormField label={t('pricing.addRule.priceLabel', { defaultValue: 'GIÁ SẠC (đ/kWh)' })}>
               <TextInput
                 value={rate}
                 onChange={setRate}

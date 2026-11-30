@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export interface SidePanelRow {
   label: string;
   value: string;
@@ -9,7 +11,7 @@ export interface SidePanelRow {
 
 export interface SidePanelProps {
   title: string;
-  link?: string;
+  link?: ReactNode;
   onLink?: () => void;
   bigNum?: string;
   bigClass?: string;

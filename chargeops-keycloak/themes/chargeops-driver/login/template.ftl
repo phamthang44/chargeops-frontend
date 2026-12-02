@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="robots" content="noindex, nofollow">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1<#if bodyClass != 'co-entry'>, maximum-scale=1, user-scalable=no</#if>">
     <title>${msg("loginTitle",(realm.displayName!'ChargeOps'))}</title>
     <link rel="icon" type="image/svg+xml" href="${url.resourcesPath}/img/favicon.svg" />
     <#if properties.stylesCommon?has_content>
@@ -15,7 +15,7 @@
     </#if>
     <#if properties.styles?has_content>
         <#list properties.styles?split(' ') as style>
-            <link href="${url.resourcesPath}/${style}" rel="stylesheet" />
+            <link href="${url.resourcesPath}/${style}<#if style == 'css/login.css'>?v=entry-20261202</#if>" rel="stylesheet" />
         </#list>
     </#if>
     <#if properties.scripts?has_content>
@@ -100,6 +100,14 @@
     <!-- Shell Container: 2-column on desktop, 1-column mobile app on mobile -->
     <div class="co-shell">
       <!-- Desktop Hero Banner Column -->
+      <#if bodyClass == "co-entry">
+        <aside class="co-entry-visual" aria-hidden="true">
+          <img src="${url.resourcesPath}/img/charging-station.webp" alt="" width="2200" height="1244" loading="lazy">
+          <div class="co-entry-caption">
+            <p>${msg("chargeopsHeroTitle")}</p>
+          </div>
+        </aside>
+      <#else>
       <section class="co-panel co-copy">
         <div class="co-kicker">${msg("chargeopsClient")}</div>
         <h1>${msg("chargeopsHeroTitle")}</h1>
@@ -110,6 +118,7 @@
           <div><strong>100%</strong><span>${msg("chargeopsFeatureRefund")}</span></div>
         </div>
       </section>
+      </#if>
 
       <!-- Auth Screen Card (1-to-1 RN screen mirror) -->
       <section class="co-panel co-card-wrapper">

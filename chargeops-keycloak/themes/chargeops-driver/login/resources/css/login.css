@@ -1278,3 +1278,181 @@ body {
     gap: 0.5rem;
   }
 }
+
+/* Login and registration entry pages. */
+.co-entry {
+  --co-primary: #086448;
+  --co-primary-dark: #064d39;
+  --co-line: #c9d6cf;
+  --co-entry-forest: #102d23;
+  --co-entry-mint: #d8f4e2;
+  --co-entry-form-width: 29rem;
+  --co-entry-gutter: clamp(1.25rem, 4vw, 4rem);
+  background: var(--co-surface);
+}
+
+.co-entry .co-desktop-header,
+.co-entry .co-shell {
+  width: min(90rem, calc(100% - 2 * var(--co-entry-gutter)));
+}
+
+.co-entry .co-desktop-header {
+  min-height: 76px;
+  padding: 1rem 0;
+}
+
+.co-entry .co-shell {
+  grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 1fr);
+  gap: var(--co-entry-gutter);
+  padding: 0 0 var(--co-entry-gutter);
+}
+
+.co-entry-visual {
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: minmax(22rem, 1fr) auto;
+  min-height: 36rem;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--co-entry-forest);
+  border-radius: 1rem;
+}
+
+.co-entry-visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.co-entry-caption {
+  padding: clamp(1.75rem, 4vw, 3.75rem);
+  color: var(--co-entry-mint);
+}
+
+.co-entry-caption p {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.co-entry .co-card-wrapper {
+  width: min(100%, var(--co-entry-form-width));
+  justify-self: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.co-entry .co-header {
+  border-bottom: 0;
+  padding: 0;
+}
+
+.co-entry .co-header-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.co-entry .co-screen-body {
+  flex: 0 0 auto;
+  padding: 1rem 0;
+}
+
+.co-entry .co-title {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.co-entry .co-subtitle {
+  max-width: 46ch;
+  color: var(--co-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.co-entry .co-screen-footer {
+  padding: 0 0 1.5rem;
+  gap: 1rem;
+}
+
+.co-entry .co-switch-row {
+  flex-wrap: wrap;
+}
+
+.co-entry .co-social-section {
+  margin-top: 0.25rem;
+}
+
+.co-entry .co-input,
+.co-entry .co-cta-btn {
+  font-size: 1rem;
+}
+
+.co-entry .co-forgot-link,
+.co-entry .co-security-text,
+.co-entry .co-helper-text,
+.co-entry .co-switch-text,
+.co-entry .co-switch-link {
+  font-size: 0.875rem;
+}
+
+.co-entry .co-input-field,
+.co-entry .co-social-btn,
+.co-entry .co-cta-btn {
+  border-radius: 0.55rem;
+}
+
+.co-entry .co-divider,
+.co-entry .co-alert,
+.co-entry .co-field-error {
+  font-size: 0.8125rem;
+}
+
+.co-entry .co-locale-trigger {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.co-entry :is(a, button):focus-visible,
+.co-entry .co-checkbox-input:focus-visible + .co-checkbox-custom {
+  outline: 2px solid var(--co-primary);
+  outline-offset: 3px;
+}
+
+.co-entry .co-input-field:focus-within {
+  outline: 1px solid var(--co-primary);
+}
+
+@media (min-width: 861px) {
+  .co-entry .co-header-title {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .co-entry .co-shell {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    padding: 0 var(--co-entry-gutter);
+  }
+
+  .co-entry-visual {
+    display: none;
+  }
+
+  .co-entry .co-header {
+    min-height: 68px;
+  }
+
+  .co-entry .co-screen-body {
+    padding-top: clamp(0.75rem, 4vh, 2.25rem);
+  }
+}

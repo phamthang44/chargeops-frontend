@@ -1,5 +1,5 @@
 <#import "template.ftl" as layout>
-<@layout.registrationLayout displayMessage=false displayInfo=false; section>
+<@layout.registrationLayout displayMessage=false displayInfo=false bodyClass="co-entry"; section>
   <#if section == "header">
     <div class="co-header">
       <button type="button" class="co-header-btn" onclick="window.history.back();" aria-label="${msg('back')}">
@@ -7,7 +7,7 @@
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-      <h1 class="co-header-title">${msg("loginHeaderTitle")}</h1>
+      <span class="co-header-title">ChargeOps</span>
       <div class="co-header-right">
         <#if realm.internationalizationEnabled?? && realm.internationalizationEnabled && locale.supported?has_content && (locale.supported?size > 1)>
           <div class="co-locale-dropdown" id="co-locale-dropdown">
@@ -67,7 +67,7 @@
     </div>
   <#elseif section == "form">
     <div class="co-screen-body">
-      <h2 class="co-title">${msg("loginTitle")}</h2>
+      <h1 class="co-title">${msg("loginTitle")}</h1>
       <p class="co-subtitle">${msg("loginSubtitle")}</p>
 
       <#if message?has_content>
@@ -81,7 +81,7 @@
           <#list social.providers as provider>
             <a class="co-social-btn co-social-${provider.alias}" id="social-${provider.alias}" href="${provider.loginUrl}">
               <#if provider.alias == "google">
-                <span class="co-social-google-mark" aria-hidden="true">G</span>
+                <img src="${url.resourcesPath}/img/google-g.svg" width="20" height="20" alt="">
               <#else>
                 <span class="co-social-generic-mark" aria-hidden="true">${(provider.displayName!provider.alias)?substring(0, 1)?upper_case}</span>
               </#if>

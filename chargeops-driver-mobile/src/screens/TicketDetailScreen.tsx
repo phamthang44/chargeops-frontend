@@ -969,7 +969,7 @@ const styles = StyleSheet.create({
     padding: 5,
   },
   textInput: {
-    ...Platform.select({ web: { outlineWidth: 0 } }),
+    ...Platform.select({ web: { outlineStyle: 'solid' as const, outlineWidth: 0, outlineColor: 'transparent' } }),
     flex: 1,
     minWidth: 0,
     paddingHorizontal: 12,

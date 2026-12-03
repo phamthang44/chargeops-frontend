@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 html {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-display: "Be Vietnam Pro", system-ui, sans-serif;
   scroll-behavior: auto;
 }
 

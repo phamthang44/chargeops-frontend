@@ -1507,6 +1507,7 @@
       "countdownDesc": "Nếu trạm không phản hồi theo thời hạn hoặc bạn cần hỗ trợ thêm, bạn có thể yêu cầu Admin xem xét ở cấp nền tảng.",
       "eligibleTitle": "Yêu cầu Admin xem xét hỗ trợ",
       "triggerUnresponsive": "Trạm sạc đã quá thời hạn 24 giờ chưa xử lý sự cố",
+      "triggerContinued": "Bạn đã yêu cầu xem xét tiếp sau khi trạm đánh dấu đã giải quyết.",
       "triggerDisputedFinding": "Trạm đã kết luận không lỗi thiết bị — Bạn có thể khiếu nại",
       "eligibleDesc": "Admin xem xét bối cảnh hỗ trợ và trả lại trạm xử lý hoặc kết thúc support case với lý do rõ ràng.",
       "escalateBtn": "Yêu cầu Admin xem xét",

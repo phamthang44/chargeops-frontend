@@ -1507,6 +1507,7 @@
       "countdownDesc": "If the station does not respond in time or you need more support, you can request an Admin review.",
       "eligibleTitle": "Request Admin Support Review",
       "triggerUnresponsive": "Station has been unresponsive for more than 24 hours",
+      "triggerContinued": "You requested further review after the station marked the ticket as resolved.",
       "triggerDisputedFinding": "Station recorded non-station-fault finding — You can dispute",
       "eligibleDesc": "Admin reviews the support context and either returns the case to the station or closes the support process with a documented reason.",
       "escalateBtn": "Escalate to Admin Now",

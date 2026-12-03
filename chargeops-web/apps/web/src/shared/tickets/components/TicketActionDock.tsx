@@ -187,13 +187,13 @@ export function TicketActionDock({
                       onClick={onOpenResolve}
                       className={`w-full sm:w-auto justify-center ${!canResolve ? 'opacity-60 cursor-not-allowed' : ''}`}
                       icon={<IconCheckCircle size={14} strokeWidth={2.2} />}
-                      title={!canResolve ? t('detail.resolveRequiresFinding', 'Yêu cầu ghi nhận kết luận kỹ thuật trước khi đánh dấu giải quyết') : undefined}
+                      title={!canResolve ? t('detail.findings.requiredToResolve') : undefined}
                     >
                       {t('detail.resolveBtn', 'Đánh dấu Đã giải quyết')}
                     </Button>
                     {!canResolve && (
                       <span className="text-[10px] font-semibold text-warn-deep bg-warn-pill border border-warn-border px-2 py-0.5 rounded-full">
-                        * Cần có kết luận kỹ thuật
+                        * {t('detail.findings.required')}
                       </span>
                     )}
                   </div>

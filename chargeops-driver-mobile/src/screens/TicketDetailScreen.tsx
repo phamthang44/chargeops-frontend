@@ -851,6 +851,9 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   header: {
+    width: '100%',
+    maxWidth: 1040,
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -879,7 +882,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     minWidth: 40,
   },
-  keyboardView: { flex: 1, width: '100%', maxWidth: 840, alignSelf: 'center' },
+  keyboardView: { flex: 1, width: '100%', maxWidth: 1040, alignSelf: 'center' },
   messagesList: {
     padding: spacing.md,
     paddingBottom: spacing.lg,

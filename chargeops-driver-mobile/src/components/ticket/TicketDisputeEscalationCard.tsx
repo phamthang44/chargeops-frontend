@@ -106,34 +106,17 @@ export function TicketDisputeEscalationCard({
     );
   }
 
-  // If closed without escalation, don't show active cards
-  if (isClosed) return null;
+  const availability = ticket.escalationAvailability;
+  if (!availability || ticket.status === 'RESOLVED') return null;
+  const reason = availability.reason;
+  const triggerKeys = {
+    STATION_DENIED: 'ticket.escalation.triggerDisputedFinding',
+    REPORTER_CONTINUED: 'ticket.escalation.triggerContinued',
+    STATION_UNRESPONSIVE: 'ticket.escalation.triggerUnresponsive',
+  } as const;
 
-  // Calculate elapsed time from ticket creation safely
-  const parsedDate = parseSafeDate(ticket.createdAt);
-  const createdAtMs = parsedDate ? parsedDate.getTime() : Date.now();
-  const elapsedMs = Math.max(0, Date.now() - createdAtMs);
-  const isPast24h = elapsedMs >= 24 * 60 * 60 * 1000;
-  const remainingMs = Math.max(0, 24 * 60 * 60 * 1000 - elapsedMs);
-
-  const nonStationFaultFinding = ticket.findings?.find(
-    (f) =>
-      f.conclusion === 'USER_ERROR' ||
-      (f as any).conclusion === 'NO_ISSUE' ||
-      (f as any).conclusion === 'POWER_OUTAGE' ||
-      (f as any).conclusion === 'NOT_STATION_FAILURE' ||
-      (f as any).conclusion === 'NO_FAULT_FOUND',
-  );
-
-  const canEscalate = ticket.status !== 'RESOLVED' && (
-    ticket.escalationAvailability?.canRequest ?? (isPast24h || Boolean(nonStationFaultFinding))
-  );
-
-  // State 2: Eligible for Escalation
-  if (canEscalate) {
-    const triggerText = nonStationFaultFinding
-      ? t('ticket.escalation.triggerDisputedFinding', 'Trạm đã kết luận không lỗi thiết bị — Bạn có thể khiếu nại')
-      : t('ticket.escalation.triggerUnresponsive', 'Trạm sạc đã quá thời hạn 24 giờ chưa xử lý sự cố');
+  if (availability.canRequest && (reason === 'STATION_DENIED' || reason === 'REPORTER_CONTINUED' || reason === 'STATION_UNRESPONSIVE')) {
+    const triggerText = t(triggerKeys[reason]);
 
     return (
       <View
@@ -187,7 +170,10 @@ export function TicketDisputeEscalationCard({
     );
   }
 
-  // State 3: Countdown Active (< 24h & no rejecting findings)
+  if (reason !== 'WAITING_FOR_STATION' || !availability.availableAt) return null;
+  const deadline = parseSafeDate(availability.availableAt);
+  if (!deadline) return null;
+  const remainingMs = Math.max(0, deadline.getTime() - Date.now());
   const remainingHours = Math.floor(remainingMs / (3600 * 1000));
   const remainingMins = Math.floor((remainingMs % (3600 * 1000)) / (60 * 1000));
   const countdownText = t('time.durationHourMin', {

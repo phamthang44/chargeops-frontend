@@ -46,7 +46,7 @@ export function TicketHeader(props: TicketHeaderProps) {
 
   return (
     <Card className="rounded-card p-4 sm:p-5 shadow-xs">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="grid min-w-0 grid-cols-1 gap-4">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="tabular-nums text-[13px] font-bold text-brand">{code}</span>
@@ -116,7 +116,7 @@ export function TicketHeader(props: TicketHeaderProps) {
         </div>
 
         {/* Action Dock */}
-        <div className="w-full sm:w-auto pt-3 border-t border-hairline sm:pt-0 sm:border-0 shrink-0">
+        <div className="min-w-0 border-t border-hairline pt-3 [&_button]:max-w-full [&_div]:flex-wrap">
           <TicketActionDock {...props} />
         </div>
       </div>

@@ -253,10 +253,10 @@ export function TicketFindingsCard({
 
       {/* Form Recording Section using Design System Components */}
       {canRecord && onRecord && (
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3.5 border-t border-hairline pt-3.5">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-5 border-t border-hairline pt-5">
           {/* Header of form depending on Admin / Owner / Initial vs Additional */}
           <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="text-[12px] font-bold text-ink">
+            <span className="text-sm font-semibold text-ink">
               {isArbitrationForm
                 ? t('detail.findings.adminArbitrationFormTitle', 'Ghi nhận kỹ thuật của Admin')
                 : findings.length > 0
@@ -269,7 +269,7 @@ export function TicketFindingsCard({
               </span>
             ) : findings.length > 0 ? (
               <span className="rounded-full bg-surface-2 border border-hairline px-2 py-0.5 text-[10px] font-medium text-faint whitespace-nowrap">
-                Lần #{findings.length + 1}
+                {t('detail.findings.round', { cycle: findings.length + 1 })}
               </span>
             ) : null}
           </div>
@@ -295,38 +295,40 @@ export function TicketFindingsCard({
             </p>
           </div>
 
-          {/* Conclusion Select */}
-          <FormField
-            label={t('detail.findings.conclusionLabel', 'KẾT LUẬN SỰ CỐ')}
-            required
-            hint={
-              isArbitrationForm
-                ? t('detail.findings.adminConclusionHint', 'Ghi nhận bối cảnh kỹ thuật của sự cố')
-                : t('detail.findings.conclusionHint', 'Chọn phân loại xác minh nguồn gốc sự cố từ trạm hoặc thao tác')
-            }
-          >
-            <Select
-              value={conclusion}
-              onChange={(val) => setConclusion(val as typeof conclusion)}
-              options={conclusionOptions}
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))]">
+            {/* Conclusion Select */}
+            <FormField
+              label={t('detail.findings.conclusionLabel', 'KẾT LUẬN SỰ CỐ')}
+              required
+              hint={
+                isArbitrationForm
+                  ? t('detail.findings.adminConclusionHint', 'Ghi nhận bối cảnh kỹ thuật của sự cố')
+                  : t('detail.findings.conclusionHint', 'Chọn phân loại xác minh nguồn gốc sự cố từ trạm hoặc thao tác')
+              }
+            >
+              <Select
+                value={conclusion}
+                onChange={(val) => setConclusion(val as typeof conclusion)}
+                options={conclusionOptions}
+                accent={accent}
+                disabled={isPending}
+              />
+            </FormField>
+
+            {/* DateTime Picker */}
+            <DateTimeInput
+              label={t('detail.findings.affectedAtLabelShort', 'THỜI ĐIỂM XẢY RA SỰ CỐ')}
+              required
+              value={affectedAt}
+              onChange={(val) => {
+                setAffectedAt(val);
+                if (validationError) setValidationError(null);
+              }}
               accent={accent}
               disabled={isPending}
+              hint={t('detail.findings.affectedAtHint', 'Thời điểm ghi nhận trụ ngắt sạc hoặc bắt đầu sự cố')}
             />
-          </FormField>
-
-          {/* DateTime Picker */}
-          <DateTimeInput
-            label={t('detail.findings.affectedAtLabelShort', 'THỜI ĐIỂM XẢY RA SỰ CỐ')}
-            required
-            value={affectedAt}
-            onChange={(val) => {
-              setAffectedAt(val);
-              if (validationError) setValidationError(null);
-            }}
-            accent={accent}
-            disabled={isPending}
-            hint={t('detail.findings.affectedAtHint', 'Thời điểm ghi nhận trụ ngắt sạc hoặc bắt đầu sự cố')}
-          />
+          </div>
 
           {/* Reason & Evidence Textarea */}
           <FormField
@@ -379,10 +381,9 @@ export function TicketFindingsCard({
             size="md"
             variant="primary"
             accent={isArbitrationForm ? 'brand' : accent}
-            fullWidth
             disabled={isPending || !reason.trim() || !affectedAt}
             icon={isArbitrationForm ? <IconShield size={15} strokeWidth={2.2} /> : <IconCheck size={15} strokeWidth={2.2} />}
-            className="w-full justify-center"
+            className="w-full justify-center sm:w-auto sm:min-w-40"
           >
             {isPending
               ? t('detail.findings.saving', 'Đang lưu...')

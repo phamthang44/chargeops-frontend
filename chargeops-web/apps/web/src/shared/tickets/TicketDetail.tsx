@@ -287,20 +287,20 @@ export function TicketDetail({
       </div>
 
       {/* 2-Column Responsive Body */}
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,32%)] xl:gap-6">
         {/* Left Column: Thread & Events (8/12 Desktop, toggled on mobile) */}
-        <div className={`space-y-4 lg:col-span-8 ${mobileTab === 'conversation' ? 'block' : 'hidden lg:block'}`}>
-          <Card className="overflow-hidden rounded-card">
+        <div className={`min-w-0 space-y-4 ${mobileTab === 'records' && !(tk.stationId && tk.bookingId) ? 'hidden lg:block' : ''}`}>
+          <Card className={`overflow-hidden rounded-card ${mobileTab === 'conversation' ? 'block' : 'hidden lg:block'}`}>
             {/* Tab navigation */}
-            <div className="flex items-center justify-between border-b border-hairline px-4 py-2.5 bg-surface-2/40">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-hairline bg-surface px-3 py-1 sm:px-5">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setActiveTab('thread')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-semibold transition-all ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 border-b-2 px-1.5 text-[13px] font-semibold transition-colors ${
                     activeTab === 'thread'
-                      ? 'bg-surface text-ink shadow-2xs'
-                      : 'text-muted hover:text-ink'
+                      ? 'border-brand text-ink'
+                      : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
                   <IconSend size={13} strokeWidth={2} />
@@ -313,10 +313,10 @@ export function TicketDetail({
                 <button
                   type="button"
                   onClick={() => setActiveTab('events')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-semibold transition-all ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 border-b-2 px-1.5 text-[13px] font-semibold transition-colors ${
                     activeTab === 'events'
-                      ? 'bg-surface text-ink shadow-2xs'
-                      : 'text-muted hover:text-ink'
+                      ? 'border-brand text-ink'
+                      : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
                   <IconHistory size={13} strokeWidth={2} />
@@ -377,10 +377,36 @@ export function TicketDetail({
             {/* Tab Content: Audit Events Timeline */}
             {activeTab === 'events' && <TicketEventTimeline ticketId={id} role={roleOption} />}
           </Card>
+          {/* TicketFindingsCard is ONLY for station tickets that have station and booking context */}
+          {Boolean(tk.stationId && tk.bookingId) && (
+            <div className={mobileTab === 'records' ? 'block' : 'hidden lg:block'}>
+              <TicketFindingsCard
+                findings={findings}
+                canRecord={Boolean(
+                  tk.stationId &&
+                  tk.bookingId &&
+                  !isClosed &&
+                  (admin
+                    ? false
+                    : (!isResolved && !isEscalated && (isOpen || isInProgress)))
+                )}
+                isPending={recordFinding.isPending}
+                onRecord={async (conclusion, affectedAt, reason) => {
+                  await recordFinding.mutateAsync({ conclusion, affectedAt, reason });
+                }}
+                isClosed={isClosed}
+                isResolved={isResolved}
+                isEscalated={isEscalated}
+                escalatedAt={escalation?.requestedAt || (tk as any)?.escalatedAt}
+                admin={admin}
+                accent={accent}
+              />
+            </div>
+          )}
         </div>
 
-        {/* Right Column: Context, Findings, Refund (4/12 Desktop, toggled on mobile) */}
-        <div className={`space-y-4 lg:col-span-4 ${mobileTab === 'records' ? 'block' : 'hidden lg:block'}`}>
+        {/* Ticket context, assignment and refund records */}
+        <div className={`min-w-0 space-y-4 ${mobileTab === 'records' ? 'block' : 'hidden lg:block'}`}>
           <TicketHandlerCard
             ticket={tk}
             admin={admin}
@@ -407,31 +433,6 @@ export function TicketDetail({
           {/* Platform Direct Queue Guide Card (Dedicated for Platform Specialist) */}
           {(isAdminPlatformDirect || isPlatformTicket) && (
             <PlatformDirectGuideCard ticket={tk} />
-          )}
-
-          {/* TicketFindingsCard is ONLY for station tickets that have station and booking context */}
-          {Boolean(tk.stationId && tk.bookingId) && (
-            <TicketFindingsCard
-              findings={findings}
-              canRecord={Boolean(
-                tk.stationId &&
-                tk.bookingId &&
-                !isClosed &&
-                (admin
-                  ? false
-                  : (!isResolved && !isEscalated && (isOpen || isInProgress)))
-              )}
-              isPending={recordFinding.isPending}
-              onRecord={async (conclusion, affectedAt, reason) => {
-                await recordFinding.mutateAsync({ conclusion, affectedAt, reason });
-              }}
-              isClosed={isClosed}
-              isResolved={isResolved}
-              isEscalated={isEscalated}
-              escalatedAt={escalation?.requestedAt || (tk as any)?.escalatedAt}
-              admin={admin}
-              accent={accent}
-            />
           )}
 
           {/* Admin Refund Policy Review Card (BKG-057): For arbitrating dispute refund policy */}

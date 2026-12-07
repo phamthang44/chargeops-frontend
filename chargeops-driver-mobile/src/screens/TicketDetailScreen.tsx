@@ -85,6 +85,7 @@ export function TicketDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [accessDenied, setAccessDenied] = useState(false);
   const [replyText, setReplyText] = useState('');
+  const [replyFocused, setReplyFocused] = useState(false);
   const [sending, setSending] = useState(false);
 
   const [escalation, setEscalation] = useState<TicketEscalation | null>(null);
@@ -748,54 +749,52 @@ export function TicketDetailScreen() {
             </Text>
           </View>
         ) : (
-          <View
-            style={[
-              styles.inputBar,
-              {
-                backgroundColor: themeColors.surface,
-                borderTopColor: themeColors.border,
-                paddingBottom: bottomInset + spacing.sm + 2,
-              },
-            ]}
-          >
-            <TextInput
+          <View style={[styles.inputBar, { paddingBottom: bottomInset + spacing.sm }]}>
+            <View
               style={[
-                styles.textInput,
+                styles.composer,
                 {
-                  backgroundColor: themeColors.surfaceAlt,
-                  color: themeColors.textStrong,
-                  borderColor: themeColors.border,
+                  backgroundColor: themeColors.surface,
+                  borderColor: replyFocused ? themeColors.primary : themeColors.border,
                 },
               ]}
-              placeholder={t('ticket.detail.inputPlaceholder', 'Nhập nội dung phản hồi...')}
-              placeholderTextColor={themeColors.textMuted}
-              value={replyText}
-              onChangeText={setReplyText}
-              multiline
-              maxLength={2000}
-            />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('ticket.detail.sendA11y', 'Gửi phản hồi')}
-              style={[
-                styles.sendButton,
-                {
-                  backgroundColor: replyText.trim() || sending ? themeColors.primary : themeColors.surfaceAlt,
-                },
-              ]}
-              disabled={!replyText.trim() || sending}
-              onPress={handleSendReply}
             >
-              {sending ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
-              ) : (
-                <Ionicons
-                  name="send"
-                  size={20}
-                  color={replyText.trim() ? '#FFFFFF' : themeColors.textMuted}
-                />
-              )}
-            </Pressable>
+              <TextInput
+                style={[styles.textInput, { color: themeColors.textStrong }]}
+                placeholder={t('ticket.detail.inputPlaceholder', 'Nhập nội dung phản hồi...')}
+                accessibilityLabel={t('ticket.detail.inputPlaceholder', 'Nhập nội dung phản hồi...')}
+                placeholderTextColor={themeColors.textMuted}
+                selectionColor={themeColors.primary}
+                underlineColorAndroid="transparent"
+                onFocus={() => setReplyFocused(true)}
+                onBlur={() => setReplyFocused(false)}
+                value={replyText}
+                onChangeText={setReplyText}
+                multiline
+                numberOfLines={1}
+                maxLength={2000}
+              />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('ticket.detail.sendA11y', 'Gửi phản hồi')}
+                accessibilityState={{ disabled: !replyText.trim() || sending, busy: sending }}
+                disabled={!replyText.trim() || sending}
+                style={({ pressed }) => [
+                  styles.sendButton,
+                  {
+                    backgroundColor: replyText.trim() || sending ? themeColors.primary : themeColors.surfaceAlt,
+                    opacity: pressed ? 0.8 : 1,
+                  },
+                ]}
+                onPress={handleSendReply}
+              >
+                {sending ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Ionicons name="arrow-up" size={22} color={replyText.trim() ? '#FFFFFF' : themeColors.textMuted} />
+                )}
+              </Pressable>
+            </View>
           </View>
         )}
       </KeyboardAvoidingView>
@@ -851,6 +850,9 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   header: {
+    width: '100%',
+    maxWidth: 1040,
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -879,7 +881,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     minWidth: 40,
   },
-  keyboardView: { flex: 1, width: '100%', maxWidth: 840, alignSelf: 'center' },
+  keyboardView: { flex: 1, width: '100%', maxWidth: 1040, alignSelf: 'center' },
   messagesList: {
     padding: spacing.md,
     paddingBottom: spacing.lg,
@@ -955,27 +957,32 @@ const styles = StyleSheet.create({
     letterSpacing: 0,
   },
   inputBar: {
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.sm,
+  },
+  composer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    paddingHorizontal: spacing.md,
-    paddingTop: spacing.sm + 2,
     gap: spacing.sm,
+    borderWidth: 1,
+    borderRadius: 20,
+    padding: 5,
   },
   textInput: {
+    ...Platform.select({ web: { outlineStyle: 'solid' as const, outlineWidth: 0, outlineColor: 'transparent' } }),
     flex: 1,
-    borderWidth: 1,
-    borderRadius: 22,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    fontSize: 15.5,
-    lineHeight: 21,
-    minHeight: 46,
-    maxHeight: 120,
+    minWidth: 0,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    fontSize: 16,
+    lineHeight: 22,
+    minHeight: 44,
+    maxHeight: 132,
   },
   sendButton: {
     width: 44,
     height: 44,
-    borderRadius: 22,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },

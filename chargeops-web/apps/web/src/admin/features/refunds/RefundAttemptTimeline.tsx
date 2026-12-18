@@ -161,7 +161,7 @@ export function RefundAttemptTimeline({ attempts = [] }: RefundAttemptTimelinePr
 
                   <div className="flex items-center justify-between pt-1 border-t border-hairline/60 text-[10.5px] text-faint">
                     <span>
-                      {attempt.performedBy || 'admin@chargeops.vn'}
+                      {attempt.performedBy || 'demo-user-02@example.com'}
                     </span>
                     <span>
                       {formatDateTimeVn(attempt.performedAt || attempt.completedAt || attempt.startedAt)}

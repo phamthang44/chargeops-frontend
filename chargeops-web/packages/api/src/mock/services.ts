@@ -415,7 +415,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         {
           invitationId: 'INV-1001',
           stationId: 'ST-1001',
-          email: 'ha.tran@gmail.com',
+          email: 'demo-user-07@example.com',
           status: 'ACCEPTED',
           expiresAt: new Date(now - 3 * day).toISOString(),
           sentAt: new Date(now - 5 * day).toISOString(),
@@ -424,7 +424,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         {
           invitationId: 'INV-1002',
           stationId: 'ST-1001',
-          email: 'long.do@evgo.vn',
+          email: 'demo-user-08@example.com',
           status: 'SENT',
           expiresAt: new Date(now + 5 * day).toISOString(),
           sentAt: new Date(now - 2 * day).toISOString(),
@@ -433,7 +433,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         {
           invitationId: 'INV-1003',
           stationId: 'ST-1018',
-          email: 'thu.trang@gmail.com',
+          email: 'demo-user-16@example.com',
           status: 'SENT',
           expiresAt: new Date(now - day).toISOString(),
           sentAt: new Date(now - 8 * day).toISOString(),
@@ -442,7 +442,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         {
           invitationId: 'INV-1004',
           stationId: 'ST-1018',
-          email: 'van.pham@gmail.com',
+          email: 'demo-user-17@example.com',
           status: 'CANCELLED',
           expiresAt: new Date(now + 6 * day).toISOString(),
           sentAt: new Date(now - day).toISOString(),
@@ -505,7 +505,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         return {
           id: '11111111-1111-1111-1111-111111111111',
           keycloakId: 'keycloak-001',
-          email: 'admin@chargeops.com',
+          email: 'demo-user-01@example.com',
           displayName: 'Admin ChargeOps',
           phone: '0901234567',
           status: 'active',
@@ -517,7 +517,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         return {
           id: '11111111-1111-1111-1111-111111111111',
           keycloakId: 'keycloak-001',
-          email: 'admin@chargeops.com',
+          email: 'demo-user-01@example.com',
           displayName: req.displayName,
           phone: req.phone,
           status: 'active',
@@ -1802,7 +1802,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
           wardName: s.wardName || 'Phường Dịch Vọng Hậu',
           ownerId: 'owner-1',
           ownerDisplayName: s.ownerDisplayName || s.ownerName || 'Chủ trạm EVGo',
-          ownerEmail: 'owner@evgo.vn',
+          ownerEmail: 'demo-user-14@example.com',
           contactPhone: '0901234567',
           plannedChargePointCount: s.plannedChargePointCount ?? s.chargerCount ?? 4,
           status: s.status,
@@ -1839,7 +1839,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
           createdAt: s.submittedAt || new Date().toISOString(),
           ownerId: 'owner-1',
           ownerDisplayName: s.ownerDisplayName || s.ownerName || 'Chủ trạm EVGo',
-          ownerEmail: 'owner@evgo.vn',
+          ownerEmail: 'demo-user-14@example.com',
           ownerPhoneNumber: '0901234567',
           assets: s.assets ?? [],
           operatingPeriods: [
@@ -2160,7 +2160,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
           startedAt: new Date(Date.now() - 500).toISOString(),
           performedAt: completedAt,
           completedAt,
-          performedBy: 'admin@chargeops.vn',
+          performedBy: 'demo-user-02@example.com',
         };
 
         attempts.unshift(newAttempt);
@@ -2860,7 +2860,7 @@ export function createMockServices(scope: { ownerView: boolean; getLanguage?: ()
         }
 
         // Check if Owner's own email
-        if (clean === 'ops@evgo.vn' || clean === 'owner@chargeops.vn') {
+        if (clean === 'demo-user-12@example.com' || clean === 'demo-user-13@example.com') {
           return {
             exists: true,
             email: clean,

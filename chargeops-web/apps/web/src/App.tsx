@@ -18,10 +18,10 @@ import { AppErrorBoundary } from './shared/components/AppErrorBoundary';
  * access token via rolesFromRealm(realm_access.roles) and nothing is picked.
  */
 const MOCK_USERS: Record<string, { id: string; name: string; email: string; roles: Role[] }> = {
-  admin: { id: '00000000-0000-4000-8000-000000000001', name: 'Quản trị hệ thống', email: 'admin@chargeops.vn', roles: ['platform_admin'] },
-  owner: { id: '00000000-0000-4000-8000-000000000002', name: 'Vũ Anh (EVGo Co.)', email: 'ops@evgo.vn', roles: ['station_owner'] },
-  staff: { id: '00000000-0000-4000-8000-000000000003', name: 'Nhân viên Trạm Hà Đông', email: 'staff@evgo.vn', roles: ['staff'] },
-  driver: { id: '00000000-0000-4000-8000-000000000004', name: 'Tài xế', email: 'driver@chargeops.vn', roles: ['driver'] },
+  admin: { id: '00000000-0000-4000-8000-000000000001', name: 'Quản trị hệ thống', email: 'demo-user-02@example.com', roles: ['platform_admin'] },
+  owner: { id: '00000000-0000-4000-8000-000000000002', name: 'Vũ Anh (EVGo Co.)', email: 'demo-user-12@example.com', roles: ['station_owner'] },
+  staff: { id: '00000000-0000-4000-8000-000000000003', name: 'Nhân viên Trạm Hà Đông', email: 'demo-user-15@example.com', roles: ['staff'] },
+  driver: { id: '00000000-0000-4000-8000-000000000004', name: 'Tài xế', email: 'demo-user-05@example.com', roles: ['driver'] },
 };
 
 function pickMockUser() {

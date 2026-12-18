@@ -61,3 +61,5 @@ chargeops-marketing/scripts/
 /.wrangler/
 /ticket-mobile-driver-owner-context-plan.md
 /chargeops-marketing/PROMPT.md
+
+/.tailscale-host.local

@@ -1,5 +1,9 @@
 # Hướng Dẫn Cấu Hình Mạng, Môi Trường (.env) & Vận Hành Tailscale Funnel
 
+## Hostname Tailscale tr?n m?y local
+
+T?o t?p `.tailscale-host.local` ? th? m?c g?c c?a repo, g?m m?t d?ng hostname l?y t? `tailscale funnel status` (kh?ng k?m giao th?c, c?ng ho?c ???ng d?n). V? d? d?ng `chargeops.example.invalid` d??i ??y. Thay hostname m?u khi ?i?n URL v?o c?u h?nh m?i tr??ng tr?n m?y. Git b? qua t?p c?u h?nh local n?y.
+
 > **Tài liệu lưu trữ tại**: `chargeops-frontend/TAILSCALE_AND_ENV_GUIDE.md`  
 > **Mục đích**: Tổng hợp toàn bộ kiến trúc kết nối từ iPhone/Internet vào máy phát triển cục bộ, chi tiết cấu hình các file `.env`, lý do kỹ thuật đằng sau mỗi thiết lập và hướng dẫn các lệnh bật Tailscale chuẩn xác để không bị lỗi 404/502/Timeout.
 
@@ -11,7 +15,7 @@
 [ iPhone / Thiết bị bên ngoài ]
                │
                ▼  (HTTPS Public Domain qua Tailscale Funnel)
-    https://thang.tail704409.ts.net
+    https://chargeops.example.invalid
                │
        ┌───────┼────────────────────────┬────────────────────────┬────────────────────────┐
        ▼ (:443 /)                       ▼ (:443 /api)            ▼ (:443 /realms, ...)    ▼ (:8443 /)
@@ -25,16 +29,16 @@ Mobile Driver Web App          Spring Boot Backend API     Keycloak Identity Aut
 
 ### A. Mobile Driver App (`chargeops-driver-mobile/.env`)
 ```env
-EXPO_PUBLIC_KEYCLOAK_ISSUER_URL=https://thang.tail704409.ts.net/realms/chargeops
+EXPO_PUBLIC_KEYCLOAK_ISSUER_URL=https://chargeops.example.invalid/realms/chargeops
 EXPO_PUBLIC_KEYCLOAK_DRIVER_CLIENT_ID=chargeops-driver-mobile
 EXPO_PUBLIC_KEYCLOAK_REDIRECT_SCHEME=chargeops
-EXPO_PUBLIC_OWNER_PORTAL_URL=https://thang.tail704409.ts.net:8443
-EXPO_PUBLIC_API_BASE_URL=https://thang.tail704409.ts.net
+EXPO_PUBLIC_OWNER_PORTAL_URL=https://chargeops.example.invalid:8443
+EXPO_PUBLIC_API_BASE_URL=https://chargeops.example.invalid
 ```
 * **Lý do**:
   1. Khi người dùng bấm **Google Login** trên điện thoại, Google OAuth **từ chối hoàn toàn** các địa chỉ IP nội bộ (`192.168.x.x` hoặc `100.x.x.x`) và yêu cầu bắt buộc phải là tên miền HTTPS hợp lệ.
-  2. Do đó, `KEYCLOAK_ISSUER_URL` phải dùng domain HTTPS `thang.tail704409.ts.net`.
-  3. `EXPO_PUBLIC_API_BASE_URL` trỏ vào domain `https://thang.tail704409.ts.net` để các API request (`/api/v1/me/profile`, `/api/v1/stations`, v.v.) được gửi thông suốt qua Funnel tới Backend mà không cần cài app Tailscale trên iPhone.
+  2. Do đó, `KEYCLOAK_ISSUER_URL` phải dùng domain HTTPS `chargeops.example.invalid`.
+  3. `EXPO_PUBLIC_API_BASE_URL` trỏ vào domain `https://chargeops.example.invalid` để các API request (`/api/v1/me/profile`, `/api/v1/stations`, v.v.) được gửi thông suốt qua Funnel tới Backend mà không cần cài app Tailscale trên iPhone.
 
 ---
 
@@ -45,13 +49,13 @@ KEYCLOAK_ADMIN_BASE_URL=http://localhost:8080
 ```
 * **Lý do cực kỳ quan trọng (Tránh lỗi Read timed out)**:
   - Backend Spring Boot chạy **ngay trên máy tính của bạn**, cùng máy với Docker container Keycloak (port 8080).
-  - Nếu cấu hình backend gọi Keycloak qua domain ngoài `https://thang.tail704409.ts.net`, mỗi request xác thực token / khởi tạo `jwtDecoder` của Spring Boot sẽ phải chạy vòng ra mạng internet qua Tailscale relay rồi mới quay trở lại máy tính ➔ Gây độ trễ lớn và sinh ra lỗi nghiêm trọng:
+  - Nếu cấu hình backend gọi Keycloak qua domain ngoài `https://chargeops.example.invalid`, mỗi request xác thực token / khởi tạo `jwtDecoder` của Spring Boot sẽ phải chạy vòng ra mạng internet qua Tailscale relay rồi mới quay trở lại máy tính ➔ Gây độ trễ lớn và sinh ra lỗi nghiêm trọng:
     ```
-    SocketTimeoutException: Read timed out on GET https://thang.tail704409.ts.net/realms/chargeops/.well-known/openid-configuration
+    SocketTimeoutException: Read timed out on GET https://chargeops.example.invalid/realms/chargeops/.well-known/openid-configuration
     ```
   - Thiết lập `http://localhost:8080` giúp backend kết nối trực tiếp với Keycloak cục bộ với **độ trễ 0ms**.
 * **Đồng bộ mã nguồn (`SecurityConfig.java`)**:
-  - Khi người dùng đăng nhập từ bên ngoài, Access Token JWT do Keycloak sinh ra sẽ có claim `iss: "https://thang.tail704409.ts.net/realms/chargeops"`.
+  - Khi người dùng đăng nhập từ bên ngoài, Access Token JWT do Keycloak sinh ra sẽ có claim `iss: "https://chargeops.example.invalid/realms/chargeops"`.
   - Chúng tôi đã cập nhật `SecurityConfig.java` để:
     - Tải chứng chỉ công khai (JWKs) nhanh chóng từ mạng nội bộ `http://localhost:8080/.../certs`.
     - Trình xác thực (`JwtClaimValidator`) chấp nhận linh hoạt claim `iss` chứa `/realms/chargeops` (chấp nhận cả localhost lẫn domain Tailscale).
@@ -61,18 +65,18 @@ KEYCLOAK_ADMIN_BASE_URL=http://localhost:8080
 ### C. Web Portal (`chargeops-web/apps/web/.env`)
 ```env
 VITE_KEYCLOAK_ENABLED=true
-VITE_KEYCLOAK_URL=https://thang.tail704409.ts.net
+VITE_KEYCLOAK_URL=https://chargeops.example.invalid
 VITE_KEYCLOAK_REALM=chargeops
 VITE_KEYCLOAK_CLIENT_ID=chargeops-web
 
 VITE_USE_MOCKS=false
-VITE_API_URL=https://thang.tail704409.ts.net/api/v1
+VITE_API_URL=https://chargeops.example.invalid/api/v1
 
 VITE_DRIVER_APP_URL_DEV=http://localhost:8082
 VITE_DRIVER_APP_URL=http://localhost:8082
 ```
 * **Lý do**:
-  - Cho phép người quản trị/chủ trạm truy cập Web Portal từ ngoài qua cổng 8443 (`https://thang.tail704409.ts.net:8443`), đăng nhập bằng Keycloak và gọi API backend bình thường.
+  - Cho phép người quản trị/chủ trạm truy cập Web Portal từ ngoài qua cổng 8443 (`https://chargeops.example.invalid:8443`), đăng nhập bằng Keycloak và gọi API backend bình thường.
 
 ---
 
@@ -92,7 +96,7 @@ VITE_DRIVER_APP_URL=http://localhost:8082
 ---
 
 ### ⚠️ Bẫy 2: Lỗi 502 Bad Gateway Trên Web Portal (Cổng 8443)
-* **Hiện tượng**: Truy cập `https://thang.tail704409.ts.net:8443` báo `502 Bad Gateway`.
+* **Hiện tượng**: Truy cập `https://chargeops.example.invalid:8443` báo `502 Bad Gateway`.
 * **Nguyên nhân**:
   - Vite dev server trên Windows mặc định lắng nghe trên địa chỉ IPv6 `[::1]:5173` (`localhost`), chứ không bind vào IPv4 `127.0.0.1:5173`.
   - Nếu trỏ proxy vào `http://127.0.0.1:5173`, kết nối bị từ chối và Tailscale trả về 502.
@@ -109,20 +113,20 @@ VITE_DRIVER_APP_URL=http://localhost:8082
 Tài liệu này mô tả cấu hình Tailscale cũ. File launcher được giữ làm bản tham khảo tại `launchers/archive/start-funnel.bat`; cấu hình public hiện tại dùng Cloudflare Tunnel.
 
 ```powershell
-# 1. Expose Mobile Driver Web (Cổng 8082 -> https://thang.tail704409.ts.net:443/)
+# 1. Expose Mobile Driver Web (Cổng 8082 -> https://chargeops.example.invalid:443/)
 tailscale funnel --bg http://localhost:8082
 
-# 2. Expose Spring Boot API (Cổng 8081 -> https://thang.tail704409.ts.net:443/api)
+# 2. Expose Spring Boot API (Cổng 8081 -> https://chargeops.example.invalid:443/api)
 tailscale funnel --bg --set-path /api http://127.0.0.1:8081/api
 
-# 3. Expose Keycloak Auth Realms (Cổng 8080 -> https://thang.tail704409.ts.net:443/realms)
+# 3. Expose Keycloak Auth Realms (Cổng 8080 -> https://chargeops.example.invalid:443/realms)
 tailscale funnel --bg --set-path /realms http://127.0.0.1:8080/realms
 
-# 4. Expose Keycloak Resources & JS (Cổng 8080 -> https://thang.tail704409.ts.net:443/resources, /js)
+# 4. Expose Keycloak Resources & JS (Cổng 8080 -> https://chargeops.example.invalid:443/resources, /js)
 tailscale funnel --bg --set-path /resources http://127.0.0.1:8080/resources
 tailscale funnel --bg --set-path /js http://127.0.0.1:8080/js
 
-# 5. Expose Web Portal (Cổng 5173 -> https://thang.tail704409.ts.net:8443/)
+# 5. Expose Web Portal (Cổng 5173 -> https://chargeops.example.invalid:8443/)
 tailscale funnel --bg --https=8443 http://localhost:5173
 ```
 
@@ -133,17 +137,17 @@ tailscale funnel status
 Kết quả hiển thị chuẩn xác sẽ như sau:
 ```
 # Funnel on:
-#     - https://thang.tail704409.ts.net
-#     - https://thang.tail704409.ts.net:8443
+#     - https://chargeops.example.invalid
+#     - https://chargeops.example.invalid:8443
 
-https://thang.tail704409.ts.net (Funnel on)
+https://chargeops.example.invalid (Funnel on)
 |-- /          proxy http://localhost:8082
 |-- /js        proxy http://127.0.0.1:8080/js
 |-- /api       proxy http://127.0.0.1:8081/api
 |-- /realms    proxy http://127.0.0.1:8080/realms
 |-- /resources proxy http://127.0.0.1:8080/resources
 
-https://thang.tail704409.ts.net:8443 (Funnel on)
+https://chargeops.example.invalid:8443 (Funnel on)
 |-- / proxy http://localhost:5173
 ```
 

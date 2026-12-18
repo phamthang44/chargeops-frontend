@@ -1,5 +1,7 @@
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
+set "TAILSCALE_HOST=chargeops.example.invalid"
+if exist "%~dp0..\..\.tailscale-host.local" set /p "TAILSCALE_HOST="<"%~dp0..\..\.tailscale-host.local"
 title ChargeOps Tailscale Funnel Launcher
 set "BACKEND_DIR=%~dp0..\chargeops-backend\chargeops"
 
@@ -28,11 +30,13 @@ tailscale funnel status
 echo.
 echo ===================================================
 echo   Public URLs
-echo   Web Portal:             https://thang.tail704409.ts.net/
-echo   Backend API:            https://thang.tail704409.ts.net/api/
-echo   Keycloak OIDC:          https://thang.tail704409.ts.net/realms/
-echo   Grafana Dashboard:      https://thang.tail704409.ts.net/grafana/
-echo   Driver Mobile (Web):    https://thang.tail704409.ts.net:8443/
+setlocal EnableDelayedExpansion
+echo   Web Portal:             https://!TAILSCALE_HOST!/
+echo   Backend API:            https://!TAILSCALE_HOST!/api/
+echo   Keycloak OIDC:          https://!TAILSCALE_HOST!/realms/
+echo   Grafana Dashboard:      https://!TAILSCALE_HOST!/grafana/
+echo   Driver Mobile (Web):    https://!TAILSCALE_HOST!:8443/
+endlocal
 echo ===================================================
 echo.
 echo NOTE: Vite must listen on 5173, Backend on 8081, and Mobile on 8082.

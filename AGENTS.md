@@ -102,29 +102,6 @@ To check whether embeddings exist, inspect `.gitnexus/meta.json` — the `stats.
 
 ---
 
-## ChargeOps Knowledge Base (Obsidian Vault) — Quy Tắc Bắt Buộc
-
-Toàn bộ tài liệu kiến trúc, đặc tả nghiệp vụ, API contract và chính sách hệ thống được quản lý tập trung tại **Obsidian Vault** (`chargeops/docs/ChargeOps`), được theo dõi bởi repository độc lập: `https://github.com/phamthang44/chargeops-vault.git`.
-
-1. **Vault-First**: Trước khi triển khai code mới hoặc sửa đổi các component, hook, logic màn hình liên quan đến Booking, Discovery, Cancellation Policy hay Platform Rules, agent **PHẢI** đọc tài liệu trong `docs/ChargeOps/` trước (bắt đầu từ `00 - ChargeOps Knowledge Hub.md` hoặc `Booking/04-frontend-handoff.md`).
-2. **Bắt buộc Commit & Push Thẳng Lên GitHub**: Mỗi lần chỉnh sửa, thêm mới hoặc cập nhật tài liệu trong `docs/ChargeOps/`, agent **BẮT BUỘC** phải commit và push thẳng lên repository `chargeops-vault` trên GitHub (`origin main`):
-   ```bash
-   cd ../chargeops-backend/chargeops/docs/ChargeOps
-   git add <các file note vừa sửa>   # không add .obsidian/* (trạng thái UI của người dùng)
-   git commit -m "docs(<scope>): <mô tả thay đổi rõ ràng>"
-   git push origin main
-   ```
-3. **Mọi task đều kết thúc bằng một note trong Vault**: Khi thay đổi hành vi, chính sách, contract, dữ liệu, deploy hay cấu hình bên ngoài (Dify, Vercel, Cloudflare...), agent tự ghi checkpoint mà **không cần người dùng nhắc**. Checkpoint gồm:
-   - frontmatter (title, tags, status, created, type);
-   - wikilink về `[[00 - ChargeOps Knowledge Hub]]`;
-   - bản `.vi.md` và bản `-en-version.md`;
-   - callout có ngày ở đầu Hub;
-   - phần ghi rõ những gì **chưa** xác minh.
-
-   Không sửa ngầm note `authoritative`/`superseded`: thêm callout trỏ sang note mới. Task chưa push Vault thì **chưa xong**.
-
----
-
 ## 🌐 Public Domain & Authentication Invariant (BẮT BUỘC CHO MỌI AGENT)
 
 1. `https://chargeops.online` is the marketing site. `https://console.chargeops.online` is the Admin/Owner/Staff web console; `https://driver.chargeops.online` is the Expo Web app.

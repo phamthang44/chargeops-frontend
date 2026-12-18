@@ -101,17 +101,3 @@ To check whether embeddings exist, inspect `.gitnexus/meta.json` — the `stats.
 <!-- gitnexus:end -->
 
 ---
-
-# ChargeOps Vault — Quy tắc bắt buộc (ngoài khối GitNexus để không bị ghi đè)
-
-Tài liệu nghiệp vụ, kiến trúc, API contract và chính sách nằm trong **Obsidian Vault** tại
-`../chargeops-backend/chargeops/docs/ChargeOps/` (repo riêng `chargeops-vault`, nhánh `main`).
-Chi tiết đầy đủ ở mục Vault trong [AGENTS.md](AGENTS.md) và trong `AGENTS.md` của Vault.
-
-1. **Vault-First**: Trước khi sửa logic Booking, Discovery, chính sách hay legal, đọc
-   `00 - ChargeOps Knowledge Hub.md` và note liên quan.
-2. **Mọi task kết thúc bằng một note trong Vault**, kể cả khi phiên mở từ frontend. Ghi checkpoint
-   gồm frontmatter, wikilink về Hub, bản `.vi.md` và `-en-version.md`, callout có ngày ở đầu Hub,
-   và phần ghi những gì chưa xác minh.
-3. **Commit và push thẳng `origin main` của Vault** ngay sau khi ghi. Chỉ `git add` các note vừa sửa,
-   không add `.obsidian/*`. Task chưa push Vault thì **chưa xong**.

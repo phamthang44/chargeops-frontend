@@ -58,3 +58,6 @@ chargeops-marketing/public/stations/
 chargeops-marketing/public/stage-walkthrough.html
 chargeops-marketing/scripts/
 
+/.wrangler/
+/ticket-mobile-driver-owner-context-plan.md
+/chargeops-marketing/PROMPT.md
